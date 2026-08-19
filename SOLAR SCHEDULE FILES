@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Solar Install Scheduler</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --surface:#ffffff;
+    --border:#e2e5e9;
+    --text:#1c2430;
+    --text-muted:#6b7280;
+    --primary:#1f6feb;
+    --primary-dark:#1657c0;
+    --accent:#f5a623;
+    --success-bg:#e6f6ec;
+    --success-text:#177245;
+    --progress-bg:#eaf1ff;
+    --progress-text:#1f5fd6;
+    --hold-bg:#fff4e5;
+    --hold-text:#a15c00;
+    --cancel-bg:#fdeaea;
+    --cancel-text:#b3261e;
+    --scheduled-bg:#f1eefc;
+    --scheduled-text:#5b3ec9;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(16,24,40,0.08), 0 1px 2px rgba(16,24,40,0.06);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  #app{
+    max-width:640px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg);
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+    color:#fff;
+    padding:18px 20px 14px;
+    box-shadow:var(--shadow);
+  }
+
+  header h1{
+    margin:0 0 2px;
+    font-size:19px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  header p{
+    margin:0;
+    font-size:12.5px;
+    opacity:0.85;
+  }
+
+  nav.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:10px 12px 0;
+    background:transparent;
+  }
+
+  nav.tabs button{
+    flex:1 1 calc(50% - 6px);
+    border:none;
+    background:rgba(255,255,255,0.14);
+    color:#fff;
+    padding:10px 6px;
+    font-size:12.5px;
+    font-weight:600;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    transition:background 0.15s ease;
+  }
+
+  nav.tabs button.active{
+    background:var(--bg);
+    color:var(--primary-dark);
+  }
+
+  main{
+    flex:1;
+    padding:16px;
+    padding-bottom:40px;
+  }
+
+  section.view{ display:none; }
+  section.view.active{ display:block; }
+
+  .toolbar{
+    display:flex;
+    gap:8px;
+    margin-bottom:10px;
+    align-items:center;
+  }
+
+  .toolbar input[type="text"]{
+    flex:1;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:14px;
+    background:var(--surface);
+  }
+
+  .date-filter-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+    align-items:center;
+  }
+
+  .date-filter-row input[type="date"]{
+    flex:1;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:14px;
+    background:var(--surface);
+    color:var(--text);
+  }
+
+  .date-filter-row .clear-date-btn{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:10px;
+    padding:0 14px;
+    height:40px;
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    color:var(--text-muted);
+    display:none;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .date-filter-row .clear-date-btn.show{ display:flex; }
+
+  .date-filter-row .clear-date-btn:active{ transform:scale(0.95); }
+
+  button.icon-btn{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:10px;
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text);
+  }
+
+  button.icon-btn:active{ transform:scale(0.95); }
+
+  .status-msg{
+    text-align:center;
+    padding:30px 10px;
+    color:var(--text-muted);
+    font-size:14px;
+  }
+
+  .status-msg.error{ color:var(--cancel-text); }
+
+  .spinner{
+    width:22px;
+    height:22px;
+    border:3px solid var(--border);
+    border-top-color:var(--primary);
+    border-radius:50%;
+    margin:0 auto 10px;
+    animation:spin 0.8s linear infinite;
+  }
+
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .job-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:12px;
+    box-shadow:var(--shadow);
+  }
+
+  .job-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:8px;
+  }
+
+  .job-customer{
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--text);
+  }
+
+  .job-date{
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+
+  .badge{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    text-transform:capitalize;
+  }
+
+  .badge.scheduled{ background:var(--scheduled-bg); color:var(--scheduled-text); }
+  .badge.in-progress{ background:var(--progress-bg); color:var(--progress-text); }
+  .badge.completed{ background:var(--success-bg); color:var(--success-text); }
+  .badge.on-hold{ background:var(--hold-bg); color:var(--hold-text); }
+  .badge.cancelled{ background:var(--cancel-bg); color:var(--cancel-text); }
+  .badge.default{ background:#eef0f3; color:var(--text-muted); }
+
+  .job-row{
+    font-size:13.5px;
+    color:var(--text);
+    display:flex;
+    gap:6px;
+    margin-top:4px;
+    line-height:1.4;
+  }
+
+  .job-row .label{
+    color:var(--text-muted);
+    min-width:78px;
+    flex-shrink:0;
+  }
+
+  .job-notes{
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed var(--border);
+    font-size:13px;
+    color:var(--text-muted);
+    font-style:italic;
+  }
+
+  form#update-form{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    box-shadow:var(--shadow);
+  }
+
+  .field{
+    margin-bottom:14px;
+  }
+
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin-bottom:6px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:15px;
+    font-family:inherit;
+    background:#fbfbfc;
+    color:var(--text);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:none;
+    border-color:var(--primary);
+    background:#fff;
+  }
+
+  .field textarea{
+    resize:vertical;
+    min-height:70px;
+  }
+
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .team-section{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px 14px 2px;
+    margin-bottom:14px;
+    background:#fbfbfc;
+  }
+
+  .team-section-title{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--primary-dark);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin-bottom:10px;
+  }
+
+  button.submit-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-size:15.5px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:4px;
+  }
+
+  button.submit-btn:active{ background:var(--primary-dark); }
+  button.submit-btn:disabled{ opacity:0.6; cursor:not-allowed; }
+
+  .form-msg{
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:13.5px;
+    display:none;
+  }
+
+  .form-msg.show{ display:block; }
+  .form-msg.success{ background:var(--success-bg); color:var(--success-text); }
+  .form-msg.error{ background:var(--cancel-bg); color:var(--cancel-text); }
+
+  .hidden{ display:none !important; }
+
+  .lock-screen{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px 22px;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+
+  .lock-icon{
+    font-size:34px;
+    margin-bottom:6px;
+  }
+
+  .lock-title{
+    margin:0 0 6px;
+    font-size:17px;
+    font-weight:700;
+    color:var(--text);
+  }
+
+  .lock-subtitle{
+    margin:0 0 18px;
+    font-size:13.5px;
+    color:var(--text-muted);
+  }
+
+  .lock-screen .field{
+    text-align:left;
+  }
+
+  .installer-login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+  }
+
+  .installer-login-card{
+    width:100%;
+    max-width:360px;
+    background:var(--surface);
+    border-radius:var(--radius);
+    padding:32px 24px;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+
+  .installer-login-title{
+    margin:4px 0 6px;
+    font-size:19px;
+    font-weight:700;
+    color:var(--text);
+  }
+
+  .installer-login-card .field{
+    text-align:left;
+  }
+
+  .logout-link{
+    color:#fff;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+
+  .password-wrapper{
+    position:relative;
+  }
+
+  .password-wrapper input{
+    padding-right:44px;
+  }
+
+  .password-toggle-btn{
+    position:absolute;
+    right:4px;
+    top:50%;
+    transform:translateY(-50%);
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    font-size:16px;
+    padding:8px;
+    color:var(--text-muted);
+    line-height:1;
+  }
+
+  .admin-section{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+
+  .admin-section-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:12px;
+  }
+
+  .chip-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px;
+  }
+
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--progress-bg);
+    color:var(--progress-text);
+    font-size:13px;
+    font-weight:600;
+    padding:6px 6px 6px 12px;
+    border-radius:999px;
+  }
+
+  .chip-remove{
+    border:none;
+    background:rgba(0,0,0,0.08);
+    color:inherit;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    font-size:12px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    padding:0;
+  }
+
+  .empty-hint{
+    font-size:13px;
+    color:var(--text-muted);
+    margin:0 0 12px;
+    font-style:italic;
+  }
+
+  .add-row{
+    display:flex;
+    gap:8px;
+  }
+
+  .add-row input{
+    flex:1;
+    padding:9px 11px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:13.5px;
+    background:#fbfbfc;
+    font-family:inherit;
+  }
+
+  .add-row input:focus{
+    outline:none;
+    border-color:var(--primary);
+    background:#fff;
+  }
+
+  .add-btn{
+    border:none;
+    background:var(--primary);
+    color:#fff;
+    padding:0 16px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  .add-btn:active{ background:var(--primary-dark); }
+
+  .team-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .team-mini-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px;
+    background:#fbfbfc;
+  }
+
+  .team-mini-title{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--primary-dark);
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    overflow-wrap:anywhere;
+  }
+
+  .team-mini-title-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+  }
+
+  .team-remove-btn{
+    border:none;
+    background:rgba(0,0,0,0.08);
+    color:var(--text-muted);
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    font-size:13px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    padding:0;
+  }
+
+  .team-btn-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+  }
+
+  .team-pick-btn{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--text);
+    cursor:pointer;
+    flex:0 0 auto;
+  }
+
+  .team-pick-btn.selected{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#fff;
+  }
+
+  .team-members-preview{
+    font-size:13px;
+    color:var(--text-muted);
+    background:#fbfbfc;
+    border:1px dashed var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-top:4px;
+  }
+
+  footer{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--text-muted);
+    padding:6px 16px 18px;
+  }
+
+  @media (max-width:380px){
+    .two-col{ grid-template-columns:1fr; }
+    .team-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="installer-login-screen" class="installer-login-screen">
+  <form class="installer-login-card" onsubmit="handleInstallerLogin(event)">
+    <div class="lock-icon">☀️</div>
+    <h1 class="installer-login-title">Solar Install Scheduler</h1>
+    <p class="lock-subtitle">Sign in with your installer account to view the schedule.</p>
+    <div class="field">
+      <label for="installer-email">Email or Username</label>
+      <input type="text" id="installer-email" placeholder="Email or username (e.g. FELIX)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    </div>
+    <div class="field">
+      <label for="installer-password">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="installer-password" class="password-input" placeholder="Enter password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility(this)" tabindex="-1" aria-label="Show password">👁</button>
+      </div>
+    </div>
+    <button type="submit" class="submit-btn">Log In</button>
+    <div class="form-msg" id="installer-login-msg"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+
+  <header>
+    <h1>☀️ Solar Install Scheduler</h1>
+    <p>Logged in as <strong id="current-installer-name"></strong> · <a href="#" class="logout-link" onclick="installerLogout(); return false;">Log out</a></p>
+    <nav class="tabs">
+      <button id="tab-schedule-installation" class="active" onclick="switchView('schedule-installation')">Installation</button>
+      <button id="tab-schedule-technical" onclick="switchView('schedule-technical')">Technical</button>
+      <button id="tab-update" onclick="switchView('update')">Update Job</button>
+      <button id="tab-installers" onclick="switchView('installers')">Installers Data</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="view-schedule-installation" class="view active">
+      <div class="date-filter-row">
+        <input type="date" id="date-filter-input-installation" aria-label="Filter by date" onchange="onDateFilterChange('installation')">
+        <button class="clear-date-btn" id="clear-date-btn-installation" onclick="clearDateFilter('installation')">Clear ✕</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="search-input-installation" placeholder="Search by team, customer, or date..." oninput="renderSchedule('installation')">
+        <button class="icon-btn" id="refresh-btn-installation" title="Refresh" onclick="loadSchedule('installation')">⟳</button>
+      </div>
+      <div id="schedule-list-installation"></div>
+    </section>
+
+    <section id="view-schedule-technical" class="view">
+      <div class="date-filter-row">
+        <input type="date" id="date-filter-input-technical" aria-label="Filter by date" onchange="onDateFilterChange('technical')">
+        <button class="clear-date-btn" id="clear-date-btn-technical" onclick="clearDateFilter('technical')">Clear ✕</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="search-input-technical" placeholder="Search by team, customer, or date..." oninput="renderSchedule('technical')">
+        <button class="icon-btn" id="refresh-btn-technical" title="Refresh" onclick="loadSchedule('technical')">⟳</button>
+      </div>
+      <div id="schedule-list-technical"></div>
+    </section>
+
+    <section id="view-update" class="view">
+
+      <form class="lock-screen admin-lock" onsubmit="handleAdminLogin(event)">
+        <div class="lock-icon">🔒</div>
+        <h2 class="lock-title">Admin Access Required</h2>
+        <p class="lock-subtitle">Enter your admin email/username and password to update jobs.</p>
+        <div class="field">
+          <label>Email or Username</label>
+          <input type="text" placeholder="jagscorp" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" class="password-input" placeholder="Enter password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility(this)" tabindex="-1" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Unlock</button>
+        <div class="form-msg"></div>
+      </form>
+
+      <form id="update-form" class="hidden admin-content" onsubmit="submitUpdate(event)">
+        <div class="field">
+          <label>Category</label>
+          <div class="team-btn-group" id="type-btn-group">
+            <button type="button" class="team-pick-btn" data-type="installation" onclick="selectTypeForJob('installation')">🔧 Installation</button>
+            <button type="button" class="team-pick-btn" data-type="technical" onclick="selectTypeForJob('technical')">💻 Technical</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date" required>
+        </div>
+
+        <div class="team-section">
+          <div class="team-section-title">Team Assignment</div>
+          <div class="field">
+            <label for="f-car-select">Car Used</label>
+            <select id="f-car-select" required>
+              <option value="">Select a car...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-leader-select">Team Leader</label>
+            <select id="f-leader-select" required>
+              <option value="">Select a leader...</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Team</label>
+            <div class="team-btn-group" id="team-btn-group"></div>
+            <div class="team-members-preview" id="team-members-preview">Select a team to see its crew members.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status" required>
+            <option value="">Select...</option>
+            <option>Scheduled</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>On Hold</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-customer">Customer Name</label>
+          <input type="text" id="f-customer" placeholder="Customer full name" required>
+        </div>
+
+        <div class="field">
+          <label for="f-location">Location</label>
+          <input type="text" id="f-location" placeholder="Address or site location" required>
+        </div>
+
+        <div class="field">
+          <label for="f-package">System Package</label>
+          <input type="text" id="f-package" placeholder="e.g. 6kW Residential" required>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">Notes</label>
+          <textarea id="f-notes" placeholder="Job notes, issues, materials used, etc."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">Submit Update</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </section>
+
+    <section id="view-installers" class="view">
+
+      <form class="lock-screen admin-lock" onsubmit="handleAdminLogin(event)">
+        <div class="lock-icon">🔒</div>
+        <h2 class="lock-title">Admin Access Required</h2>
+        <p class="lock-subtitle">Enter your admin email/username and password to manage cars, team leaders, and teams.</p>
+        <div class="field">
+          <label>Email or Username</label>
+          <input type="text" placeholder="jagscorp" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" class="password-input" placeholder="Enter password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility(this)" tabindex="-1" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Unlock</button>
+        <div class="form-msg"></div>
+      </form>
+
+      <div id="installers-content" class="hidden admin-content">
+
+        <div class="admin-section">
+          <div class="admin-section-title">🚐 Cars</div>
+          <div id="cars-chip-list"></div>
+          <div class="add-row">
+            <input type="text" id="new-car-input" placeholder="Add a vehicle (e.g. L300)" onkeydown="if(event.key==='Enter'){event.preventDefault();addCar();}">
+            <button type="button" class="add-btn" onclick="addCar()">Add</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">👤 Team Leaders</div>
+          <div id="leaders-chip-list"></div>
+          <div class="add-row">
+            <input type="text" id="new-leader-input" placeholder="Add a team leader name" onkeydown="if(event.key==='Enter'){event.preventDefault();addLeader();}">
+            <button type="button" class="add-btn" onclick="addLeader()">Add</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">🧑‍🔧 Teams &amp; Crew Members</div>
+          <div class="team-grid" id="teams-grid"></div>
+          <div class="add-row" style="margin-top:12px;">
+            <input type="text" id="new-team-input" placeholder='Add a team (e.g. "Team 5" or "North Crew")' onkeydown="if(event.key==='Enter'){event.preventDefault();addTeam();}">
+            <button type="button" class="add-btn" onclick="addTeam()">Add Team</button>
+          </div>
+        </div>
+
+        <p class="empty-hint" style="margin-top:-4px;">Note: this data is stored in the app for your current browser session (it resets on page reload). See the message below the file for how to make it permanent.</p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Connected to Google Sheets backend</footer>
+</div>
+
+<script>
+  // ---- Configuration ----------------------------------------------------
+  // Your Google Apps Script Web App URL (doGet reads the sheet, doPost appends/updates a row)
+  const API_URL = "https://script.google.com/macros/s/AKfycbw48DV-iFyn7xFCRTj1dSTZs_18-C_davie55iafXvhHajxf5tzQU8OuPJpT1yKSBoz/exec";
+
+  // Admin credentials gating the "Update Job" and "Installers Data" tabs.
+  // This is a simple client-side check only (see notes below) — good enough
+  // to keep casual visitors out, but both values are visible to anyone who
+  // views this file's source. Either the full email or the shorthand
+  // username unlocks admin access; matching is case-insensitive for the
+  // identifier and case-sensitive for the password.
+  const ADMIN_IDENTIFIERS = ["jagscorp", "jagscorporation12@gmail.com"];
+  const ADMIN_PASSWORD = "#Solarpamore";
+
+  // Universal fallback password: ANY typed name gets into the app views as
+  // long as this password is entered — no match against the sheet required.
+  // Same caveat as above (client-side only, visible in this file's source),
+  // but note this one is stronger: it doesn't check identity at all, so
+  // anyone who knows this password can enter any name and be "logged in"
+  // as that person. It does NOT unlock the admin tabs (Update Job /
+  // Installers Data) — those still require the separate ADMIN_PASSWORD above.
+  const UNIVERSAL_PASSWORD = "password123";
+
+  // Installer accounts are no longer hardcoded here — they're fetched live
+  // from your Google Sheet's "Names PASSWORD" tab via `${API_URL}?action=users` every
+  // time someone attempts to log in, so you can add/edit/remove installers
+  // (name, email/username, password, contact number) directly in the sheet
+  // without ever touching this file.
+  //
+  // IMPORTANT CAVEAT: this makes the login screen only as secure as a public
+  // GET request. Your Apps Script's doGet(e) needs to handle
+  // `e.parameter.action === "users"` by returning the "Names PASSWORD" tab as JSON
+  // (an array of objects, or { users: [...] } — flexible key names like
+  // name/email/username/password/contactNumber are all read by this file).
+  // Because that endpoint has to return real passwords for the frontend to
+  // compare against, anyone who has your Apps Script URL can call
+  // `?action=users` directly and read every installer's password — this is
+  // actually a step down in security from a hardcoded list, not up, even
+  // though it's much easier to manage. If that trade-off doesn't sit right,
+  // the safer version is to send the login attempt as a POST straight to the
+  // backend and have Apps Script do the password check server-side,
+  // returning only pass/fail — I can build that once you share your Code.gs.
+  async function fetchInstallerUsers(){
+    const res = await fetch(API_URL + '?action=users', { method: 'GET' });
+    if(!res.ok){
+      throw new Error('Server responded with ' + res.status);
+    }
+    const data = await res.json();
+    if(data && data.success === false){
+      throw new Error(data.error || 'Backend reported an error.');
+    }
+    const rows = Array.isArray(data) ? data : (data.users || data.rows || data.data || []);
+    if(!Array.isArray(rows)){
+      throw new Error('Unexpected response format from backend.');
+    }
+    return rows.map(u => {
+      const name = String(u.name || u.Name || u.fullName || u.FullName || '').trim();
+      // usernameOrEmail is the key your Apps Script backend actually sends;
+      // the rest are kept as fallbacks in case that ever changes.
+      const email = String(u.usernameOrEmail || u.email || u.Email || u.username || u.Username || '').trim().toLowerCase();
+      return {
+        name,
+        email,
+        password: String(u.password || u.Password || '').trim(),
+        contactNumber: u.contactNumber || u.contact || u.Contact || u.phone || u.Phone || '',
+        // What the installer actually has to type to identify themselves:
+        // Column B (email/username) if it's filled in, otherwise Column A
+        // (name) as a fallback — so a blank Column B doesn't lock anyone out.
+        // (Your backend already does this same fallback server-side too, so
+        // this is a harmless safety net rather than doing the real work.)
+        loginId: (email || name.toLowerCase())
+      };
+    });
+  }
+
+  // ---- State --------------------------------------------------------------
+  let isInstallerLoggedIn = false;
+  let currentInstaller = null;
+
+  // Schedule data is split by type — each is fetched/rendered independently.
+  let scheduleData = { installation: [], technical: [] };
+  let isAdminUnlocked = false;
+
+  // Fleet / crew data used by the Update Job form's Car / Team Leader / Team
+  // selectors. NOTE: this lives only in memory for the current browser tab —
+  // it is NOT saved to disk or the backend, so it resets on page reload. See
+  // the message accompanying this file for how to make your fleet list
+  // permanent (either by baking it into this file, or wiring it to your
+  // Apps Script backend as its own saved sheet).
+  // Teams are fully dynamic: fleetData.teams is a plain object where each key
+  // is a custom team name you create in the Installers Data tab (e.g. "Team 5",
+  // "North Crew") and each value is that team's array of crew member names.
+  let fleetData = {
+    cars: ["L300"],
+    leaders: [],
+    teams: {}
+  };
+
+  let selectedTeamForJob = "";
+  let selectedTypeForJob = "";
+
+  // ---- View-only mode: show/hide the Update Job + Installers Data tabs ------------------
+  // Non-admin users never see these tabs at all (they're just hidden buttons,
+  // not removed from the page) — the admin-lock screens behind them are still
+  // there too, as a second layer, in case either tab is ever reached another way.
+  function setAdminTabsVisible(visible){
+    document.getElementById('tab-update').classList.toggle('hidden', !visible);
+    document.getElementById('tab-installers').classList.toggle('hidden', !visible);
+  }
+
+  // ---- Installer login (gates the entire app) --------------------------------------------------------------
+  async function handleInstallerLogin(event){
+    event.preventDefault();
+    const emailInput = document.getElementById('installer-email');
+    const passwordInput = document.getElementById('installer-password');
+    const msg = document.getElementById('installer-login-msg');
+    const submitBtn = event.target.querySelector('button[type="submit"]');
+
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value.trim();
+
+    msg.classList.remove('show', 'error');
+    msg.textContent = '';
+
+    // Admin credentials also work as a way into the app itself, not just the
+    // internal Update Job / Installers Data tabs — checked first, and
+    // entirely locally, so admin access never depends on a matching row
+    // existing in the installer sheet (or on that fetch even succeeding).
+    // Logging in this way also unlocks the admin tabs immediately, since
+    // you've already proven the admin password right here.
+    if(ADMIN_IDENTIFIERS.includes(email) && password === ADMIN_PASSWORD){
+      isInstallerLoggedIn = true;
+      currentInstaller = { name: 'Admin', email, contactNumber: '' };
+      document.getElementById('installer-login-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('current-installer-name').textContent = 'Admin';
+      passwordInput.value = '';
+      loadSchedule('installation'); // default active tab; technical loads lazily on first visit
+      isAdminUnlocked = true;
+      unlockAdminSections();
+      setAdminTabsVisible(true);
+      return;
+    }
+
+    // Universal password fallback — any non-empty typed name gets in as long
+    // as the password matches. No sheet lookup, so it works even if the
+    // fetch to the sheet fails or the name isn't in "Names PASSWORD" yet.
+    // This is view-only: Update Job and Installers Data stay hidden.
+    if(password === UNIVERSAL_PASSWORD && emailInput.value.trim()){
+      const typedName = emailInput.value.trim();
+      const displayName = typedName.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      isInstallerLoggedIn = true;
+      currentInstaller = { name: displayName, email, contactNumber: '' };
+      document.getElementById('installer-login-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('current-installer-name').textContent = displayName;
+      passwordInput.value = '';
+      isAdminUnlocked = false;
+      setAdminTabsVisible(false);
+      loadSchedule('installation');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Checking...';
+
+    try{
+      const users = await fetchInstallerUsers();
+      const account = users.find(u => u.loginId === email && u.password === password);
+
+      if(account){
+        isInstallerLoggedIn = true;
+        currentInstaller = account;
+        document.getElementById('installer-login-screen').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        document.getElementById('current-installer-name').textContent = account.name || account.email;
+        passwordInput.value = '';
+        isAdminUnlocked = false;
+        setAdminTabsVisible(false);
+
+        // Load the app's data now that we're actually logged in.
+        loadSchedule('installation'); // default active tab; technical loads lazily on first visit
+        renderJobFormSelectors();
+      }else{
+        msg.textContent = '⚠️ Incorrect email or password. Please try again.';
+        msg.classList.add('show', 'error');
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }catch(err){
+      msg.textContent = '⚠️ Could not verify login right now (' + err.message + '). Check your connection and try again.';
+      msg.classList.add('show', 'error');
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Log In';
+    }
+  }
+
+  // ---- Password show/hide toggle (used on installer login + both admin lock screens) ----
+  // Lets people visually confirm exactly what they typed before submitting —
+  // mobile autocapitalize/autocorrect are also disabled on these fields (see markup)
+  // so the keyboard itself can't silently alter a typed password.
+  function togglePasswordVisibility(btn){
+    const input = btn.previousElementSibling;
+    if(!input) return;
+    if(input.type === 'password'){
+      input.type = 'text';
+      btn.textContent = '🙈';
+      btn.setAttribute('aria-label', 'Hide password');
+    }else{
+      input.type = 'password';
+      btn.textContent = '👁';
+      btn.setAttribute('aria-label', 'Show password');
+    }
+  }
+
+  function installerLogout(){
+    isInstallerLoggedIn = false;
+    currentInstaller = null;
+    isAdminUnlocked = false;
+    setAdminTabsVisible(true); // reset to default; the next login sets the real state
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('installer-login-screen').classList.remove('hidden');
+    document.getElementById('installer-email').value = '';
+    document.getElementById('installer-password').value = '';
+    setTimeout(() => document.getElementById('installer-email').focus(), 0);
+  }
+
+  // ---- Tab switching --------------------------------------------------------------
+  const VIEWS = ['schedule-installation', 'schedule-technical', 'update', 'installers'];
+
+  function switchView(view){
+    VIEWS.forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('active', v === view);
+      document.getElementById('tab-' + v).classList.toggle('active', v === view);
+    });
+
+    if(view === 'schedule-installation' && scheduleData.installation.length === 0){
+      loadSchedule('installation');
+    }
+    if(view === 'schedule-technical' && scheduleData.technical.length === 0){
+      loadSchedule('technical');
+    }
+
+    if((view === 'update' || view === 'installers') && !isAdminUnlocked){
+      // Focus the password field whenever a still-locked admin tab is opened.
+      const activeSection = document.getElementById('view-' + view);
+      const pwInput = activeSection.querySelector('.password-input');
+      if(pwInput) setTimeout(() => pwInput.focus(), 0);
+    }
+
+    if(view === 'installers' && isAdminUnlocked){
+      renderInstallersData();
+    }
+  }
+
+  // ---- Type selector (Update Job form: Installation vs Technical) --------------------------------------------------------------
+  function selectTypeForJob(type){
+    selectedTypeForJob = type;
+    document.querySelectorAll('#type-btn-group .team-pick-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.type === type);
+    });
+  }
+
+  // ---- Admin login (gates the Update Job + Installers Data tabs) --------------------------------------------------------------
+  // One login unlocks both admin tabs for the rest of this browser session.
+  function handleAdminLogin(event){
+    event.preventDefault();
+    const form = event.target;
+    const idInput = form.querySelector('input[type="text"]');
+    const pwInput = form.querySelector('.password-input');
+    const msg = form.querySelector('.form-msg');
+
+    const identifier = idInput.value.trim().toLowerCase();
+    const matches = ADMIN_IDENTIFIERS.includes(identifier) && pwInput.value.trim() === ADMIN_PASSWORD;
+
+    if(matches){
+      isAdminUnlocked = true;
+      idInput.value = '';
+      pwInput.value = '';
+      unlockAdminSections();
+    }else{
+      msg.textContent = '⚠️ Incorrect email/username or password. Please try again.';
+      msg.classList.add('show', 'error');
+      pwInput.value = '';
+      pwInput.focus();
+    }
+  }
+
+  function unlockAdminSections(){
+    document.querySelectorAll('.admin-lock').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.admin-content').forEach(el => el.classList.remove('hidden'));
+    document.querySelectorAll('.admin-lock .form-msg').forEach(el => {
+      el.classList.remove('show', 'error');
+      el.textContent = '';
+    });
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  // ---- Installers Data (Cars / Team Leaders / Teams) --------------------------------------------------------------
+  function escapeJsString(str){
+    return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  }
+
+  function addCar(){
+    const input = document.getElementById('new-car-input');
+    const name = input.value.trim();
+    if(!name) return;
+    if(!fleetData.cars.includes(name)) fleetData.cars.push(name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function removeCar(name){
+    fleetData.cars = fleetData.cars.filter(c => c !== name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function addLeader(){
+    const input = document.getElementById('new-leader-input');
+    const name = input.value.trim();
+    if(!name) return;
+    if(!fleetData.leaders.includes(name)) fleetData.leaders.push(name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function removeLeader(name){
+    fleetData.leaders = fleetData.leaders.filter(l => l !== name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  // Teams are created/removed on the fly (unlimited, custom names) rather
+  // than being fixed slots. `idx` identifies each team card's DOM elements
+  // for the current render pass only (positions can shift as teams are
+  // added/removed), so add/remove handlers always look it up by the team's
+  // actual name, not by index.
+  function addTeam(){
+    const input = document.getElementById('new-team-input');
+    const name = input.value.trim();
+    if(!name) return;
+    const exists = Object.keys(fleetData.teams).some(t => t.toLowerCase() === name.toLowerCase());
+    if(exists){
+      input.value = '';
+      input.focus();
+      return;
+    }
+    fleetData.teams[name] = [];
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function removeTeam(teamName){
+    delete fleetData.teams[teamName];
+    if(selectedTeamForJob === teamName) selectedTeamForJob = '';
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function addTeamMember(teamName, idx){
+    const input = document.getElementById('new-member-input-' + idx);
+    const name = input.value.trim();
+    if(!name) return;
+    if(!fleetData.teams[teamName].includes(name)) fleetData.teams[teamName].push(name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function removeTeamMember(teamName, name){
+    fleetData.teams[teamName] = fleetData.teams[teamName].filter(m => m !== name);
+    renderInstallersData();
+    renderJobFormSelectors();
+  }
+
+  function renderChips(items, removeFnName){
+    if(items.length === 0) return '<p class="empty-hint">None added yet.</p>';
+    return '<div class="chip-list">' + items.map(item =>
+      `<span class="chip">${escapeHtml(item)}<button type="button" class="chip-remove" onclick="${removeFnName}('${escapeJsString(item)}')">×</button></span>`
+    ).join('') + '</div>';
+  }
+
+  function renderTeamChips(teamName, members){
+    if(members.length === 0) return '<p class="empty-hint">No members added yet.</p>';
+    return '<div class="chip-list">' + members.map(m =>
+      `<span class="chip">${escapeHtml(m)}<button type="button" class="chip-remove" onclick="removeTeamMember('${escapeJsString(teamName)}','${escapeJsString(m)}')">×</button></span>`
+    ).join('') + '</div>';
+  }
+
+  function renderInstallersData(){
+    const carsEl = document.getElementById('cars-chip-list');
+    const leadersEl = document.getElementById('leaders-chip-list');
+    const teamsGridEl = document.getElementById('teams-grid');
+    if(!carsEl || !leadersEl || !teamsGridEl) return; // not on this tab yet
+
+    carsEl.innerHTML = renderChips(fleetData.cars, 'removeCar');
+    leadersEl.innerHTML = renderChips(fleetData.leaders, 'removeLeader');
+
+    const teamNames = Object.keys(fleetData.teams);
+    if(teamNames.length === 0){
+      teamsGridEl.innerHTML = '<p class="empty-hint" style="grid-column:1/-1;">No teams created yet. Add one below (e.g. "Team 5" or "North Crew").</p>';
+    }else{
+      teamsGridEl.innerHTML = teamNames.map((teamName, idx) => `
+        <div class="team-mini-card">
+          <div class="team-mini-title-row">
+            <div class="team-mini-title">${escapeHtml(teamName)}</div>
+            <button type="button" class="team-remove-btn" onclick="removeTeam('${escapeJsString(teamName)}')" title="Remove ${escapeHtml(teamName)}">×</button>
+          </div>
+          <div id="team-chip-list-${idx}">${renderTeamChips(teamName, fleetData.teams[teamName])}</div>
+          <div class="add-row">
+            <input type="text" id="new-member-input-${idx}" placeholder="Add member" onkeydown="if(event.key==='Enter'){event.preventDefault();addTeamMember('${escapeJsString(teamName)}', ${idx});}">
+            <button type="button" class="add-btn" onclick="addTeamMember('${escapeJsString(teamName)}', ${idx})">Add</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Rebuilds the Car / Team Leader selects and the team picker buttons on the
+  // Update Job form from the current fleetData (teams are whatever custom
+  // list has been created in the Installers Data tab), preserving the
+  // car/leader selections already made where possible.
+  function renderJobFormSelectors(){
+    const carSelect = document.getElementById('f-car-select');
+    const leaderSelect = document.getElementById('f-leader-select');
+    const btnGroup = document.getElementById('team-btn-group');
+    const preview = document.getElementById('team-members-preview');
+    if(!carSelect || !leaderSelect || !btnGroup || !preview) return; // not on this tab yet
+
+    const prevCar = carSelect.value;
+    const prevLeader = leaderSelect.value;
+
+    carSelect.innerHTML = '<option value="">Select a car...</option>' +
+      fleetData.cars.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    leaderSelect.innerHTML = '<option value="">Select a leader...</option>' +
+      fleetData.leaders.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+
+    if(fleetData.cars.includes(prevCar)) carSelect.value = prevCar;
+    if(fleetData.leaders.includes(prevLeader)) leaderSelect.value = prevLeader;
+
+    const teamNames = Object.keys(fleetData.teams);
+    if(teamNames.length === 0){
+      btnGroup.innerHTML = '<p class="empty-hint" style="margin-bottom:0;">No teams yet — add one in the Installers Data tab.</p>';
+    }else{
+      btnGroup.innerHTML = teamNames.map(t =>
+        `<button type="button" class="team-pick-btn${t === selectedTeamForJob ? ' selected' : ''}" onclick="selectTeamForJob('${escapeJsString(t)}')">${escapeHtml(t)}</button>`
+      ).join('');
+    }
+
+    if(!selectedTeamForJob){
+      preview.textContent = 'Select a team to see its crew members.';
+    }else{
+      const members = fleetData.teams[selectedTeamForJob] || [];
+      preview.textContent = members.length
+        ? 'Crew: ' + members.join(', ')
+        : 'No members added yet for ' + selectedTeamForJob + ' — add some in the Installers Data tab.';
+    }
+  }
+
+  function selectTeamForJob(teamName){
+    selectedTeamForJob = teamName;
+    renderJobFormSelectors();
+  }
+
+  // ---- Schedule (GET) --------------------------------------------------------------
+  // `type` is "installation" or "technical". It's sent as a ?type= query
+  // param so the Apps Script backend's doGet(e) can route the request to the
+  // matching sheet tab (e.parameter.type) — the backend needs to read that
+  // param; ask me for help wiring it up once you share your script.
+  async function loadSchedule(type){
+    const list = document.getElementById('schedule-list-' + type);
+    const refreshBtn = document.getElementById('refresh-btn-' + type);
+    refreshBtn.disabled = true;
+    list.innerHTML = '<div class="status-msg"><div class="spinner"></div>Loading schedule...</div>';
+
+    try{
+      const url = API_URL + '?type=' + encodeURIComponent(type);
+      const res = await fetch(url, { method: 'GET' });
+      if(!res.ok){
+        throw new Error('Server responded with ' + res.status);
+      }
+      const data = await res.json();
+      if(data && data.success === false){
+        throw new Error(data.error || 'Backend reported an error.');
+      }
+
+      // Accept either a plain array, or an object like { rows: [...] } / { data: [...] }
+      let rows = Array.isArray(data) ? data : (data.rows || data.data || []);
+      if(!Array.isArray(rows)){
+        throw new Error('Unexpected response format from backend.');
+      }
+
+      scheduleData[type] = rows;
+      renderSchedule(type);
+    }catch(err){
+      list.innerHTML = '<div class="status-msg error">⚠️ Could not load schedule.<br>' + escapeHtml(err.message) + '</div>';
+    }finally{
+      refreshBtn.disabled = false;
+    }
+  }
+
+  function renderSchedule(type){
+    const list = document.getElementById('schedule-list-' + type);
+    const query = document.getElementById('search-input-' + type).value.trim().toLowerCase();
+    const dateFilter = document.getElementById('date-filter-input-' + type).value; // "YYYY-MM-DD" or ""
+
+    let rows = scheduleData[type] || [];
+
+    if(dateFilter){
+      rows = rows.filter(r => toDateKey(r.date) === dateFilter);
+    }
+
+    if(query){
+      rows = rows.filter(r =>
+        String(r.team || '').toLowerCase().includes(query) ||
+        String(r.customerName || '').toLowerCase().includes(query) ||
+        String(r.date || '').toLowerCase().includes(query) ||
+        String(r.location || '').toLowerCase().includes(query)
+      );
+    }
+
+    if(rows.length === 0){
+      const reason = dateFilter ? ' for the selected date' : '';
+      list.innerHTML = '<div class="status-msg">No jobs found' + reason + '.</div>';
+      return;
+    }
+
+    list.innerHTML = rows.map(rowToCard).join('');
+  }
+
+  // Normalizes a row's date value (which may be an ISO datetime string, a
+  // plain "YYYY-MM-DD" string, or anything Date() can parse) down to a
+  // "YYYY-MM-DD" key in LOCAL time, so it can be compared against the
+  // <input type="date"> filter value.
+  function toDateKey(value){
+    if(!value) return '';
+    const raw = String(value).trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+    const d = new Date(raw);
+    if(isNaN(d.getTime())) return '';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function onDateFilterChange(type){
+    const input = document.getElementById('date-filter-input-' + type);
+    document.getElementById('clear-date-btn-' + type).classList.toggle('show', !!input.value);
+    renderSchedule(type);
+  }
+
+  function clearDateFilter(type){
+    const input = document.getElementById('date-filter-input-' + type);
+    input.value = '';
+    document.getElementById('clear-date-btn-' + type).classList.remove('show');
+    renderSchedule(type);
+  }
+
+  function rowToCard(r){
+    const status = String(r.status || '').trim();
+    const badgeClass = statusToBadgeClass(status);
+    return `
+      <div class="job-card">
+        <div class="job-card-top">
+          <div>
+            <div class="job-customer">${escapeHtml(r.customerName || 'Unnamed customer')}</div>
+            <div class="job-date">${escapeHtml(formatDate(r.date))}</div>
+          </div>
+          <span class="badge ${badgeClass}">${escapeHtml(status || 'Unknown')}</span>
+        </div>
+        <div class="job-row"><span class="label">Team</span><span>${escapeHtml(r.team || '—')}</span></div>
+        <div class="job-row"><span class="label">Location</span><span>${escapeHtml(r.location || '—')}</span></div>
+        <div class="job-row"><span class="label">Package</span><span>${escapeHtml(r.systemPackage || '—')}</span></div>
+        ${r.notes ? `<div class="job-notes">${escapeHtml(r.notes)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function statusToBadgeClass(status){
+    const s = status.toLowerCase();
+    if(s === 'scheduled') return 'scheduled';
+    if(s === 'in progress') return 'in-progress';
+    if(s === 'completed') return 'completed';
+    if(s === 'on hold') return 'on-hold';
+    if(s === 'cancelled' || s === 'canceled') return 'cancelled';
+    return 'default';
+  }
+
+  function formatDate(value){
+    if(!value) return 'No date';
+    const d = new Date(value);
+    if(isNaN(d.getTime())) return String(value);
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  // Combines the Car Used / Team Leader / selected Team's members into a
+  // single string for the "team" key, e.g. "L300 Alexis - Crew: Louie, Jeffrey"
+  // so the backend sheet schema doesn't need to change.
+  function buildTeamString(car, leader, members){
+    const carLeader = [car, leader].filter(Boolean).join(' ').trim();
+    const memberList = members.join(', ');
+
+    if(carLeader && memberList) return `${carLeader} - Crew: ${memberList}`;
+    if(carLeader) return carLeader;
+    if(memberList) return `Crew: ${memberList}`;
+    return '';
+  }
+
+  // ---- Job Update Form (POST) --------------------------------------------------------------
+  async function submitUpdate(event){
+    event.preventDefault();
+
+    const msg = document.getElementById('form-msg');
+
+    if(!selectedTypeForJob){
+      msg.textContent = '⚠️ Please select a category (Installation or Technical) before submitting.';
+      msg.classList.add('show', 'error');
+      return;
+    }
+
+    if(!selectedTeamForJob){
+      msg.textContent = '⚠️ Please select a team before submitting.';
+      msg.classList.add('show', 'error');
+      return;
+    }
+
+    const car = document.getElementById('f-car-select').value;
+    const leader = document.getElementById('f-leader-select').value;
+    const members = fleetData.teams[selectedTeamForJob] || [];
+    const teamString = buildTeamString(car, leader, members);
+    const submittedType = selectedTypeForJob;
+
+    const payload = {
+      type: submittedType,
+      date: document.getElementById('f-date').value,
+      team: teamString,
+      customerName: document.getElementById('f-customer').value.trim(),
+      location: document.getElementById('f-location').value.trim(),
+      systemPackage: document.getElementById('f-package').value.trim(),
+      status: document.getElementById('f-status').value,
+      notes: document.getElementById('f-notes').value.trim()
+    };
+
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    msg.className = 'form-msg';
+
+    try{
+      // Note: Content-Type is deliberately "text/plain" (not "application/json").
+      // Google Apps Script Web Apps don't handle CORS preflight (OPTIONS) requests,
+      // so using "application/json" here would trigger a preflight and fail with a
+      // CORS error in the browser. Sending as text/plain avoids the preflight, and
+      // your Apps Script doPost(e) should parse it with JSON.parse(e.postData.contents).
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      if(!res.ok){
+        throw new Error('Server responded with ' + res.status);
+      }
+
+      // Try to parse a JSON response from the script; don't hard-fail if it isn't JSON.
+      let result = null;
+      try{ result = await res.json(); }catch(e){ /* ignore non-JSON responses */ }
+      if(result && result.success === false){
+        throw new Error(result.error || 'Backend reported an error.');
+      }
+
+      msg.textContent = '✅ Job update submitted successfully.';
+      msg.classList.add('show', 'success');
+      document.getElementById('update-form').reset();
+      selectedTeamForJob = '';
+      selectedTypeForJob = '';
+      document.querySelectorAll('#type-btn-group .team-pick-btn').forEach(btn => btn.classList.remove('selected'));
+      renderJobFormSelectors();
+
+      // Refresh the schedule tab matching what was just submitted, so it
+      // reflects the new update.
+      loadSchedule(submittedType);
+    }catch(err){
+      msg.textContent = '⚠️ ' + err.message;
+      msg.classList.add('show', 'error');
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Update';
+    }
+  }
+
+  // ---- Init --------------------------------------------------------------
+  // Schedule data isn't fetched until an installer actually logs in (see
+  // handleInstallerLogin above).
+  document.getElementById('installer-email').focus();
+</script>
+</body>
+</html>
