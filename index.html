@@ -242,6 +242,45 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 @keyframes bo-bf{0%,58%{transform:scaleY(1)}96%{transform:scaleY(.55)}100%{transform:scaleY(1)}}
 .bo .dk{z-index:1}
 @media(prefers-reduced-motion:reduce){.bo *{animation:none!important}}
+
+/* ===== HOLOGRAM ===== */
+.holo .live{background:radial-gradient(120% 90% at 50% 100%,#0c3b5c 0%,#061733 45%,#030a1c 100%);perspective:700px}
+.holo .stage{position:absolute;inset:0;overflow:hidden}
+.holo .sq{position:absolute;left:50%;width:92%;aspect-ratio:1;top:-1%;transform:translateX(-50%);transform-style:preserve-3d;filter:drop-shadow(0 0 10px rgba(80,220,255,.55)) drop-shadow(-2px 0 0 rgba(255,40,120,.28)) drop-shadow(2px 0 0 rgba(40,255,255,.35));animation:holo-flick 5s infinite}
+.holo .sq img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.holo .bd{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 55%,#000 63%);mask-image:linear-gradient(transparent 55%,#000 63%);will-change:transform}
+.holo .hd{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 57%,transparent 65%);mask-image:linear-gradient(#000 57%,transparent 65%);transform-origin:49% 62%;will-change:transform;transform-style:preserve-3d}
+.holo .jaw{position:absolute;inset:0;background:url(sol-holo.webp) 0 0/100% 100%;clip-path:polygon(30% 44%,41.6% 46.1%,44.5% 46.8%,48% 47.15%,51.5% 46.95%,54.4% 46.2%,68% 44%,68% 70%,30% 70%);-webkit-mask-image:radial-gradient(ellipse 11.5% 8.5% at 48.5% 50.5%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 11.5% 8.5% at 48.5% 50.5%,#000 55%,transparent 100%);transform:translateY(calc(var(--o,0) * .8%))}
+.holo .mo{position:absolute;left:43.3%;top:46.75%;width:10.2%;height:1.1%;border-radius:50%;background:#020a1a;opacity:.95;transform:scaleY(var(--o,0));transform-origin:50% 0}
+.holo .gl{opacity:0;mix-blend-mode:screen;animation:holo-glitch 4.7s infinite steps(1)}
+.holo .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,230,255,.10) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+.holo .scan::after{content:"";position:absolute;left:0;right:0;height:18%;background:linear-gradient(transparent,rgba(140,240,255,.22),transparent);animation:holo-sweep 3.2s linear infinite}
+.holo .cone{position:absolute;left:50%;bottom:4%;width:78%;height:96%;transform:translateX(-50%);background:linear-gradient(to top,rgba(70,220,255,.42),rgba(70,220,255,.08) 55%,transparent 85%);clip-path:polygon(35% 100%,65% 100%,100% 0,0 0);filter:blur(6px);animation:holo-cone 2.6s ease-in-out infinite}
+.holo .disc{position:absolute;left:50%;bottom:-5%;width:56%;height:16%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#bff6ff 0%,#3fd2ff 30%,rgba(20,120,200,.6) 55%,transparent 72%);box-shadow:0 0 40px 10px rgba(60,210,255,.45)}
+.holo .ring{position:absolute;left:50%;border:2px dashed rgba(110,230,255,.55);border-radius:50%;transform:translateX(-50%) rotateX(76deg);animation:holo-spin 9s linear infinite}
+.holo .r1{width:70%;aspect-ratio:1;bottom:-30%}
+.holo .r2{width:84%;aspect-ratio:1;bottom:-38%;border-style:dotted;border-color:rgba(110,230,255,.35);animation-duration:14s;animation-direction:reverse}
+.holo .pts i{position:absolute;bottom:4%;width:3px;height:3px;border-radius:50%;background:#aef3ff;box-shadow:0 0 6px #5fe0ff;opacity:0;animation:holo-pt 4s linear infinite}
+.holo .lv-top{background:linear-gradient(rgba(0,10,30,.6),transparent)}
+.holo .lv-badge{background:rgba(40,200,255,.22);border:1px solid #5fe0ff;color:#bff6ff}.holo .lv-badge i{background:#5fe0ff}
+.holo .lv-name{color:#bff6ff;text-shadow:0 0 8px #3fd2ff}
+.livew.holo{background:#041027;box-shadow:0 14px 40px rgba(0,120,200,.35),0 0 0 1px rgba(95,224,255,.25)}
+.livew.holo.talk::after{box-shadow:inset 0 0 0 2px #5fe0ff,0 0 24px rgba(95,224,255,.5)}
+.holo .lv-cap{color:#dffaff}.holo .lv-cap .wave i{background:#5fe0ff}
+@keyframes holo-flick{0%,100%{opacity:.93}7%{opacity:.82}8%{opacity:.95}41%{opacity:.9}42%{opacity:.7}43%{opacity:.94}77%{opacity:.88}}
+@keyframes holo-glitch{0%,86%,100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}87%{opacity:.8;transform:translateX(-6px);clip-path:inset(30% 0 58% 0)}89%{opacity:.7;transform:translateX(7px);clip-path:inset(52% 0 38% 0)}91%{opacity:.6;transform:translateX(-3px);clip-path:inset(18% 0 74% 0)}93%{opacity:0}}
+@keyframes holo-sweep{from{top:-20%}to{top:110%}}
+@keyframes holo-cone{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes holo-spin{from{transform:translateX(-50%) rotateX(76deg) rotateZ(0)}to{transform:translateX(-50%) rotateX(76deg) rotateZ(360deg)}}
+@keyframes holo-pt{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-220px)}}
+@media(prefers-reduced-motion:reduce){.holo *{animation:none!important}}
+
+.heroav .heroholo{position:relative;width:min(400px,92%);margin:0 auto;border-radius:26px;overflow:hidden}
+.heroav .heroholo .live{aspect-ratio:4/5}
+.heroav .heroholo .sq{width:118%;top:2%}
+.heroav{min-height:0;align-items:center;flex-direction:column}
+.heroav .glow{display:none}
+.heroav .bub{position:relative;left:auto;bottom:auto;margin:14px auto 0;z-index:4;max-width:330px}
 </style>
 </head>
 <body>
@@ -260,7 +299,7 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
   </div>
   <div class="heroav" id="heroAv">
     <div class="glow"></div>
-    <img src="sol-full.jpg" alt="Engr. Sol, our solar engineer assistant" class="body">
+    <div class="livew holo heroholo"><div class="live" id="heroStage"></div></div>
     <div class="bub"><b>Engr. Sol</b><span id="heroSay" data-i="Hi! I'm your solar engineer assistant. Let's see how much you can save.">Hi! I'm your solar engineer assistant. Let's see how much you can save.</span>
       <button class="btn" id="heroTalk" style="min-height:40px;padding:8px 14px;font-size:14px" data-i="▶ Talk to me">▶ Talk to me</button></div>
   </div>
@@ -492,6 +531,12 @@ function brownScene(){const tl=lang==='tl';
    <g class="lb2"><rect x="74" y="12" width="212" height="30" rx="15" fill="#2fbf6a"/><text x="180" y="32" text-anchor="middle" fill="#fff" font-weight="800" font-size="14" font-family="Inter,sans-serif">🔋 ${tl?'May ilaw pa rin sa solar battery':'Solar battery: lights stay on'}</text></g>
   </svg><p class="bo-cap">${tl?'Ganito ang nangyayari kapag brownout — at kung paano tumutulong ang solar battery.':'What a brownout looks like — and how a solar battery keeps your home running.'}</p></div>`}
 
+
+function holoStage(){const P=Array.from({length:14},(_,i)=>`<i style="left:${18+((i*37)%64)}%;animation-delay:${(i*0.37)%4}s;animation-duration:${3+(i%4)}s"></i>`).join('');
+  return `<div class="stage"><div class="cone"></div><div class="ring r1"></div><div class="pts">${P}</div>
+   <div class="sq"><div class="bd"><img src="sol-holo.webp" alt=""></div><div class="hd"><img src="sol-holo.webp" alt="Engr. Sol hologram"><i class="mo"></i><i class="jaw"></i><img class="gl" src="sol-holo.webp" alt=""></div></div>
+   <div class="ring r2"></div><div class="scan"></div><div class="disc"></div></div>`}
+
 let cur=-1,voiceOn=true,started=false,isDemo=false;
 window.demo=()=>{isDemo=true;Object.assign(A,{prop:"House",bill:8500,prov:"Meralco",use:"Both",goals:["Save","Backup"],brown:"Monthly",loads:["Lights","Ref","TV/WiFi","Aircon"],roof:"GI",ac:"2",loc:"Baliwag, Bulacan",when:"1-3 months",brands:{"Solar panels":"Jinko","Inverter":"Deye","Battery":"Dyness"},nm:"Maria Santos",ph:"0917 123 4567",app:"Viber",time:"10:00 AM",nt:"2-storey house, roof faces south."});
   const t=new Date();do{t.setDate(t.getDate()+1)}while(CFG.closedDays.includes(t.getDay()));A.day=t.toDateString();A.pack=null;go(0,true)};
@@ -529,8 +574,7 @@ function go(i,scroll){
   cur=i;const s=STEPS[i],el=document.getElementById('app'),tot=STEPS.length-1;
   let h=`<div class="prog"><i style="width:${Math.round(i/tot*100)}%"></i></div><div class="stepn">${s.done?'All done':'Step '+(i+1)+' of '+tot}</div>`;
   if(isDemo)h+=`<div class="demo"><b>Sample client — jump to page:</b>${STEPS.map((_,k)=>`<button onclick="go(${k})" class="${k===i?'on':''}">${k+1}</button>`).join('')}<button onclick="isDemo=false;restart()" style="min-width:auto;padding:0 10px">Exit sample</button></div>`;
-  h+=`<div class="livew" id="gd"><div class="live"><div class="sq"><img src="sol-call.jpg" alt="Engr. Sol"><i class="mo"></i><i class="jaw"></i></div>
-   <div class="lv-top"><span class="lv-badge"><i></i>LIVE</span><span class="lv-name">Engr. Sol</span><span class="lv-btns"><button class="vt" id="vt" aria-label="Voice">${voiceOn?'🔊':'🔇'}</button><button class="vt" id="lt">${lang==='tl'?'EN':'TL'}</button></span></div></div>
+  h+=`<div class="livew holo" id="gd"><div class="live">${holoStage()}<div class="lv-top"><span class="lv-badge"><i></i>LIVE</span><span class="lv-name">Engr. Sol</span><span class="lv-btns"><button class="vt" id="vt" aria-label="Voice">${voiceOn?'🔊':'🔇'}</button><button class="vt" id="lt">${lang==='tl'?'EN':'TL'}</button></span></div></div>
    <div class="lv-cap"><span id="gs"></span><span class="wave"><i></i><i></i><i></i><i></i></span></div></div>`;
   if(s.res){const c=calc();A.rec=c.pack.id;if(!A.pack)A.pack=c.pack.id;save();
     h+=`<h2>${tr(`Your solar estimate`)}</h2><div class="res"><p class="hint" style="margin:0">Based on a ${peso(A.bill)} monthly bill, we recommend:</p>
@@ -651,8 +695,8 @@ function setLang(l){lang=l;try{localStorage.setItem('solL',l)}catch(e){}
   if(cur>=0)go(cur);quick&&quick()}
 window.setLang=setLang;Object.defineProperty(window,'isDemo',{set:v=>{isDemo=v},get:()=>isDemo});
 if(location.hash==='#sample')setTimeout(()=>demo(),0);
-go(0);if(lang==='tl')setLang('tl');
-document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutan mo lang ang ilang mabilis na tanong, at ipapakita ko ang tamang system para sa'yo at kung magkano ang matitipid mo kada buwan. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.getElementById('heroAv'))};
+go(0);if(lang==='tl')setLang('tl');document.getElementById('heroStage').innerHTML=holoStage();
+document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutan mo lang ang ilang mabilis na tanong, at ipapakita ko ang tamang system para sa'yo at kung magkano ang matitipid mo kada buwan. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.querySelector('.heroholo'))};
 
 
 /* ===== tap animations ===== */
@@ -671,8 +715,8 @@ document.addEventListener('change',ev=>{const inp=ev.target;if(inp.name==='brown
 /* ===== live face engine: head motion + lip sync ===== */
 const LIP=(()=>{let o=0,target=0,lastWord=0,t0=performance.now(),nextSyl=0,hx=0,hy=0,hr=0,tx=0,ty=0,tr=0,nextHead=0,nod=0;
   function word(){lastWord=performance.now();target=.75+Math.random()*.25;nod=1}
-  function frame(now){const el=document.getElementById('gd');
-    if(el&&el.classList.contains('livew')){const talk=el.classList.contains('talk')&&!RM;const sq=el.querySelector('.sq');
+  function frame(now){document.querySelectorAll('.livew').forEach(el=>{
+    {const talk=el.classList.contains('talk')&&!RM;const sq=el.querySelector('.sq');
       if(talk){ if(now-lastWord>700&&now>nextSyl){target=Math.random()<.22?0:.35+Math.random()*.65;nextSyl=now+90+Math.random()*90}
                 else if(now-lastWord<=700&&now>nextSyl){target=Math.random()<.35?.1:.4+Math.random()*.6;nextSyl=now+80+Math.random()*80} }
       else target=0;
@@ -681,8 +725,11 @@ const LIP=(()=>{let o=0,target=0,lastWord=0,t0=performance.now(),nextSyl=0,hx=0,
       if(now>nextHead){const k=talk?1:.45;tx=(Math.random()-.5)*6*k;ty=(Math.random()-.5)*4*k;tr=(Math.random()-.5)*(talk?3.2:1.4);nextHead=now+(talk?500+Math.random()*700:1400+Math.random()*1600)}
       hx+=(tx-hx)*.04;hy+=(ty-hy)*.04;hr+=(tr-hr)*.04;nod*=.9;
       const br=Math.sin((now-t0)/700)*.5;
-      if(!RM)sq.style.transform=`translateX(-50%) translate(${hx.toFixed(2)}px,${(hy+br+nod*2.2).toFixed(2)}px) rotate(${(hr+nod*.6).toFixed(2)}deg) scale(${(1.0+ (talk?.012:0)+Math.sin((now-t0)/2400)*.006).toFixed(4)})`;
-    }
+      if(!RM){const hd=el.querySelector('.hd'),bd=el.querySelector('.bd');
+        if(hd){hd.style.setProperty('--o',o.toFixed(3));hd.style.transform=`translate(${hx.toFixed(2)}px,${(hy+br*.6+nod*2.4).toFixed(2)}px) rotateY(${(hx*1.6).toFixed(2)}deg) rotateX(${(-nod*4+hy*.4).toFixed(2)}deg) rotate(${(hr+nod*.5).toFixed(2)}deg)`;
+          bd.style.transform=`translate(${(hx*.25).toFixed(2)}px,${(br*1.1).toFixed(2)}px) scale(${(1+Math.sin((now-t0)/700)*.004).toFixed(4)})`;sq.style.transform=`translateX(-50%) translateY(${(Math.sin((now-t0)/1300)*3).toFixed(2)}px)`}
+        else sq.style.transform=`translateX(-50%) translate(${hx.toFixed(2)}px,${(hy+br+nod*2.2).toFixed(2)}px) rotate(${(hr+nod*.6).toFixed(2)}deg)`}
+    }});
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);return{word}})();
 
