@@ -1,5 +1,6 @@
 # Own rewrite context: stops the root rules from sending /consult/ to the shop
 RewriteEngine On
+RewriteRule ^$ index.html [L]
 DirectoryIndex index.html
 Options -Indexes
 <FilesMatch "\.(jsonl|json|log)$">
