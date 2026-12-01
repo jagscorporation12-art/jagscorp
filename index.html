@@ -442,6 +442,7 @@ const TL={
 "Hi! I'm your solar engineer assistant. Let's see how much you can save.":"Hi! Ako ang solar engineer assistant mo. Alamin natin kung magkano ang matitipid mo.",
 "▶ Talk to me":"▶ Kausapin ako"
 };
+Object.assign(TL,{"Hi, I'm Engr. Sol! I'll guide you through a quick 2-minute assessment. First, what kind of property is this for?": "Hi! Ako si Engr. Sol. Tutulungan kita sa quick 2-minute assessment. Una, para saan ba ang solar mo?", "Next, how much is your electric bill every month? An estimate is okay.": "Next, magkano ang average na bill mo sa kuryente every month? Okay lang kahit estimate.", "When do you use the most electricity — daytime or at night? This tells me if you need a battery.": "Kailan kayo pinakamaraming gumagamit ng kuryente, sa umaga o sa gabi? Dito ko malalaman kung kailangan mo ng battery.", "What's most important to you? You can pick more than one.": "Ano ang pinaka-importante sa'yo? Pwede kang pumili ng higit sa isa.", "How often do you get brownouts in your area?": "Gaano kadalas ang brownout sa lugar n'yo?", "During a brownout, what do you want to keep running?": "Kapag nag-brownout, ano ang gusto mong tuloy-tuloy na gumagana?", "Tell me about your roof, and how many aircons you have.": "Kwento mo naman ang bubong n'yo, at ilan ang aircon sa bahay.", "Almost done! Where is the property, and when are you planning to install?": "Konti na lang! Saan ang location, at kailan mo balak magpa-install?", "Here is your estimate! I picked the package that fits you best, but feel free to choose another.": "Ito na ang estimate mo! Pinili ko na 'yung package na pinaka-swak sa'yo, pero pwede ka pang pumili ng iba.", "Do you have favorite brands? Pick them here, or let our consultant recommend.": "May favorite brand ka ba? Piliin mo dito, o hayaan mo na lang ang consultant namin na mag-recommend.", "Last step! Choose when and how you want our consultant to call you. It is free, and there is no obligation.": "Last step na! Piliin mo kung kailan at paano ka namin tatawagan. Libre 'to at walang obligasyon.", "You are all set! Please send your booking to our team so we can confirm your schedule. Talk soon!": "Ayos, all set ka na! I-send mo lang ang booking mo sa team namin para ma-confirm ang schedule. Usap tayo soon!", "Nice, a house! Homes are perfect for hybrid solar.": "Ayos, bahay pala! Swak na swak ang hybrid solar sa bahay.", "Got it. Townhouses work great, we'll just check your roof space.": "Okay! Pwedeng-pwede sa townhouse, titingnan lang namin ang space sa bubong.", "Great! Businesses use most power in the daytime, so solar pays back fast.": "Nice! Sa negosyo, sa umaga ang malakas na gamit ng kuryente, kaya mabilis bumawi ang solar.", "Farms are ideal. Solar can run your pumps and can even go fully off-grid.": "Perfect ang farm! Kaya ng solar ang water pump, at pwede pang full off-grid.", "Perfect! Daytime use means solar powers you directly. That's the fastest payback.": "Perfect! Kung sa umaga ang gamit, diretso sa solar. 'Yan ang pinakamabilis bumawi.", "Okay, mostly at night. A battery will store your daytime solar for the evening.": "Okay, mostly sa gabi. 'Yung battery ang mag-iipon ng solar sa umaga para magamit mo pag gabi.", "Day and night, got it. A hybrid system with battery covers both.": "Umaga at gabi, gets ko. Kayang-kaya 'yan ng hybrid system na may battery.", "Lucky you! A battery is optional then, but nice to have.": "Buti naman! Optional ang battery sa'yo, pero maganda pa ring meron.", "A few times a month. A battery will keep your essentials running.": "Ilang beses kada buwan, ha. Sa battery, tuloy pa rin ang mga importanteng gamit mo.", "Weekly brownouts? A hybrid system will be a big relief for you.": "Linggo-linggo ang brownout? Naku, malaking ginhawa sa'yo ang hybrid system.", "Great, let's get you saving soon!": "Sige, simulan na natin ang pagtitipid mo!", "Perfect timing, that gives us room for the site visit and permits.": "Sakto ang timing, may oras pa para sa site visit at permits.", "No problem, it's smart to compare first.": "Walang problema, mas okay talaga na nagkukumpara muna.", "Noted! I'll include battery backup so you're never left in the dark.": "Noted! Isasama ko ang battery backup para hindi ka na mawalan ng ilaw.", "Saving money it is! Let's maximize your savings.": "Tipid ang goal natin! Sige, i-maximize natin ang savings mo.", "Aircon backup needs a bigger battery. I'll factor that in.": "Para sa aircon, mas malaking battery ang kailangan. Isasama ko 'yan sa computation.", "Got it. I'll size the battery for those essentials.": "Sige, itutugma ko ang battery sa mga gamit na 'yan.", "GI roofing is the easiest to mount panels on.": "Madaling kabitan ng panels ang yero, ayos 'yan.", "Concrete deck, we'll use a tilted frame for the best sun.": "Concrete deck? Gagamit kami ng tilted frame para sakto sa araw.", "Tile roofs need special hooks, our installers handle that.": "Sa tile roof, may special hooks kami. Kami na ang bahala.", "No problem, ground mounting works great.": "No problem, maganda rin ang ground mount.", "No worries, our engineer will check during the site visit.": "Don't worry, titingnan 'yan ng engineer namin sa site visit."});
 const TLFAQ=[
  [/book|call|schedule|appoint|talk|tawag/i,"Sige! I-tap ang \"Simulan ang libreng assessment\" — 2 minuto lang, at sa dulo pipili ka ng araw, oras at app (Viber, WhatsApp, Messenger o tawag) para sa libreng consultation."],
  [/price|cost|magkano|how much|presyo|budget|halaga/i,"Ang hybrid packages namin ay nagsisimula sa mga ₱180,000 para sa 3 kW na may battery, at tumataas ayon sa laki. Depende ito sa buwanang bill mo. Sagutan ang 2-minutong assessment para makita ang package at tipid mo, tapos bibigyan ka ng consultant ng eksaktong quote sa libreng tawag."],
@@ -550,11 +551,33 @@ function pickVoice(){const v=speechSynthesis.getVoices();if(!v.length)return nul
     if(/natural|neural|online|premium|enhanced/i.test(x.name))s+=15;return s};
   return v.slice().sort((a,b)=>score(b)-score(a))[0]}
 try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-function speak(t,g,cb){g=g||document.getElementById('gd');try{speechSynthesis.cancel()}catch(e){}
+function speakBrowser(t,g,cb){g=g||document.getElementById('gd');try{speechSynthesis.cancel()}catch(e){}
   if(!t||!voiceOn||!window.speechSynthesis)return;
   if(g){g.classList.add('talk');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('talk'),Math.min(14000,t.length*65))}
   try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v)u.voice=v;u.rate=.93;u.pitch=1.18;u.volume=.92;u.lang=v?v.lang:(lang==='tl'?'fil-PH':'en-PH');
   u.onboundary=e=>{if(e.name==='word'||e.name===undefined)LIP.word()};u.onstart=()=>g&&g.classList.add('talk');u.onend=u.onerror=()=>{g&&g.classList.remove('talk');cb&&cb()};speechSynthesis.speak(u);return true}catch(e){}}
+
+/* ===== Natural voice (ElevenLabs via server) + real lip sync ===== */
+let elOK=!!CFG.api,actx=null,anl=null,lvBuf=null,curSrc=null,speakId=0;window.VOICE_LEVEL=-1;
+function ensureCtx(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();anl=actx.createAnalyser();anl.fftSize=512;lvBuf=new Uint8Array(anl.fftSize);anl.connect(actx.destination)}
+  if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+document.addEventListener('pointerdown',()=>ensureCtx(),{passive:true});
+function voiceLevel(){if(!anl||!curSrc)return -1;anl.getByteTimeDomainData(lvBuf);let s=0;for(let i=0;i<lvBuf.length;i++){const v=(lvBuf[i]-128)/128;s+=v*v}return Math.sqrt(s/lvBuf.length)}
+function spokenText(t){return t.replace(/₱\s?([\d,]+)/g,(m,n)=>n+' pesos').replace(/(\d)\s?kWh/g,'$1 kilowatt-hours').replace(/(\d)\s?kW/g,'$1 kilowatts').replace(/Engr\./g,'Engineer').replace(/[👋🔋⚡💡✓]/gu,'').trim()}
+const audioCache=new Map();
+function stopVoice(){speakId++;try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{speechSynthesis.cancel()}catch(e){}}
+function speak(t,g,cb){g=g||document.getElementById('gd');stopVoice();if(!t||!voiceOn)return;
+  if(!elOK||!ensureCtx())return speakBrowser(t,g,cb);
+  const id=speakId,txt=spokenText(t);if(g){g.classList.add('talk');clearTimeout(g._t)}
+  (async()=>{try{let buf=audioCache.get(txt);
+      if(!buf){const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tts',text:txt,lang})});
+        if(!(r.headers.get('content-type')||'').includes('audio')){const j=await r.json().catch(()=>({}));if(j.fallback&&r.status!==429)elOK=false;throw 0}
+        buf=await actx.decodeAudioData(await r.arrayBuffer());audioCache.set(txt,buf)}
+      if(id!==speakId)return;
+      const src=actx.createBufferSource();src.buffer=buf;src.connect(anl);curSrc=src;
+      src.onended=()=>{if(curSrc===src)curSrc=null;if(id===speakId){g&&g.classList.remove('talk');cb&&cb()}};src.start()}
+    catch(e){if(id===speakId){g&&g.classList.remove('talk');speakBrowser(t,g,cb)}}})();
+  return true}
 function calc(){
   const kwh=A.bill/CFG.rate, day=A.use==='Day'?.75:A.use==='Night'?.4:.6;
   let kw=kwh/CFG.kwhPerKwp; if(A.use==='Night')kw*=1.15;
@@ -566,7 +589,7 @@ function calc(){
   return{kw,type,save,after:A.bill-save,year:save*12,panels:Math.ceil(kw*1000/610),pack};
 }
 const mob=()=>matchMedia('(max-width:600px)').matches;
-window.home=()=>{document.body.classList.remove('flow');try{speechSynthesis.cancel()}catch(e){}scrollTo(0,0)};
+window.home=()=>{document.body.classList.remove('flow');stopVoice();scrollTo(0,0)};
 window.back=()=>{cur>0?go(cur-1):home()};
 function go(i,scroll){
   if(scroll){started=true;document.body.classList.add('flow')}
@@ -618,7 +641,7 @@ function go(i,scroll){
   if(s.bind)s.bind();
   document.getElementById('gs').textContent=tr(s.say||'');
   document.getElementById('lt').onclick=()=>setLang(lang==='tl'?'en':'tl');
-  document.getElementById('vt').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('solV',voiceOn?'1':'0')}catch(e){}go(cur);};
+  document.getElementById('vt').onclick=()=>{voiceOn=!voiceOn;if(!voiceOn)stopVoice();try{localStorage.setItem('solV',voiceOn?'1':'0')}catch(e){}go(cur);};
   if(started)speak(tr(s.say));
   const nx=document.getElementById('nx');if(nx)nx.onclick=next;
   el.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',copy));
@@ -634,22 +657,22 @@ const RX={
 };
 function reaction(s){const k=s.need;
   if(s.say&&s.say.startsWith('Next, how much')){const kwh=Math.round(A.bill/CFG.rate),kw=Math.max(3,Math.round(kwh/CFG.kwhPerKwp*2)/2);
-    return lang==='tl'?`Ang ${peso(A.bill)} kada buwan ay mga ${kwh} kilowatt-hours. Kayang tapatan ng mga ${kw} kW na system ang karamihan niyan!`:`${peso(A.bill)} a month is about ${kwh} kilowatt-hours. A system around ${kw} kW could cover most of that!`}
+    return lang==='tl'?`Ang ${peso(A.bill)} kada buwan ay mga ${kwh} kilowatt-hours. Kaya 'yan ng mga ${kw} kW na system!`:`${peso(A.bill)} a month is about ${kwh} kilowatt-hours. A system around ${kw} kW could cover most of that!`}
   if(k==='goals')return (A.goals||[]).some(g=>g==='Backup'||g==='Offgrid')?"Noted! I'll include battery backup so you're never left in the dark.":"Saving money it is! Let's maximize your savings.";
   if(k==='loads')return (A.loads||[]).some(x=>x==='Aircon'||x==='All')?"Aircon backup needs a bigger battery. I'll factor that in.":"Got it. I'll size the battery for those essentials.";
   if(k==='roof'){const r={GI:"GI roofing is the easiest to mount panels on.",Concrete:"Concrete deck, we'll use a tilted frame for the best sun.",Tile:"Tile roofs need special hooks, our installers handle that.",Ground:"No problem, ground mounting works great.",Unsure:"No worries, our engineer will check during the site visit."}[A.roof]||'';
-    const n=parseInt(A.ac)||0;return tr(r)+(n>=2?(lang==='tl'?` At sa ${A.ac} na aircon, malaki talaga ang maitutulong ng solar sa bill mo.`:` And with ${A.ac} aircons, solar will really help your bill.`):'')}
-  if(s.need===undefined&&s.ok&&A.loc&&A.when)return lang==='tl'?`${tr(RX.when[A.when]||'')} Nagkakabit kami sa ${A.loc.split(',')[0]}. Kukwentahin ko na ang estimate mo...`:`${(RX.when[A.when]||'')} We install around ${A.loc.split(',')[0]}. Let me calculate your estimate now...`;
+    const n=parseInt(A.ac)||0;return tr(r)+(n>=2?(lang==='tl'?` At sa ${A.ac} na aircon, malaking tulong talaga ang solar sa bill mo.`:` And with ${A.ac} aircons, solar will really help your bill.`):'')}
+  if(s.need===undefined&&s.ok&&A.loc&&A.when)return lang==='tl'?`${tr(RX.when[A.when]||'')} Nag-i-install kami sa ${A.loc.split(',')[0]}. Saglit, kukwentahin ko na ang estimate mo...`:`${(RX.when[A.when]||'')} We install around ${A.loc.split(',')[0]}. Let me calculate your estimate now...`;
   return RX[k]&&RX[k][A[k]]||'';
 }
 let reacting=false;
 function react(txt,done){reacting=true;const g=document.getElementById('gd'),gs=document.getElementById('gs');
   document.querySelectorAll('#app .opt input,#nx').forEach(e=>e.disabled=true);
   gs.textContent='…';g.classList.add('talk');
-  setTimeout(()=>{gs.textContent=txt;g.animate&&g.querySelector('.said').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260});
+  setTimeout(()=>{gs.textContent=txt;gs.animate&&gs.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260});
     const t0=Date.now(),minT=Math.max(1600,txt.split(' ').length*260);let fired=false;const fin=()=>{if(fired)return;const w=minT-(Date.now()-t0);if(w>0){setTimeout(fin,w);return}fired=true;reacting=false;g.classList.remove('talk');setTimeout(done,350)};
     const spoke=speak(txt,g,fin);
-    setTimeout(fin,spoke?Math.min(11000,txt.length*85+1500):Math.max(1700,txt.split(' ').length*290));
+    setTimeout(fin,spoke?Math.min(16000,txt.length*90+(elOK?4500:1500)):Math.max(1700,txt.split(' ').length*290));
   },550)}
 function next(force){started=true;if(reacting)return;
   const s=STEPS[cur],e=document.getElementById('err');let ok=true;
@@ -696,7 +719,7 @@ function setLang(l){lang=l;try{localStorage.setItem('solL',l)}catch(e){}
 window.setLang=setLang;Object.defineProperty(window,'isDemo',{set:v=>{isDemo=v},get:()=>isDemo});
 if(location.hash==='#sample')setTimeout(()=>demo(),0);
 go(0);if(lang==='tl')setLang('tl');document.getElementById('heroStage').innerHTML=holoStage();
-document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutan mo lang ang ilang mabilis na tanong, at ipapakita ko ang tamang system para sa'yo at kung magkano ang matitipid mo kada buwan. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.querySelector('.heroholo'))};
+document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutin mo lang ang ilang quick questions, tapos ipapakita ko kung anong system ang swak sa'yo at magkano ang matitipid mo every month. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.querySelector('.heroholo'))};
 
 
 /* ===== tap animations ===== */
@@ -717,7 +740,9 @@ const LIP=(()=>{let o=0,target=0,lastWord=0,t0=performance.now(),nextSyl=0,hx=0,
   function word(){lastWord=performance.now();target=.75+Math.random()*.25;nod=1}
   function frame(now){document.querySelectorAll('.livew').forEach(el=>{
     {const talk=el.classList.contains('talk')&&!RM;const sq=el.querySelector('.sq');
-      if(talk){ if(now-lastWord>700&&now>nextSyl){target=Math.random()<.22?0:.35+Math.random()*.65;nextSyl=now+90+Math.random()*90}
+      const lv=voiceLevel();
+      if(talk&&lv>=0){target=Math.min(1,Math.max(0,(lv-.015)*7.5))}
+      else if(talk){ if(now-lastWord>700&&now>nextSyl){target=Math.random()<.22?0:.35+Math.random()*.65;nextSyl=now+90+Math.random()*90}
                 else if(now-lastWord<=700&&now>nextSyl){target=Math.random()<.35?.1:.4+Math.random()*.6;nextSyl=now+80+Math.random()*80} }
       else target=0;
       o+=(target-o)*(target>o?.55:.3);if(o<.02&&!talk)o=0;
@@ -741,7 +766,7 @@ if(CFG.api)sampleFn=async(msgs,o)=>{const r=await fetch(CFG.api,{method:'POST',h
 function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e6;return d}
 function quick(){qr.innerHTML='';["How much does solar cost?","Do I need a battery?","What brands do you use?","Book a call"].forEach(q=>{const b=document.createElement('button');b.textContent=tr(q);b.onclick=()=>ask(q);qr.appendChild(b)})}
 window.openChat=()=>{document.getElementById('chat').classList.add('on');if(!msgs.children.length){add(lang==='tl'?"Hi! Ako si Engr. Sol, ang solar engineer assistant mo 👋\nMagtanong ka lang tungkol sa solar — presyo, battery, brownout, net metering, brands. Pwede rin sa English!":"Hi! I'm Engr. Sol, your solar engineer assistant 👋\nAsk me anything about solar — costs, batteries, brownouts, net metering, brands. Pwede rin sa Tagalog!",'b');quick()}document.getElementById('ci').focus()};
-window.closeChat=()=>{document.getElementById('chat').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}};
+window.closeChat=()=>{document.getElementById('chat').classList.remove('on');stopVoice()};
 const FAQ=[
  [/book|call|schedule|appoint|talk|tawag/i,"Great! Tap \"Start my free assessment\" — it takes 2 minutes, and at the end you pick a day, time and app (Viber, WhatsApp, Messenger or phone) for your free consultation call."],
  [/price|cost|magkano|how much|presyo|budget/i,"Our hybrid packages start from about ₱180,000 for a 3 kW system with battery, and go up with size. The right size depends on your monthly bill. Take the 2-minute assessment and I'll show your recommended package and estimated savings — then our consultant can give you an exact quote on a free call."],

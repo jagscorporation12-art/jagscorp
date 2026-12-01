@@ -80,4 +80,32 @@ if ($act === 'book') {
   if (NOTIFY_EMAIL) @mail(NOTIFY_EMAIL, 'New solar consultation booking ' . $rec['id'] . ' - ' . $name, $rec['summary'], 'Content-Type: text/plain; charset=utf-8');
   out(['ok' => true, 'id' => $rec['id']]);
 }
+
+/* ---------- Voice (ElevenLabs TTS, cached) ---------- */
+if ($act === 'tts') {
+  $key = defined('ELEVEN_KEY') ? ELEVEN_KEY : ''; $voice = defined('ELEVEN_VOICE_ID') ? ELEVEN_VOICE_ID : '';
+  if (!$key || strpos($key, 'PASTE_') === 0 || !$voice || strpos($voice, 'PASTE_') === 0) out(['fallback' => true]);
+  $text = clip($in['text'] ?? '', 450);
+  if (mb_strlen($text) < 2) out(['error' => 'empty'], 400);
+  $model = defined('ELEVEN_MODEL') ? ELEVEN_MODEL : 'eleven_multilingual_v2';
+  $tdir = "$dir/tts"; if (!is_dir($tdir)) @mkdir($tdir, 0750, true);
+  $f = "$tdir/" . hash('sha256', $voice . '|' . $model . '|' . $text) . '.mp3';
+  if (!is_file($f)) {
+    if (limited($dir, 'tts', 90, 3600)) out(['fallback' => true], 429);
+    // daily character cap protects your ElevenLabs credits
+    $cap = defined('TTS_DAILY_CHARS') ? TTS_DAILY_CHARS : 8000; $cf = "$dir/tts_" . date('Ymd') . '.json';
+    $used = is_file($cf) ? (int)@file_get_contents($cf) : 0;
+    if ($used + mb_strlen($text) > $cap) out(['fallback' => true]);
+    $body = json_encode(['text' => $text, 'model_id' => $model, 'voice_settings' => ['stability' => 0.5, 'similarity_boost' => 0.8, 'style' => 0.25, 'use_speaker_boost' => true]], JSON_UNESCAPED_UNICODE);
+    $ch = curl_init('https://api.elevenlabs.io/v1/text-to-speech/' . rawurlencode($voice) . '?output_format=mp3_44100_64');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30,
+      CURLOPT_HTTPHEADER => ['content-type: application/json', 'accept: audio/mpeg', 'xi-api-key: ' . $key]]);
+    $mp3 = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($code !== 200 || strlen((string)$mp3) < 500) { @file_put_contents("$dir/errors.log", date('c') . " tts $code " . substr((string)$mp3, 0, 300) . "\n", FILE_APPEND | LOCK_EX); out(['fallback' => true]); }
+    @file_put_contents($f, $mp3, LOCK_EX);
+    @file_put_contents($cf, (string)($used + mb_strlen($text)), LOCK_EX);
+  }
+  header('Content-Type: audio/mpeg'); header('Cache-Control: public, max-age=604800'); header('Content-Length: ' . filesize($f));
+  readfile($f); exit;
+}
 out(['error' => 'unknown action'], 400);
