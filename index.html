@@ -173,6 +173,28 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .heroav .bub b{color:#1846c9}
 @media(prefers-reduced-motion:reduce){.face img,.heroav .body{animation:none!important}}
 @media(max-width:600px){.heroav{min-height:440px}.heroav .bub{max-width:210px;font-size:14px}.guide .face{width:54px;height:54px}}
+
+/* ===== tap animations ===== */
+.opt,.chip,.btn{position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .25s ease,background .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.opt:active,.chip:active{transform:scale(.97)}
+.btn:active:not([disabled]){transform:scale(.95)}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0);animation:rip .6s ease-out forwards}
+.opt .rip{background:var(--blue)}.chip .rip{background:var(--blue)}.btn .rip{background:#fff;opacity:.35}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+.opt:has(input:checked){box-shadow:inset 0 0 0 1px var(--blue),0 8px 22px color-mix(in srgb,var(--blue) 22%,transparent)}
+.opt:not(.day):has(input:checked)::after{animation:chk .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes chk{0%{transform:scale(.2)}100%{transform:scale(1)}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;background:#ffc93c;animation:spk .65s ease-out forwards}
+.spark.b{background:var(--blue)}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.opt:has(input:checked) b{animation:tx .4s ease}
+@keyframes tx{0%{transform:translateX(0)}40%{transform:translateX(4px)}100%{transform:none}}
+#app .opt{animation:rise .35s ease backwards}
+#app .opts .opt:nth-child(2){animation-delay:.04s}#app .opts .opt:nth-child(3){animation-delay:.08s}#app .opts .opt:nth-child(4){animation-delay:.12s}#app .opts .opt:nth-child(5){animation-delay:.16s}#app .opts .opt:nth-child(6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.rip,.spark{display:none}.pop,#app .opt,.opt:has(input:checked) b,.opt::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -550,6 +572,19 @@ window.setLang=setLang;Object.defineProperty(window,'isDemo',{set:v=>{isDemo=v},
 if(location.hash==='#sample')setTimeout(()=>demo(),0);
 go(0);if(lang==='tl')setLang('tl');
 document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutan mo lang ang ilang mabilis na tanong, at ipapakita ko ang tamang system para sa'yo at kung magkano ang matitipid mo kada buwan. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.getElementById('heroAv'))};
+
+
+/* ===== tap animations ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointerdown',ev=>{if(RM)return;const el=ev.target.closest('.opt,.chip,.btn,.qr button');if(!el||el.disabled)return;
+  const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';
+  sp.style.cssText=`width:${d}px;height:${d}px;left:${ev.clientX-r.left-d/2}px;top:${ev.clientY-r.top-d/2}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
+function burst(x,y){if(RM)return;for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark'+(i%3?'':' b');const a=Math.PI*2*i/10+Math.random()*.4,r=34+Math.random()*26;
+  s.style.cssText=`left:${x-4}px;top:${y-4}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),700)}}
+document.addEventListener('change',ev=>{const inp=ev.target;if(!inp.matches('.opt input,.chip input'))return;const el=inp.closest('.opt,.chip');
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  if(inp.checked){const r=el.getBoundingClientRect();const x=el.classList.contains('chip')||el.classList.contains('day')||el.closest('.times')?r.left+r.width/2:r.right-27,y=el.classList.contains('day')?r.top+r.height/2:r.top+r.height/2;burst(x,y)}
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}});
 
 /* ===== Chat with Sol ===== */
 const msgs=document.getElementById('msgs'),qr=document.getElementById('qr'),hist=[];let sampleFn=null,busy=false;
