@@ -490,6 +490,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  body.flow:not(.kb) .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:15;background:#fff1f1;color:#a61b1b;border:1px solid #f3b4b4;border-radius:12px;padding:10px 12px;font-size:14.5px;box-shadow:0 8px 20px rgba(0,0,0,.12);min-height:0}
 }
 
+.solma.talk .face,.fp-solma.talk .face{animation:solTalk .6s ease-in-out infinite alternate;box-shadow:0 0 0 4px rgba(255,140,26,.35)}@keyframes solTalk{to{transform:scale(1.06);box-shadow:0 0 0 8px rgba(255,140,26,.15)}}@media(prefers-reduced-motion:reduce){.solma.talk .face,.fp-solma.talk .face{animation:none}}
 /* ===== load calculator + setup builder ===== */
 #builder{scroll-margin-top:64px}@media(max-width:600px){#builder{scroll-margin-top:56px}}
 .builder{background:var(--bg)}
@@ -978,6 +979,7 @@ function voiceLevel(){if(!anl||!curSrc)return -1;anl.getByteTimeDomainData(lvBuf
 function spokenText(t){return t.replace(/₱\s?([\d,]+)/g,(m,n)=>n+' pesos').replace(/(\d)\s?kWh/g,'$1 kilowatt-hours').replace(/(\d)\s?kW/g,'$1 kilowatts').replace(/Engr\./g,'Engineer').replace(/[👋🔋⚡💡✓]/gu,'').trim()}
 const audioCache=new Map();
 function stopVoice(){speakId++;try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{speechSynthesis.cancel()}catch(e){}}
+window.SMSpeak=(t,g,cb)=>speak(t,g,cb);
 function speak(t,g,cb){g=g||document.getElementById('gd');stopVoice();if(!t||!voiceOn)return;
   if(!elOK||!ensureCtx())return speakBrowser(t,g,cb);
   const id=speakId,txt=spokenText(t);if(g){g.classList.add('talk');clearTimeout(g._t)}
@@ -1224,10 +1226,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
     scene.className='hx-scene st-'+p;void scene.offsetWidth;scene.classList.add('play');
     hero.querySelectorAll('.fp').forEach(f=>f.hidden=!f.classList.contains('fp-'+p));
     say.textContent=LINES[p];if(say2)say2.textContent=LINES[p];
+    if(fromUser&&p!=='book'&&window.SMSpeak){const vis=[...document.querySelectorAll('#hero .solma,#hxFollow .fp-solma')].find(e=>e.offsetParent);window.SMSpeak(LINES[p],vis||document.querySelector('#hero .solma'))}
     if(p==='book'){const parts=[];if(A.billRange)parts.push('Monthly bill: '+A.billRange);if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.priority)parts.push('Priority: '+({save:'savings',backup:'backup',both:'savings + backup'})[A.priority]);if(A.calcShort)parts.unshift(A.calcShort);
       const auto=parts.join('. ');if(auto&&(!A.nt||A.nt===A.ntAuto)){A.nt=auto;A.ntAuto=auto}save();setTimeout(()=>startFlow(),fromUser?450:0)}
     if(fromUser&&matchMedia('(max-width:900px)').matches&&p!=='book'){const y=scene.getBoundingClientRect().top+scrollY-(document.querySelector('header.top').offsetHeight+8);scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
   paths.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.p,true)));
+  hero.querySelectorAll('.solma,.fp-solma').forEach(el=>{el.style.cursor='pointer';el.title='Tap para marinig si SOLMA';el.addEventListener('click',()=>window.SMSpeak&&window.SMSpeak(say.textContent,el))});
   hero.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=c.dataset.k;
     if(k==='billRange'){A.billRange=b.dataset.l;A.bill=+b.dataset.v;const bi=document.getElementById('estBill');if(bi){bi.value=A.bill;bi.dispatchEvent(new Event('input'))}}
     else if(k==='loads'){const v=b.dataset.v;A.loads=(A.loads||[]).filter(x=>x!=='All');A.loads=A.loads.includes(v)?A.loads.filter(x=>x!==v):[...A.loads,v];
