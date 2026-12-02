@@ -29,7 +29,7 @@ if (!empty($_SESSION['ok'])) {
   }
   if (($_POST['act'] ?? '') === 'elkey' && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
     $nk = preg_replace('/\s+/', '', str_replace(["'", '\\', '"'], '', (string)($_POST['el_key'] ?? '')));
-    if (!preg_match('/^sk_[A-Za-z0-9_\-]{16,250}$/', $nk)) $vmsg = 'Not saved: that does not look like an ElevenLabs API key (it must start with sk_ and have no spaces). Copy it from the pop-up right after Create Key.';
+    if (!preg_match('/^sk_[A-Za-z0-9_\-]{16,250}$/', $nk) && (@file_put_contents(__DIR__ . '/data/errors.log', date('c') . ' keyformat len' . strlen($nk) . ' starts:' . preg_replace('/[^A-Za-z_]/', '#', substr($nk, 0, 3)) . "\n", FILE_APPEND | LOCK_EX) || true)) $vmsg = 'Not saved: that does not look like an ElevenLabs API key (it must start with sk_ and have no spaces). Copy it from the pop-up right after Create Key.';
     else {
       // live check with ElevenLabs before saving (says "Hi" = 2 credits)
       $vid = defined('ELEVEN_VOICE_ID') ? ELEVEN_VOICE_ID : '';
@@ -38,6 +38,7 @@ if (!empty($_SESSION['ok'])) {
         CURLOPT_HTTPHEADER => ['content-type: application/json', 'xi-api-key: ' . $nk]]);
       $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
       $ej = json_decode((string)$res, true); $st = $ej['detail']['status'] ?? ''; $em = $ej['detail']['message'] ?? '';
+      @file_put_contents(__DIR__ . '/data/errors.log', date('c') . ' keycheck ' . $code . ' key…' . substr($nk, -4) . ' len' . strlen($nk) . ' ' . substr((string)$res, 0, 300) . "\n", FILE_APPEND | LOCK_EX);
       if ($code !== 200) {
         if ($st === 'api_key_id_used_as_api_key') $vmsg = 'Not saved: you pasted the key ID, not the key. Create a new key and copy the long value from the pop-up that appears right after "Create Key".';
         elseif ($code === 401) $vmsg = 'Not saved: ElevenLabs says this key is not valid or has no "Text to Speech" access. (' . $em . ')';
