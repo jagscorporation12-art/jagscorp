@@ -281,17 +281,31 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .heroav{min-height:0;align-items:center;flex-direction:column}
 .heroav .glow{display:none}
 .heroav .bub{position:relative;left:auto;bottom:auto;margin:14px auto 0;z-index:4;max-width:330px}
+
+/* ===== language picker ===== */
+#langPick{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,28,.72);backdrop-filter:blur(6px)}
+#langPick[hidden]{display:none}
+.lp-card{position:relative;width:min(420px,100%);background:linear-gradient(180deg,#0b1d3d,#041027);color:#e6f7ff;border-radius:24px;padding:26px 20px 20px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(95,224,255,.25);text-align:center;animation:lpIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes lpIn{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.lp-sol .face{width:84px;height:84px;margin-bottom:8px}.lp-sol .face img{border:3px solid #5fe0ff;box-shadow:0 0 24px rgba(95,224,255,.6)}
+.lp-card h2{color:#fff;font-size:26px;margin:0}.lp-sub{margin:2px 0 18px;color:#9fdcff}
+.lp-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;padding:16px;border-radius:16px;border:1.5px solid rgba(95,224,255,.35);background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer;min-height:72px;transition:transform .15s,background .2s,border-color .2s}
+.lp-opt:hover,.lp-opt:focus-visible{background:rgba(95,224,255,.14);border-color:#5fe0ff;outline:none}.lp-opt:active{transform:scale(.97)}
+.lp-opt b{display:block;font:700 18px Sora,Inter,sans-serif}.lp-opt small{color:#a9c4e6;font-size:14px}
+.lp-flag{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:800 16px Sora,sans-serif;background:#ffc93c;color:#1a1300}
+.lp-opt[data-l=tl] .lp-flag{background:#1846c9;color:#fff}
+.lp-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#9fb6d6;font-size:26px;cursor:pointer}
 </style>
 </head>
 <body>
-<header class="top" style="flex-wrap:nowrap"><div class="logo"><i></i><span id="brandName">Solar Consult</span></div><button class="btn blue" style="min-height:44px;padding:8px 16px" onclick="go(0,true)" data-i="Free assessment">Free assessment</button><button class="btn alt lgb" onclick="setLang(lang==='tl'?'en':'tl')" style="min-height:44px;padding:8px 12px;color:var(--blue)" aria-label="Language">TL</button></header>
+<header class="top" style="flex-wrap:nowrap"><div class="logo"><i></i><span id="brandName">Solar Consult</span></div><button class="btn blue" style="min-height:44px;padding:8px 16px" onclick="startFlow()" data-i="Free assessment">Free assessment</button><button class="btn alt lgb" onclick="setLang(lang==='tl'?'en':'tl')" style="min-height:44px;padding:8px 12px;color:var(--blue)" aria-label="Language">TL</button></header>
 
 <section class="band hero"><div class="wrap">
   <div>
     <h1 data-i="See how much solar can cut your electric bill">See how much solar can cut your electric bill</h1>
     <p data-i="Answer a few quick questions — about 2 minutes. You&#39;ll get a recommended system size, estimated monthly savings, package options and the brands you can choose. Then book a free call with our solar consultant on Viber, WhatsApp, Messenger or phone.">Answer a few quick questions — about 2 minutes. You'll get a recommended system size, estimated monthly savings, package options and the brands you can choose. Then book a free call with our solar consultant on Viber, WhatsApp, Messenger or phone.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-      <a class="btn" href="#start" onclick="go(0,true);return false" data-i="Start my free assessment">Start my free assessment</a>
+      <a class="btn" href="#start" onclick="startFlow();return false" data-i="Start my free assessment">Start my free assessment</a>
       <button class="btn alt" onclick="openChat()" data-i="Ask Engr. Sol a question">Ask Engr. Sol a question</button>
       <button class="btn alt" onclick="demo()" data-i="View sample">View sample</button>
     </div>
@@ -340,6 +354,15 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 </div></section>
 <footer><div class="wrap">Savings and sizes on this page are estimates based on your answers and average Philippine sun hours. Final system design and price are confirmed after the consultation and site visit.</div></footer>
 
+<div id="langPick" role="dialog" aria-modal="true" aria-labelledby="lpT" hidden>
+ <div class="lp-card">
+  <div class="lp-sol"><span class="face"><img src="sol-face.jpg" alt=""></span></div>
+  <h2 id="lpT">Choose your language</h2><p class="lp-sub">Pumili ng wika</p>
+  <button class="lp-opt" data-l="en"><span class="lp-flag">EN</span><span><b>English</b><small>Engr. Sol will guide you in English</small></span></button>
+  <button class="lp-opt" data-l="tl"><span class="lp-flag">TL</span><span><b>Tagalog / Taglish</b><small>Gagabayan ka ni Engr. Sol sa Tagalog</small></span></button>
+  <button class="lp-x" aria-label="Close" onclick="document.getElementById('langPick').hidden=true">×</button>
+ </div>
+</div>
 <button id="fab" onclick="openChat()" aria-label="Chat with Sol"><span class="face"><img src="sol-face.jpg" alt=""><span class="wave"><i></i><i></i><i></i></span></span><span data-i="Ask Engr. Sol">Ask Engr. Sol</span></button>
 <div id="chat" role="dialog" aria-label="Chat with Sol">
   <div class="ch"><span class="face"><img src="sol-face.jpg" alt=""><span class="wave"><i></i><i></i><i></i></span></span><div><b>Engr. Sol</b><small>Solar engineer · online now</small></div><button onclick="closeChat()" aria-label="Close chat">×</button></div>
@@ -758,6 +781,15 @@ const LIP=(()=>{let o=0,target=0,lastWord=0,t0=performance.now(),nextSyl=0,hx=0,
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);return{word}})();
 
+
+/* ===== language choice before starting ===== */
+window.startFlow=()=>{let chosen=false;try{chosen=sessionStorage.getItem('solLchosen')==='1'}catch(e){}
+  if(chosen){go(0,true);return}
+  const lp=document.getElementById('langPick');lp.hidden=false;setTimeout(()=>lp.querySelector('.lp-opt[data-l="'+lang+'"]').focus(),50)};
+document.querySelectorAll('#langPick .lp-opt').forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('solLchosen','1')}catch(e){}
+  ensureCtx();document.getElementById('langPick').hidden=true;if(b.dataset.l!==lang)setLang(b.dataset.l);go(0,true)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('langPick').hidden=true});
+
 /* ===== Chat with Sol ===== */
 const msgs=document.getElementById('msgs'),qr=document.getElementById('qr'),hist=[];let sampleFn=null,busy=false;
 (async()=>{try{if(window.claude&&!CFG.api)sampleFn=await claude.use('sample')}catch(e){}})();
@@ -782,7 +814,7 @@ const FAQ=[
 ];
 function faq(q){const t=lang==='tl'||isTag(q);for(const[r,a]of(t?TLFAQ:FAQ))if(r.test(q))return a;if(t)return"Magandang tanong! Masasagot iyan nang buo ng consultant namin sa libreng tawag. Habang naghihintay, sagutan ang 2-minutong assessment para makita ang system at tipid mo — simulan na natin?";return"Good question! Our consultant can answer that in detail on a free call. Meanwhile, the 2-minute assessment gives you your recommended system and savings — want to start it?"}
 async function ask(q){if(busy||!q.trim())return;add(q,'u');hist.push({role:'user',content:q});qr.innerHTML='';
-  if(/book a call/i.test(q)){add(faq('book'),'b');closeChat();go(0,true);return}
+  if(/book a call/i.test(q)){add(faq('book'),'b');closeChat();startFlow();return}
   if(!sampleFn){const a=faq(q);setTimeout(()=>{add(a,'b');speak(a,document.querySelector('.ch'));hist.push({role:'assistant',content:a});quick()},450);return}
   busy=true;const d=add('…','b');
   const ctx=`You are Engr. Sol, a friendly, professional solar consultant for ${CFG.name}, a Philippine solar installer (grid-tie, hybrid, off-grid; also aircon installation). Speak warmly and confidently, short replies (2-4 sentences), English or Taglish matching the client. Be honest; never invent exact final prices — packages start around: ${PACKS.map(p=>p.name+' '+p.price).join('; ')}. Brands: ${JSON.stringify(BRANDS)}. Reply in the same language the client uses (Tagalog, Taglish or English); current site language is ${lang==='tl'?'Tagalog':'English'}. Sound soft-spoken, warm and smart, like a knowledgeable young female engineer. Always guide the client toward taking the 2-minute assessment on this page and booking a free consultation call on Viber/WhatsApp/Messenger/phone. Client answers so far: ${JSON.stringify({bill:A.bill,use:A.use,goals:A.goals,loc:A.loc})}. Plain text only.`;
