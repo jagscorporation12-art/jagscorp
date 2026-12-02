@@ -1,0 +1,18 @@
+{
+  "name": "SolarMall PH — Solar Consultation",
+  "short_name": "SolarMall",
+  "description": "Road to Zero Bill: alamin ang solar setup na bagay sa bahay mo at mag-book ng consultation.",
+  "id": "/consult/",
+  "start_url": "/consult/?source=pwa",
+  "scope": "/consult/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2447",
+  "lang": "fil",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

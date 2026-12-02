@@ -12,3 +12,12 @@ RedirectMatch 404 /\.git
 <FilesMatch "^(README\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
+
+# PWA: correct type for the manifest; always re-check the service worker
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/consult/"
+  </Files>
+</IfModule>
