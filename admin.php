@@ -30,6 +30,22 @@ if (!empty($_SESSION['ok'])) {
   if (($_POST['act'] ?? '') === 'elkey' && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
     $nk = preg_replace('/\s+/', '', str_replace(["'", '\\', '"'], '', (string)($_POST['el_key'] ?? '')));
     if (!preg_match('/^sk_[A-Za-z0-9_\-]{16,250}$/', $nk)) $vmsg = 'Not saved: that does not look like an ElevenLabs API key (it must start with sk_ and have no spaces). Copy it from the pop-up right after Create Key.';
+    else {
+      // live check with ElevenLabs before saving (says "Hi" = 2 credits)
+      $vid = defined('ELEVEN_VOICE_ID') ? ELEVEN_VOICE_ID : '';
+      $ch = curl_init('https://api.elevenlabs.io/v1/text-to-speech/' . rawurlencode($vid) . '?output_format=mp3_22050_32');
+      curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode(['text' => 'Hi', 'model_id' => (defined('ELEVEN_MODEL') ? ELEVEN_MODEL : 'eleven_multilingual_v2')]), CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25,
+        CURLOPT_HTTPHEADER => ['content-type: application/json', 'xi-api-key: ' . $nk]]);
+      $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+      $ej = json_decode((string)$res, true); $st = $ej['detail']['status'] ?? ''; $em = $ej['detail']['message'] ?? '';
+      if ($code !== 200) {
+        if ($st === 'api_key_id_used_as_api_key') $vmsg = 'Not saved: you pasted the key ID, not the key. Create a new key and copy the long value from the pop-up that appears right after "Create Key".';
+        elseif ($code === 401) $vmsg = 'Not saved: ElevenLabs says this key is not valid or has no "Text to Speech" access. (' . $em . ')';
+        elseif ($st === 'invalid_uid' || $code === 404) $vmsg = 'The key looks OK but the Voice ID is wrong — pick a voice below first, then save the key again.';
+        else $vmsg = 'Not saved: ElevenLabs answered ' . $code . ' ' . $em;
+      }
+    }
+    if ($vmsg) {}
     elseif (!is_file($cfgFile) || !is_writable($cfgFile)) $vmsg = 'Cannot write config.php.';
     else {
       $c = file_get_contents($cfgFile);
@@ -88,7 +104,7 @@ a.b{display:inline-block;margin:6px 6px 0 0}.login{max-width:340px;margin:12vh a
 <?php if (preg_match('#^https://#', $v['prev'])): ?><audio controls preload="none" src="<?= e($v['prev']) ?>" style="height:36px;max-width:180px"></audio><?php endif; ?>
 <form method="post" style="display:inline"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input type="hidden" name="voice_id" value="<?= e($v['id']) ?>"><button>Use this voice</button></form></div><?php endforeach; ?>
 <form method="post" autocomplete="off" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="elkey"><input name="el_key" type="password" autocomplete="new-password" placeholder="Replace ElevenLabs API key (starts with sk_)" style="flex:1;min-width:180px"><button>Save API key</button></form>
-<p style="margin:6px 0 0;font-size:13px;color:#5b6478">ElevenLabs key: <?= (defined('ELEVEN_KEY') && strpos(ELEVEN_KEY, 'sk_') === 0) ? 'set ✓ (ends …' . e(substr(ELEVEN_KEY, -4)) . ')' : '<b style="color:#c22">not valid — paste the real key that starts with sk_</b>' ?><?php if (isset($_GET['key'])) echo ' · <span class="st closed">key saved ✓</span>'; ?></p>
+<p style="margin:6px 0 0;font-size:13px;color:#5b6478">ElevenLabs key: <?= (defined('ELEVEN_KEY') && strpos(ELEVEN_KEY, 'sk_') === 0) ? 'set ✓ (ends …' . e(substr(ELEVEN_KEY, -4)) . ')' : '<b style="color:#c22">not valid — paste the real key that starts with sk_</b>' ?><?php if (isset($_GET['key'])) echo ' · <span class="st closed">key saved &amp; tested with ElevenLabs ✓</span>'; ?></p>
 <form method="post" autocomplete="off" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input name="voice_id" placeholder="or paste a Voice ID" autocomplete="off" style="flex:1;min-width:180px"><button>Save Voice ID</button></form>
 <script>document.getElementById('tv').onclick=async()=>{const o=document.getElementById('tvr');o.textContent='Loading…';try{const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tts',text:'Hello po! Ako si Engineer Sol. Ready na ako tumulong sa mga clients ninyo.'})});if(!(r.headers.get('content-type')||'').includes('audio')){o.textContent='Voice not working yet — pick a voice above.';return}const a=new Audio(URL.createObjectURL(await r.blob()));await a.play();o.textContent='✓ Playing'}catch(e){o.textContent='Could not play'}}</script>
 </section>
