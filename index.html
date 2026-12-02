@@ -660,6 +660,8 @@ function go(i,scroll){
     else A[x.name]=x.value; save();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
     if(x.type==='radio'&&s.need&&!s.multi&&!s.bind)setTimeout(()=>next(),150);
   }));
+  // tapping an answer that is already selected still moves on
+  if(s.need&&!s.multi&&!s.bind)el.querySelectorAll('.opt input[type=radio]').forEach(x=>x.closest('.opt').addEventListener('click',()=>{if(x.checked&&!reacting)setTimeout(()=>next(),150)}));
   ['nm','ph','nt'].forEach(k=>{const f=document.getElementById(k);if(f)f.oninput=()=>{A[k]=f.value;save()}});
   if(s.bind)s.bind();
   document.getElementById('gs').textContent=tr(s.say||'');
@@ -704,7 +706,7 @@ function next(force){started=true;if(reacting)return;
   if(s.book){if(!(A.nm||'').trim())ok='Please enter your name.';else if((A.ph||'').replace(/\D/g,'').length<10)ok='Please enter a valid mobile number.';else if(!A.app||!A.day||!A.time)ok='Please choose an app, a day and a time.'}
   if(ok!==true){e.textContent=tr(ok);return}
   if(s.book)store();
-  const rt=force!==true&&!isDemo&&!s.res&&!s.brand&&!s.book?tr(reaction(s)):'';if(rt){react(rt,()=>{go(cur+1);if(!mob())document.getElementById('start').scrollIntoView({behavior:'smooth'})});return}
+  const rt=force!==true&&!s.res&&!s.brand&&!s.book?tr(reaction(s)):'';if(rt){react(rt,()=>{go(cur+1);if(!mob())document.getElementById('start').scrollIntoView({behavior:'smooth'})});return}
   go(cur+1);if(!mob())document.getElementById('start').scrollIntoView({behavior:'smooth'});
 }
 function summary(){const c=calc(),p=PACKS.find(x=>x.id===A.pack)||c.pack;
