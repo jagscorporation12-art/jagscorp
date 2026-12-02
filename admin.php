@@ -12,9 +12,38 @@ if (!empty($_POST['pw'])) {
   if (ADMIN_PASSWORD !== 'CHANGE_ME' && strlen(ADMIN_PASSWORD) >= 8 && hash_equals(ADMIN_PASSWORD, (string)$_POST['pw'])) { session_regenerate_id(true); $_SESSION['ok'] = 1; $_SESSION['csrf'] = bin2hex(random_bytes(16)); header('Location: admin.php'); exit; }
   sleep(1); $err = (ADMIN_PASSWORD === 'CHANGE_ME' || strlen(ADMIN_PASSWORD) < 8) ? 'Set ADMIN_PASSWORD (8+ characters) in consult/private/config.php first.' : 'Wrong password.';
 }
-$rows = [];
+$rows = []; $vmsg = ''; $verr = ''; $voices = [];
+if (!empty($_SESSION['ok'])) {
+  // ---- Engr. Sol voice settings ----
+  $cfgFile = __DIR__ . '/private/config.php'; $vmsg = '';
+  if (($_POST['act'] ?? '') === 'voice' && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    $vid = trim((string)($_POST['voice_id'] ?? ''));
+    if (!preg_match('/^[A-Za-z0-9]{10,40}$/', $vid)) $vmsg = 'That is not a Voice ID. It should be about 20 letters and numbers, no spaces or @.';
+    elseif (!is_file($cfgFile) || !is_writable($cfgFile)) $vmsg = 'Cannot write config.php.';
+    else {
+      $c = file_get_contents($cfgFile);
+      $c2 = preg_replace("/define\\('ELEVEN_VOICE_ID',\\s*'[^']*'\\);/", "define('ELEVEN_VOICE_ID', '" . $vid . "');", $c, 1, $n);
+      if (!$n) $c2 = rtrim($c) . "\ndefine('ELEVEN_VOICE_ID', '" . $vid . "');\n";
+      file_put_contents($cfgFile, $c2, LOCK_EX); header('Location: admin.php?voice=saved#voice'); exit;
+    }
+  }
+  $voices = []; $verr = '';
+  if (isset($_GET['voices'])) {
+    $k = defined('ELEVEN_KEY') ? ELEVEN_KEY : '';
+    if (!$k || strpos($k, 'PASTE_') === 0) $verr = 'No ElevenLabs key saved yet.';
+    else {
+      $ch = curl_init('https://api.elevenlabs.io/v1/voices');
+      curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['xi-api-key: ' . $k]]);
+      $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+      $j = json_decode((string)$res, true);
+      if ($code === 200 && isset($j['voices'])) foreach ($j['voices'] as $v) $voices[] = ['id' => (string)($v['voice_id'] ?? ''), 'name' => (string)($v['name'] ?? ''), 'cat' => (string)($v['category'] ?? ''), 'prev' => (string)($v['preview_url'] ?? ''), 'labels' => implode(', ', array_map('strval', array_slice((array)($v['labels'] ?? []), 0, 4)))];
+      else $verr = 'ElevenLabs did not return your voices (' . $code . '). Your key may not have "Voices" permission — you can still paste a Voice ID below.';
+    }
+  }
+}
 if (!empty($_SESSION['ok']) && is_file($file)) {
   foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[$r['id']] = $r; }
+
   if (!empty($_POST['status']) && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '') && isset($rows[$_POST['id'] ?? ''])) {
     $rows[$_POST['id']]['status'] = in_array($_POST['status'], ['new','called','site visit','quoted','closed','no answer'], true) ? $_POST['status'] : 'new';
     file_put_contents($file, implode("\n", array_map(function ($r) { return json_encode($r, JSON_UNESCAPED_UNICODE); }, $rows)) . "\n", LOCK_EX);
@@ -39,6 +68,17 @@ a.b{display:inline-block;margin:6px 6px 0 0}.login{max-width:340px;margin:12vh a
 <form class="card login" method="post"><h2>Bookings login</h2><input type="password" name="pw" placeholder="Admin password" autofocus><button>Log in</button><?php if ($err) echo '<p style="color:#c22">' . e($err) . '</p>'; ?></form>
 <?php else: ?>
 <header><b>Consultation bookings (<?= count($rows) ?>)</b><span><a href="?csv=1">Download CSV</a> · <a href="?logout=1">Log out</a></span></header><main>
+<section class="card" id="voice"><h3 style="margin:0 0 6px">Engr. Sol voice</h3>
+<p style="margin:0 0 8px">Current Voice ID: <b><?= e(defined('ELEVEN_VOICE_ID') ? ELEVEN_VOICE_ID : '—') ?></b><?php if (isset($_GET['voice'])) echo ' <span class="st closed">saved ✓</span>'; ?></p>
+<?php if ($vmsg) echo '<p style="color:#c22">' . e($vmsg) . '</p>'; ?>
+<button id="tv" type="button">▶ Test Sol's voice</button> <a class="b" href="?voices=1#voice">Show my ElevenLabs voices</a> <span id="tvr"></span>
+<?php if ($verr) echo '<p style="color:#c22">' . e($verr) . '</p>'; ?>
+<?php foreach ($voices as $v): ?><div style="border-top:1px solid #e6ebf5;padding:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b><?= e($v['name']) ?></b><br><small><?= e($v['cat'] . ($v['labels'] ? ' · ' . $v['labels'] : '')) ?></small></div>
+<?php if (preg_match('#^https://#', $v['prev'])): ?><audio controls preload="none" src="<?= e($v['prev']) ?>" style="height:36px;max-width:180px"></audio><?php endif; ?>
+<form method="post" style="display:inline"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input type="hidden" name="voice_id" value="<?= e($v['id']) ?>"><button>Use this voice</button></form></div><?php endforeach; ?>
+<form method="post" autocomplete="off" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input name="voice_id" placeholder="or paste a Voice ID" autocomplete="off" style="flex:1;min-width:180px"><button>Save Voice ID</button></form>
+<script>document.getElementById('tv').onclick=async()=>{const o=document.getElementById('tvr');o.textContent='Loading…';try{const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tts',text:'Hello po! Ako si Engineer Sol. Ready na ako tumulong sa mga clients ninyo.'})});if(!(r.headers.get('content-type')||'').includes('audio')){o.textContent='Voice not working yet — pick a voice above.';return}const a=new Audio(URL.createObjectURL(await r.blob()));await a.play();o.textContent='✓ Playing'}catch(e){o.textContent='Could not play'}}</script>
+</section>
 <?php if (!$rows) echo '<p>No bookings yet.</p>'; foreach ($rows as $r): $d = preg_replace('/\D/', '', $r['phone']); $intl = substr($d, 0, 1) === '0' ? '63' . substr($d, 1) : $d; ?>
 <div class="card"><div class="top"><div><b><?= e($r['name']) ?></b> · <?= e($r['phone']) ?> · <span class="st <?= e($r['status']) ?>"><?= e($r['status']) ?></span><br>
 <small><?= e($r['id']) ?> · booked <?= e(date('M j, g:i A', strtotime($r['created']))) ?></small></div>
