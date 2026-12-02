@@ -28,8 +28,8 @@ if (!empty($_SESSION['ok'])) {
     }
   }
   if (($_POST['act'] ?? '') === 'elkey' && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
-    $nk = trim(str_replace(["\r", "\n", "\0", "'", '\\'], '', (string)($_POST['el_key'] ?? '')));
-    if (!preg_match('/^sk_[A-Za-z0-9]{20,120}$/', $nk)) $vmsg = 'That is not an ElevenLabs API key. The real key starts with sk_ and is only shown once when you create it.';
+    $nk = preg_replace('/\s+/', '', str_replace(["'", '\\', '"'], '', (string)($_POST['el_key'] ?? '')));
+    if (!preg_match('/^sk_[A-Za-z0-9_\-]{16,250}$/', $nk)) $vmsg = 'Not saved: that does not look like an ElevenLabs API key (it must start with sk_ and have no spaces). Copy it from the pop-up right after Create Key.';
     elseif (!is_file($cfgFile) || !is_writable($cfgFile)) $vmsg = 'Cannot write config.php.';
     else {
       $c = file_get_contents($cfgFile);
