@@ -362,21 +362,202 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  .q-card{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hdr-cta{display:none}.logo-img{height:34px}.hero .btn.cta{width:100%;justify-content:center}.mid-cta .btn,.closer .btn{width:100%;justify-content:center}
  .steps{grid-template-columns:minmax(0,1fr)}.est-in{font-size:34px}}
+
+/* ===== interactive hero (paths) ===== */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#fff1dc 0%,#f6f8fc 45%,#eef3fb 100%);color:var(--ink)}
+:root[data-theme=dark] .hero{background:#0b1430}
+.hx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"head scene" "choices scene" "follow scene";gap:16px 36px;align-items:start;max-width:1220px}
+.hx-head{grid-area:head}.hx-choices{grid-area:choices}.hx-scene{grid-area:scene;position:sticky;top:84px}.hx-follow{grid-area:follow}
+.hero h1{color:var(--blue);font-size:clamp(32px,4.6vw,52px);margin:0 0 14px}
+.solma{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:0 6px 20px rgba(11,36,71,.06)}
+.solma .face{width:56px;height:56px}.solma p{margin:0;font-size:15px}.solma b{display:block;color:var(--blue);font:800 14px Sora,sans-serif;letter-spacing:.03em}
+.hx-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.path{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;min-height:76px;font:inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s,background .2s}
+.path:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}.path:active{transform:scale(.98)}
+.path:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.path .pi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--blue);font:800 18px Sora,sans-serif}
+.path b{display:block;font:700 16px Sora,Inter,sans-serif;line-height:1.2}.path small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.path[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card));box-shadow:0 8px 22px rgba(11,36,71,.14)}
+.path[aria-pressed=true] .pi{background:var(--blue);color:#fff}
+.path-book{background:var(--sun);border-color:var(--sun);color:#1f1200}.path-book .pi{background:#fff3e3;color:#9a4a00}.path-book small{color:#4a2a00}
+.path-book[aria-pressed=true]{background:#ff9d3b;border-color:#e07400}
+.hx-scene{margin:0;border-radius:24px;overflow:hidden;background:#dfeaf7;box-shadow:0 24px 60px rgba(11,36,71,.18)}
+.scn{display:block;width:100%;height:auto}
+.scene-note{margin:0;padding:8px 14px;font-size:12.5px;color:var(--mute);background:var(--card)}
+.hx-follow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-height:120px}
+.fp h3{color:var(--blue);font-size:20px;margin:0 0 6px}.fp p{margin:0 0 10px;font-size:15.5px}.fp-lead{color:var(--mute)}
+.fq{font-weight:700;margin-top:6px}.fq small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:9px 14px;min-height:44px;font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fp-out{margin-top:10px!important;font-size:14.5px;color:var(--mute);min-height:1.2em}
+.fp:not([hidden]){animation:fpin .35s ease}
+@keyframes fpin{from{opacity:0;transform:translateY(6px)}}
+/* scene states */
+.scn *{transition:opacity .6s ease,fill .6s ease}
+.sky-n,.moon,.stars,.flow,.dots,.loads,.bflows,.exploded,.pv-glow{opacity:0}
+.win{fill:#b9d6f2}
+.st-backup .sky-n,.st-backup .moon,.st-backup .stars{opacity:1}.st-backup .sun{opacity:0}.st-backup .hill{fill:#3e5c55}.st-backup .tree circle{fill:#2b5a40}
+.st-backup .win{fill:#2a3156}
+.st-backup .loads{opacity:1}
+.ld circle{fill:#1d2650;stroke:#3b4a80;stroke-width:2}.ld text{font-size:14px;text-anchor:middle}
+.ld.on circle{fill:#ffe9a6;stroke:#ffc35a}
+.st-backup .win.lit{fill:#ffe08a}
+.flow{fill:none;stroke:#ffcf4d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12}
+.dots circle{fill:#fff3b0;stroke:#ffb000;stroke-width:2}
+.bflows path{fill:none;stroke:#36d27a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:8 10}
+.st-savings .flow,.st-savings .dots{opacity:1}
+.st-backup .bflows{opacity:1}
+.st-setup .exploded{opacity:1}.st-setup .house{opacity:.85}
+.cl{font:700 16px Sora,Inter,sans-serif;fill:#fff;text-anchor:middle}.cs{font:13px Inter,sans-serif;fill:#d7e3ff;text-anchor:middle}
+.xf{fill:none;stroke:#ffcf4d;stroke-width:3;stroke-dasharray:6 8;opacity:.8}
+.st-book .scn{filter:saturate(.35) brightness(1.05);opacity:.55}
+/* play once per selection */
+.play.st-savings .flow{animation:dash 2.4s linear 1}
+.play.st-savings .pv-glow{animation:glow 2.4s ease 1}
+.play.st-savings .d-save circle{offset-path:path("M262 150 C 300 160, 420 200, 423 318 C 380 300, 320 290, 286 300");animation:ride 2.4s ease-in-out 1 both}
+.play.st-savings .d-save circle:nth-child(2){animation-delay:.35s}.play.st-savings .d-save circle:nth-child(3){animation-delay:.7s}
+.d-save circle{offset-path:path("M262 150 C 300 160, 420 200, 423 318 C 380 300, 320 290, 286 300");offset-distance:100%}
+.play.st-backup .bflows path{animation:dash 2.4s linear 1}
+.play.st-backup .batlvl{animation:drain 2.4s ease 1}
+.play.st-setup .cmp{animation:pop3d .7s cubic-bezier(.2,.9,.3,1.2) both}
+.play.st-setup .c2{animation-delay:.12s}.play.st-setup .c3{animation-delay:.24s}
+.cmp{transform-box:fill-box}
+@keyframes dash{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes glow{0%,100%{opacity:0}40%{opacity:.75}}
+@keyframes ride{from{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}to{offset-distance:100%;opacity:0}}
+@keyframes drain{from{transform:scaleY(1)}to{transform:scaleY(.8)}}
+.batlvl{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop3d{from{opacity:0;transform:translateY(24px) scale(.9) perspective(400px) rotateX(18deg)}}
+@media(prefers-reduced-motion:reduce){.scn *,.play *{animation:none!important;transition:none!important}.fp:not([hidden]){animation:none}}
+@media(max-width:900px){.hx{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "choices" "scene" "follow"}.hx-scene{position:relative;top:auto}}
+@media(max-width:600px){.hx-choices{grid-template-columns:1fr 1fr;gap:8px}.path{padding:10px;min-height:64px;gap:8px;flex-direction:column;align-items:flex-start}.path small{display:none}.path-book{grid-column:1/-1;flex-direction:row;align-items:center}.path-book small{display:block}
+ .path .pi{width:32px;height:32px;font-size:15px}.hero h1{font-size:30px}.solma .face{width:46px;height:46px}.solma p{font-size:14px}}
+
+.hero .hx p{color:var(--ink);max-width:none}.hero .hx .fp-out,.hero .hx .fp-lead,.hero .hx .scene-note{color:var(--mute)}
+.solma p span{color:var(--ink)}
+@media(max-width:600px){.hx-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.path b{font-size:14px}}
 </style>
 </head>
 <body>
 <header class="top"><a class="logo" href="/" aria-label="SolarMall PH home"><img src="/shop/assets/logo_nav.png" alt="SolarMall PH — Solar for All" class="logo-img"></a><button class="btn hdr-cta" onclick="startFlow()">Book My Solar Consultation</button></header>
 
-<section class="band hero"><div class="wrap">
-  <div class="hero-copy">
+<section class="band hero" id="hero"><div class="wrap hx">
+  <div class="hx-head">
     <span class="campaign">Road to Zero Bill</span>
     <h1>Sulit ba ang solar para sa bahay mo?</h1>
-    <p>Alamin kung anong solar setup ang bagay sa konsumo, bubong, at budget mo. Tutulungan ka naming maintindihan ang posibleng matipid, kung ano ang kayang i-backup kapag brownout, at kung magkano ang kailangan mong ihanda.</p>
-    <div class="cta-wrap"><a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a>
-      <p class="cta-help">May recent electric bill? Ihanda ito para mas realistic ang estimate.</p></div>
-    <ul class="hero-points"><li>Magkano ang posibleng matipid</li><li>Ano ang gagana kapag brownout</li><li>Anong setup ang pasok sa budget</li></ul>
+    <div class="solma"><span class="face"><img src="sol-face.jpg" alt="SOLMA, ang solar guide mo"></span>
+      <p><b>SOLMA</b><span id="solmaSay">Hi! Pumili ka sa ibaba — ipapakita ko kung paano gumagana ang solar para sa bahay mo.</span></p></div>
   </div>
-  <figure class="hero-img"><img src="hero.jpg" onerror="this.onerror=null;this.src='sol-full.jpg';this.classList.add('fallback')" alt="SolarMall engineer explaining a client's electric bill" width="960" height="720"></figure>
+  <div class="hx-choices" role="group" aria-label="Pumili ng gusto mong malaman">
+    <button class="path" data-p="savings" aria-pressed="false" aria-controls="hxFollow"><span class="pi">₱</span><span><b>Savings</b><small>Magkano ang posibleng matipid?</small></span></button>
+    <button class="path" data-p="backup" aria-pressed="false" aria-controls="hxFollow"><span class="pi">⚡</span><span><b>Brownout backup</b><small>Ano ang gagana kapag brownout?</small></span></button>
+    <button class="path" data-p="setup" aria-pressed="false" aria-controls="hxFollow"><span class="pi">◆</span><span><b>Find my setup</b><small>Anong setup ang bagay sa akin?</small></span></button>
+    <button class="path path-book" data-p="book" aria-pressed="false"><span class="pi">✓</span><span><b>Book My Solar Consultation</b><small>May recent electric bill? Ihanda ito para mas realistic ang estimate.</small></span></button>
+  </div>
+  <div class="hx-scene" id="hxScene" aria-hidden="true">
+    <svg viewBox="0 0 640 440" class="scn" role="img">
+      <defs>
+        <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset=".7" stop-color="#ffe2b8"/></linearGradient>
+        <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204a"/><stop offset=".75" stop-color="#7a4b6e"/><stop offset="1" stop-color="#e88a4f"/></linearGradient>
+        <linearGradient id="wallF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efe3"/><stop offset="1" stop-color="#e8dccb"/></linearGradient>
+        <linearGradient id="pvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27407e"/><stop offset=".55" stop-color="#14275a"/><stop offset="1" stop-color="#3d5fae"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#ffc35a" stop-opacity="0"/></radialGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect class="sky-d" width="640" height="440" fill="url(#skyD)"/>
+      <rect class="sky-n" width="640" height="440" fill="url(#skyN)"/>
+      <g class="sun"><circle cx="520" cy="78" r="90" fill="url(#sunG)"/><circle cx="520" cy="78" r="30" fill="#ffd36b"/></g>
+      <g class="moon"><circle cx="520" cy="70" r="20" fill="#f3efd6"/><circle cx="528" cy="64" r="18" fill="#2a2f62"/></g>
+      <g class="stars" fill="#fff"><circle cx="80" cy="40" r="1.6"/><circle cx="170" cy="70" r="1.2"/><circle cx="300" cy="30" r="1.5"/><circle cx="410" cy="56" r="1.1"/><circle cx="600" cy="140" r="1.3"/><circle cx="40" cy="120" r="1"/></g>
+      <path d="M0 330 Q160 300 320 318 T640 310 V440 H0Z" fill="#7fb37a" class="hill"/>
+      <path d="M0 300 Q90 270 170 296 Q250 262 330 298" fill="#9cc690" opacity=".7" class="hill"/>
+      <!-- mango tree -->
+      <g class="tree"><rect x="62" y="262" width="10" height="70" rx="3" fill="#7a5638"/><circle cx="67" cy="246" r="38" fill="#3f8f4f"/><circle cx="44" cy="262" r="24" fill="#4a9d58"/><circle cx="92" cy="258" r="26" fill="#367f45"/></g>
+      <!-- house -->
+      <g class="house">
+        <rect x="150" y="236" width="300" height="118" fill="url(#wallF)"/>
+        <rect x="450" y="250" width="90" height="104" fill="#e4d6c2"/>
+        <rect x="150" y="160" width="200" height="80" fill="#f3e9db"/>
+        <path d="M134 168 L250 108 L366 168 Z" fill="#8f3b2c"/>
+        <path d="M134 168 L366 168 L366 176 L134 176Z" fill="#6f2d22"/>
+        <path d="M340 244 L460 196 L556 252 Z" fill="#9c4433"/>
+        <g class="pv">
+          <g transform="translate(170 140) skewX(-28) scale(1 .62)">
+            <rect width="168" height="70" rx="3" fill="url(#pvG)" stroke="#9fc0ff" stroke-width="1.6"/>
+            <path d="M42 0V70M84 0V70M126 0V70M0 35H168" stroke="#7fa3ef" stroke-width="1.2" opacity=".8"/>
+          </g>
+          <rect class="pv-glow" x="140" y="132" width="200" height="50" rx="8" fill="#fff3b0" opacity="0" filter="url(#soft)"/>
+        </g>
+        <rect x="172" y="186" width="44" height="40" rx="3" class="win w1"/><rect x="284" y="186" width="44" height="40" rx="3" class="win w2"/>
+        <rect x="172" y="262" width="56" height="48" rx="3" class="win w3"/><rect x="372" y="262" width="56" height="48" rx="3" class="win w4"/>
+        <rect x="262" y="272" width="48" height="82" rx="3" fill="#8a5a3c"/><circle cx="302" cy="314" r="2.6" fill="#f2c94c"/>
+        <rect x="466" y="282" width="60" height="72" rx="3" fill="#c9bba7"/><path d="M466 296H526M466 310H526M466 324H526M466 338H526" stroke="#b3a48f"/>
+        <!-- inverter + battery on side wall -->
+        <g class="gear"><rect x="410" y="318" width="26" height="30" rx="3" fill="#f4f6fa" stroke="#9aa6bd"/><rect x="415" y="323" width="16" height="6" rx="1" fill="#0b2447"/>
+          <rect x="440" y="316" width="20" height="38" rx="3" fill="#e9eef6" stroke="#9aa6bd"/><rect class="batlvl" x="444" y="321" width="12" height="28" rx="2" fill="#1e8e5a"/></g>
+        <rect x="140" y="350" width="410" height="8" fill="#b9ab96"/>
+        <!-- fence -->
+        <path d="M120 370H580" stroke="#d6cbb9" stroke-width="10"/><path d="M130 352V388M170 352V388M210 352V388M500 352V388M540 352V388M575 352V388" stroke="#c9bca8" stroke-width="5"/>
+      </g>
+      <!-- savings flow: panels -> inverter -> home -->
+      <path id="flowSave" class="flow f-save" d="M262 150 C 300 160, 420 200, 423 318 M423 318 C 380 300, 320 290, 286 300"/>
+      <g class="dots d-save"><circle r="5"/><circle r="5"/><circle r="5"/></g>
+      <!-- backup loads -->
+      <g class="loads">
+        <g class="ld" data-ld="Lights" transform="translate(196 206)"><circle r="15"/><text y="5">💡</text></g>
+        <g class="ld" data-ld="Ref" transform="translate(200 286)"><circle r="15"/><text y="5">🧊</text></g>
+        <g class="ld" data-ld="TV/WiFi" transform="translate(306 206)"><circle r="15"/><text y="5">📶</text></g>
+        <g class="ld" data-ld="Aircon" transform="translate(400 286)"><circle r="15"/><text y="5">❄️</text></g>
+        <g class="ld" data-ld="Pump" transform="translate(496 300)"><circle r="15"/><text y="5">💧</text></g>
+      </g>
+      <g class="bflows"></g>
+      <!-- setup: exploded components -->
+      <g class="exploded">
+        <rect x="0" y="0" width="640" height="440" fill="#0b2447" opacity=".55"/>
+        <g class="cmp c1" transform="translate(70 120)"><g transform="skewY(-12)"><rect width="150" height="96" rx="6" fill="url(#pvG)" stroke="#9fc0ff" stroke-width="2"/><path d="M37 0V96M75 0V96M112 0V96M0 48H150" stroke="#7fa3ef"/></g><rect x="6" y="104" width="138" height="10" rx="5" fill="#000" opacity=".2"/><text x="75" y="146" class="cl">Solar panels</text><text x="75" y="166" class="cs">Kumukuha ng araw</text></g>
+        <g class="cmp c2" transform="translate(262 128)"><rect x="18" y="0" width="80" height="110" rx="10" fill="#f4f6fa" stroke="#c4cddc" stroke-width="2"/><rect x="18" y="0" width="80" height="110" rx="10" fill="#000" opacity=".04"/><rect x="30" y="14" width="56" height="22" rx="3" fill="#0b2447"/><circle cx="40" cy="25" r="3" fill="#36d27a"/><path d="M30 50H86M30 60H86M30 70H86" stroke="#c4cddc" stroke-width="3"/><path d="M98 8 l14 -8 v110 l-14 8z" fill="#d8deea"/><text x="58" y="138" class="cl">Hybrid inverter</text><text x="58" y="158" class="cs">Nagpapatakbo ng bahay</text></g>
+        <g class="cmp c3" transform="translate(452 118)"><rect x="10" y="0" width="84" height="122" rx="10" fill="#eef2f8" stroke="#c4cddc" stroke-width="2"/><path d="M94 8 l14 -8 v122 l-14 8z" fill="#d3dbe8"/><rect x="24" y="16" width="56" height="12" rx="3" fill="#1e8e5a"/><rect x="24" y="34" width="56" height="12" rx="3" fill="#1e8e5a"/><rect x="24" y="52" width="56" height="12" rx="3" fill="#1e8e5a" opacity=".55"/><rect x="24" y="70" width="56" height="12" rx="3" fill="#c4cddc"/><text x="56" y="150" class="cl">Battery</text><text x="56" y="170" class="cs">Imbak para sa gabi</text></g>
+        <path class="xf" d="M222 170 H278 M374 182 H460"/>
+      </g>
+    </svg>
+    <p class="scene-note" id="sceneNote">Illustration lang — ang aktwal na setup ay idinidisenyo pagkatapos ng site inspection.</p>
+  </div>
+  <div class="hx-follow" id="hxFollow" aria-live="polite">
+    <div class="fp fp-idle"><p class="fp-lead">Pumili ng isa sa itaas para makita kung paano ito gumagana. Puwede kang lumipat anumang oras — hindi mawawala ang mga sagot mo.</p></div>
+    <div class="fp fp-savings" hidden>
+      <h3>Magkano ang posibleng matipid?</h3>
+      <p>Sa araw, ang kuryente mula sa panels ay diretsong ginagamit ng bahay mo — kaya mas kaunti ang kinukuha mo sa Meralco o coop. Ang personalized savings estimate ay depende sa aktwal mong konsumo at sa setup na ipo-propose namin.</p>
+      <p class="fq">Magkano ang average na monthly bill mo?</p>
+      <div class="chips" data-k="billRange">
+        <button data-v="2000" data-l="₱1,000–3,000">₱1,000–3,000</button><button data-v="4500" data-l="₱3,000–6,000">₱3,000–6,000</button><button data-v="8000" data-l="₱6,000–10,000">₱6,000–10,000</button><button data-v="15000" data-l="₱10,000–20,000">₱10,000–20,000</button><button data-v="25000" data-l="₱20,000 pataas">₱20,000+</button>
+      </div>
+      <p class="fp-out" id="fpSaveOut"></p>
+    </div>
+    <div class="fp fp-backup" hidden>
+      <h3>Ano ang gagana kapag brownout?</h3>
+      <p>Kapag may hybrid system na may battery, lilipat sa battery ang mga piniling appliance kapag nag-brownout. Ang kayang i-backup at kung gaano katagal ay depende sa laki ng battery at inverter, at sa mga appliance na sabay-sabay na gumagana — hindi lahat ay puwedeng sabay-sabay.</p>
+      <p class="fq">Alin ang gusto mong tuloy-tuloy kapag brownout? <small>(pumili ng ilan)</small></p>
+      <div class="chips multi" data-k="loads">
+        <button data-v="Lights">💡 Ilaw at electric fan</button><button data-v="Ref">🧊 Ref</button><button data-v="TV/WiFi">📶 TV at WiFi</button><button data-v="Aircon">❄️ Aircon</button><button data-v="Pump">💧 Water pump</button>
+      </div>
+      <p class="fp-out" id="fpBackOut"></p>
+    </div>
+    <div class="fp fp-setup" hidden>
+      <h3>Anong setup ang bagay sa'yo?</h3>
+      <p>Tatlong pangunahing parte: <b>solar panels</b> na gumagawa ng kuryente, <b>hybrid inverter</b> na nagpapatakbo ng bahay, at <b>battery</b> para sa gabi at brownout. Ang laki ng bawat isa ay depende sa konsumo, bubong, at budget mo.</p>
+      <p class="fq">Ano ang priority mo?</p>
+      <div class="chips" data-k="priority">
+        <button data-v="save">Tipid sa bill</button><button data-v="backup">Backup kapag brownout</button><button data-v="both">Pareho</button>
+      </div>
+      <p class="fp-out" id="fpSetOut"></p>
+    </div>
+    <div class="fp fp-book" hidden>
+      <h3>Tara, i-book natin ang consultation mo.</h3>
+      <p>Dadalhin ka namin sa booking form. Naka-save na ang mga pinili mo, at makikita mo ang buod bago mo i-submit.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band qs" id="sagot"><div class="wrap">
@@ -733,12 +914,14 @@ function go(i,scroll){
     Object.entries(BRANDS).map(([g,l])=>`<div class="brandgrp"><h3>${esc(tr(g))}</h3><div class="brands">${[...l,"Let the consultant recommend"].map(b=>`<label class="chip"><input type="radio" name="b_${esc(g)}" value="${esc(b)}" ${A.brands[g]===b?'checked':''} data-g="${esc(g)}">${esc(tr(b))}</label>`).join('')}</div></div>`).join('');}
   else if(s.book){const d=[];for(let k=1;d.length<10;k++){const t=new Date();t.setDate(t.getDate()+k);if(!CFG.closedDays.includes(t.getDay()))d.push(t)}
     h+=`<h2>${tr(`Book your solar consultation call`)}</h2><p class="hint">${tr(`Pick a day and time and how you would like us to call. Fields marked * are required.`)}</p>
+    ${(()=>{const tl=lang==='tl',c=calc(),pk=PACKS.find(x=>x.id===A.pack)||c.pack,rows=[[tl?'Monthly bill':'Monthly bill',A.billRange||peso(A.bill)],[tl?'Lokasyon':'Location',A.loc||'—'],[tl?'Backup kapag brownout':'Brownout backup',(A.loads||[]).join(', ')||'—'],[tl?'Priority':'Priority',(A.goals||[]).join(', ')||'—'],['Package',pk?pk.name:'—']];
+      return `<div class="res" style="padding:14px 16px"><b>${tl?'I-review ang mga sagot mo':'Review your answers'}</b><ul style="margin:6px 0 0;padding-left:18px;font-size:15px">${rows.map(([k,v])=>`<li>${esc(k)}: <b>${esc(v)}</b></li>`).join('')}</ul><p class="note" style="margin:6px 0 0">${tl?'May mali? Pindutin ang Back para baguhin, o isulat sa notes sa ibaba.':'Something off? Tap Back to change it, or add it in the notes below.'}</p></div>`})()}
     <label class="f" for="nm">${tr(`Your name`)} <span class="req">*</span></label><input id="nm" type="text" autocomplete="name" value="${esc(A.nm||'')}">
     <label class="f" for="ph">${tr(`Mobile number`)} <span class="req">*</span></label><input id="ph" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" value="${esc(A.ph||'')}">
     <label class="f">${tr(`Call me on`)} <span class="req">*</span></label>`+radio('app',[["Viber","Viber"],["WhatsApp","WhatsApp"],["Messenger","Messenger"],["Phone call","Regular phone call"],["Telegram","Telegram"]])+
     `<label class="f">${tr(`Day`)}</label><div class="days">${d.map(t=>{const v=t.toDateString();return`<label class="opt day"><input type="radio" name="day" value="${v}" ${A.day===v?'checked':''}><small>${t.toLocaleDateString('en-PH',{weekday:'short'})}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString('en-PH',{month:'short'})}</small></label>`}).join('')}</div>
     <label class="f">${tr(`Time`)}</label><div class="times">${CFG.hours.map(x=>`<label class="opt"><input type="radio" name="time" value="${x}" ${A.time===x?'checked':''}><b>${x}</b></label>`).join('')}</div>
-    <label class="f" for="nt">${tr(`Anything else we should know? (optional)`)}</label><textarea id="nt" rows="3">${esc(A.nt||'')}</textarea>`;}
+    <label class="f" for="nt">${tr(`Anything else we should know? (optional)`)}</label><textarea id="nt" rows="3" placeholder="${lang==='tl'?'Puwede mong i-edit ang buod na ito':'You can edit this summary'}">${esc(A.nt||'')}</textarea>`;}
   else if(s.done){const t=summary(),fn=esc((A.nm||'').split(' ')[0]),tl=lang==='tl',real=x=>x&&!/9000000000|yourpage/.test(x);
     const msgBtns=[real(CFG.viber)?`<a class="btn alt" href="viber://chat?number=${encodeURIComponent(CFG.viber)}" data-s>Viber</a>`:'',real(CFG.whatsapp)?`<a class="btn alt" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}" data-s>WhatsApp</a>`:'',real(CFG.messenger)?`<a class="btn alt" href="https://m.me/${CFG.messenger}" data-s>Messenger</a>`:''].join('');
     h+=`<h2>${tl?`Salamat, ${fn}!`:`Thank you, ${fn}!`}</h2>
@@ -821,7 +1004,7 @@ Call via: ${A.app||''}
 Schedule: ${A.day||''}, ${A.time||''}
 Location: ${A.loc||''}
 Property: ${A.prop||''} · Roof: ${A.roof||''} · Aircons: ${A.ac||'0'}
-Monthly bill: ${peso(A.bill)} (${A.prov||''})
+Monthly bill: ${A.billRange?A.billRange+' (≈'+peso(A.bill)+')':peso(A.bill)} (${A.prov||''})
 Usage: ${A.use||''} · Brownouts: ${A.brown||''}
 Goals: ${(A.goals||[]).join(', ')}
 Backup loads: ${(A.loads||[]).join(', ')}
@@ -897,6 +1080,43 @@ document.querySelectorAll('#langPick .lp-opt').forEach(b=>b.addEventListener('cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('langPick').hidden=true});
 
 
+
+/* ===== interactive hero paths ===== */
+{const hero=document.getElementById('hero');
+ if(hero){const scene=document.getElementById('hxScene'),say=document.getElementById('solmaSay'),paths=[...hero.querySelectorAll('.path')];
+  const LINES={savings:'Sa araw, diretso sa bahay mo ang kuryente mula sa panels. Ilagay ang range ng bill mo — ang personalized estimate ay ibibigay namin sa consultation.',
+   backup:'Gabi na at nag-brownout. Pumili ng mga appliance na gusto mong tuloy-tuloy — ang battery ang bahala sa kanila.',
+   setup:'Ito ang tatlong pangunahing parte ng solar setup. Sabihin mo kung ano ang priority mo.',
+   book:'Tara! Naka-save na ang mga pinili mo — makikita mo ang buod bago mo i-submit.'};
+  const LDPOS={Lights:[196,206],Ref:[200,286],'TV/WiFi':[306,206],Aircon:[400,286],Pump:[496,300]};
+  const WIN={Lights:['w1','w3'],Ref:['w3'],'TV/WiFi':['w2'],Aircon:['w4'],Pump:[]};
+  function drawLoads(){const sel=A.loads||[];const g=scene.querySelector('.bflows');
+    scene.querySelectorAll('.ld').forEach(l=>l.classList.toggle('on',sel.includes(l.dataset.ld)||sel.includes('All')));
+    scene.querySelectorAll('.win').forEach(w=>w.classList.remove('lit'));
+    sel.forEach(k=>(WIN[k]||[]).forEach(c=>scene.querySelector('.'+c)?.classList.add('lit')));
+    g.innerHTML=sel.filter(k=>LDPOS[k]).map(k=>{const[x,y]=LDPOS[k];return `<path d="M450 330 Q ${(450+x)/2} ${Math.min(y,330)-40} ${x} ${y+14}"/>`}).join('')}
+  function syncChips(){hero.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>{let on=false;
+    if(k==='billRange')on=A.billRange===b.dataset.l;else if(k==='loads')on=(A.loads||[]).includes(b.dataset.v);else if(k==='priority')on=A.priority===b.dataset.v;b.setAttribute('aria-pressed',on)})});
+    document.getElementById('fpSaveOut').textContent=A.billRange?`Naka-save: ${A.billRange} kada buwan. Ito ang gagamitin namin bilang panimulang numero — puwede mo itong itama sa form.`:'';
+    const L=(A.loads||[]).length;document.getElementById('fpBackOut').textContent=L?`${L} appliance ang napili. Sa consultation, sasabihin namin kung anong laki ng battery ang kailangan para sa mga ito at gaano katagal.`:'';
+    document.getElementById('fpSetOut').textContent=A.priority?({save:'Priority: tipid. Kadalasang grid-tie o maliit na hybrid ang tinitingnan para dito.',backup:'Priority: backup. Kailangan ng hybrid system na may battery.',both:'Priority: tipid at backup. Kadalasang hybrid system ang pinaka-swak.'})[A.priority]+' Ang final na rekomendasyon ay pagkatapos ng site inspection.':'';
+    drawLoads()}
+  function choose(p,fromUser){paths.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+    scene.className='hx-scene st-'+p;void scene.offsetWidth;scene.classList.add('play');
+    hero.querySelectorAll('.fp').forEach(f=>f.hidden=!f.classList.contains('fp-'+p));
+    say.textContent=LINES[p];
+    if(p==='book'){const parts=[];if(A.billRange)parts.push('Monthly bill: '+A.billRange);if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.priority)parts.push('Priority: '+({save:'savings',backup:'backup',both:'savings + backup'})[A.priority]);
+      const auto=parts.join('. ');if(auto&&(!A.nt||A.nt===A.ntAuto)){A.nt=auto;A.ntAuto=auto}save();setTimeout(()=>startFlow(),fromUser?450:0)}
+    if(fromUser&&matchMedia('(max-width:900px)').matches&&p!=='book')scene.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+  paths.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.p,true)));
+  hero.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=c.dataset.k;
+    if(k==='billRange'){A.billRange=b.dataset.l;A.bill=+b.dataset.v;const bi=document.getElementById('estBill');if(bi){bi.value=A.bill;bi.dispatchEvent(new Event('input'))}}
+    else if(k==='loads'){const v=b.dataset.v;A.loads=(A.loads||[]).filter(x=>x!=='All');A.loads=A.loads.includes(v)?A.loads.filter(x=>x!==v):[...A.loads,v];
+      const bf=scene.querySelector('.bflows');scene.classList.remove('play');void scene.offsetWidth;scene.classList.add('play')}
+    else if(k==='priority'){A.priority=b.dataset.v;A.goals=({save:['Save'],backup:['Backup'],both:['Save','Backup']})[b.dataset.v]}
+    save();syncChips()}));
+  syncChips()}}
+
 /* ===== landing: estimator, brownout scene, sticky CTA ===== */
 {const bi=document.getElementById('estBill'),br=document.getElementById('estRange');
  if(bi){const upd=()=>{const b=Math.max(0,+bi.value||0),kwh=b/CFG.rate,kw=Math.max(3,Math.round(kwh/CFG.kwhPerKwp*2)/2);
@@ -906,7 +1126,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
   bi.oninput=()=>{br.value=Math.min(+bi.value||0,40000);A.bill=+bi.value||A.bill;save();upd()};br.oninput=()=>{bi.value=br.value;A.bill=+br.value;save();upd()};
   if(A.bill){bi.value=A.bill;br.value=Math.min(A.bill,40000)}upd()}}
 {const h=document.getElementById('boHome');if(h)h.innerHTML=brownScene('boh')}
-{const stk=document.getElementById('stk'),hc=document.querySelector('.hero .cta-wrap');
+{const stk=document.getElementById('stk'),hc=document.querySelector('.hx-choices');
  if(stk&&hc&&'IntersectionObserver' in window){let heroVis=true;const sync=()=>{const on=!heroVis&&!document.body.classList.contains('flow');stk.hidden=!on;document.body.classList.toggle('stkon',on)};
   new IntersectionObserver(e=>{heroVis=e[0].isIntersecting;sync()}).observe(hc);
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']})}}

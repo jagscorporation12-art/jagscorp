@@ -69,7 +69,7 @@ if ($act === 'book') {
   $b = (array)($in['booking'] ?? []);
   $name = clip($b['nm'] ?? '', 80); $phone = clip($b['ph'] ?? '', 30);
   if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) out(['error' => 'Missing name or mobile number'], 400);
-  $keep = ['prop','bill','prov','use','brown','roof','ac','loc','when','pack','app','day','time','nt','lang'];
+  $keep = ['prop','bill','billRange','priority','prov','use','brown','roof','ac','loc','when','pack','app','day','time','nt','lang'];
   $rec = ['id' => 'B' . date('ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5)), 'created' => date('c'), 'name' => $name, 'phone' => $phone];
   foreach ($keep as $k) $rec[$k] = clip(is_scalar($b[$k] ?? '') ? ($b[$k] ?? '') : '', 400);
   foreach (['goals','loads'] as $k) $rec[$k] = array_map(function ($x) { return clip($x, 40); }, array_slice((array)($b[$k] ?? []), 0, 10));
