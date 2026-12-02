@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1846c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Solar Consultation</title>
+<meta name="theme-color" content="#0b2447"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Road to Zero Bill — Solar Consultation | SolarMall PH</title>
+<meta name="description" content="Sulit ba ang solar para sa bahay mo? Alamin ang posibleng matipid, ano ang kayang i-backup kapag brownout, at anong setup ang pasok sa budget mo. Book My Solar Consultation.">
+<link rel="icon" type="image/png" href="/shop/assets/favicon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +17,7 @@
    LAYOUT: one calm column per step, progress bar on top, sticky chat bubble bottom-right */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1020);--soft:light-dark(#f2f5fc,#141b31);--ink:light-dark(#111a2e,#eef2ff);--mute:light-dark(#4c5872,#a9b4d0);
---blue:light-dark(#1846c9,#5b84ff);--blue2:light-dark(#0f2f8c,#2d4fb8);--sun:#ffc93c;--line:light-dark(#dbe2f1,#26304d);--card:light-dark(#fff,#111830)}
+--blue:light-dark(#0b2447,#7ea6ff);--blue2:light-dark(#071a34,#0b2447);--sun:#ff8c1a;--green:#1e8e5a;--line:light-dark(#dbe2f1,#26304d);--card:light-dark(#fff,#111830)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -129,7 +131,7 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
  .times{grid-template-columns:repeat(3,minmax(0,1fr))}.times .opt{padding:10px 4px}.times .opt::after{display:none}
  .day::after{display:none}
  /* app mode */
- body.flow .hero,body.flow .whyb,body.flow footer,body.flow header.top{display:none}
+ body.flow .hero,body.flow .whyb,body.flow .qs,body.flow .proc,body.flow .closer,body.flow footer,body.flow header.top,body.flow .stk{display:none!important}
  body.flow .abar{display:flex;position:sticky;top:0;z-index:15;align-items:center;gap:8px;padding:8px 8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
  .abar button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:24px;border-radius:12px;cursor:pointer}
  .abar .mid{flex:1;text-align:center}.abar .mid b{font:700 15px Sora,sans-serif;display:block}.abar .mid small{color:var(--mute);font-size:12px}
@@ -295,28 +297,129 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .lp-flag{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:800 16px Sora,sans-serif;background:#ffc93c;color:#1a1300}
 .lp-opt[data-l=tl] .lp-flag{background:#1846c9;color:#fff}
 .lp-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#9fb6d6;font-size:26px;cursor:pointer}
+
+/* ===== SolarMall consult landing ===== */
+#start{display:none}body.started #start{display:block}
+header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}
+.logo-img{height:40px;width:auto;display:block}
+.hdr-cta{min-height:44px;padding:8px 18px;font-size:15px}
+.btn{background:var(--sun);color:#1f1200}
+.btn.cta{min-height:54px;padding:14px 26px;font-size:17px;font-weight:700;box-shadow:0 10px 24px rgba(255,140,26,.35)}
+.cta-help{margin:10px 0 0;font-size:14.5px;color:inherit;opacity:.85}
+.hero{background:linear-gradient(160deg,#071a34 0%,#0b2447 60%,#12345f 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1180px}
+.campaign{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.04em;color:#1f1200;background:var(--sun);padding:5px 12px;border-radius:30px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5vw,54px);margin-bottom:14px}
+.hero-copy p{font-size:17.5px;color:#dbe6f7;max-width:56ch;margin:0}
+.hero .cta-wrap{margin-top:24px}.hero .cta-help{color:#ffd8ae}
+.hero-points{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:#c9d6ec}
+.hero-points li::before{content:"✓ ";color:var(--sun);font-weight:700}
+.hero-img{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#12345f;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img img.fallback{object-position:50% 12%}
+.sec-t{font-size:clamp(26px,3.4vw,36px);margin-bottom:24px;color:var(--blue)}
+.qs{background:var(--soft)}
+.q-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border-radius:22px;padding:clamp(18px,3vw,32px);margin-bottom:18px;box-shadow:0 6px 24px rgba(11,36,71,.07)}
+.q-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 16px Sora,sans-serif;margin-bottom:10px}
+.q-card h3{font-size:clamp(21px,2.6vw,27px);color:var(--blue);margin-bottom:10px}
+.q-card p{margin:0 0 10px}
+.fine{font-size:13.5px;color:var(--mute)}
+.est{background:var(--soft);border-radius:18px;padding:18px}
+.est label{font-weight:600}
+.est-in{display:flex;align-items:baseline;gap:4px;font:800 40px Sora,sans-serif;color:var(--blue)}
+.est-in input{font:inherit;color:inherit;border:0;border-bottom:3px solid var(--line);background:none;width:6ch;padding:0}
+.est-in input::-webkit-inner-spin-button{-webkit-appearance:none}
+.est input[type=range]{width:100%;accent-color:var(--sun)}
+.est-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.est-out div{background:var(--card);border-radius:12px;padding:10px 12px}.est-out .wide{grid-column:1/-1}
+.est-out span{display:block;font-size:13px;color:var(--mute)}.est-out b{font:800 22px Sora,sans-serif;color:var(--blue);white-space:nowrap}
+.est-out .wide b{color:var(--green);font-size:26px}
+.loads{list-style:none;padding:0;margin:12px 0}.loads li{border-left:4px solid var(--sun);padding:6px 12px;margin-bottom:8px;background:var(--soft);border-radius:0 10px 10px 0}
+.loads b{display:block}.loads span{font-size:14px;color:var(--mute)}
+#boHome .bo{margin:0}
+.setups{display:grid;gap:10px}
+.su{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}.su b{font:700 18px Sora,sans-serif;color:var(--blue)}
+.su .tag{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;background:#fff1e2;color:#9a4a00;padding:2px 9px;border-radius:20px}
+.su p{margin:6px 0 0;font-size:15px}
+.mid-cta{text-align:center;margin-top:26px}
+.steps{list-style:none;counter-reset:st;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:st;background:var(--soft);border-radius:18px;padding:18px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1f1200;font:800 15px Sora,sans-serif;margin-bottom:8px}
+.steps b{display:block;font:700 18px Sora,sans-serif;color:var(--blue)}.steps p{margin:6px 0 0;font-size:15px}
+.prep{margin-top:20px;border:1.5px dashed var(--line);border-radius:18px;padding:16px 18px}.prep h3{font-size:18px;color:var(--blue);margin:0 0 6px}.prep ul{margin:0;padding-left:20px}
+.area{margin:16px 0 0;color:var(--mute)}
+.closer{background:linear-gradient(160deg,#071a34,#0b2447);color:#fff;text-align:center}.closer h2{font-size:clamp(28px,4vw,40px);margin:4px 0 20px}.closer .cta-help{color:#ffd8ae}
+footer{text-align:center}.foot-logo{height:34px;margin:0 auto 10px}footer a{color:var(--blue)}
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:16;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.stk .btn{width:100%;justify-content:center}
+body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+.req{color:#c0392b}.opt-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.skip{background:none;border:0;color:var(--mute);font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+.okbox{border-radius:16px;padding:14px 16px;font-weight:600}
+@media(min-width:601px){.stk{display:none!important}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.hero-img{aspect-ratio:4/3}
+ .q-card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hdr-cta{display:none}.logo-img{height:34px}.hero .btn.cta{width:100%;justify-content:center}.mid-cta .btn,.closer .btn{width:100%;justify-content:center}
+ .steps{grid-template-columns:minmax(0,1fr)}.est-in{font-size:34px}}
 </style>
 </head>
 <body>
-<header class="top" style="flex-wrap:nowrap"><div class="logo"><i></i><span id="brandName">Solar Consult</span></div><button class="btn blue" style="min-height:44px;padding:8px 16px" onclick="startFlow()" data-i="Free assessment">Free assessment</button><button class="btn alt lgb" onclick="setLang(lang==='tl'?'en':'tl')" style="min-height:44px;padding:8px 12px;color:var(--blue)" aria-label="Language">TL</button></header>
+<header class="top"><a class="logo" href="/" aria-label="SolarMall PH home"><img src="/shop/assets/logo_nav.png" alt="SolarMall PH — Solar for All" class="logo-img"></a><button class="btn hdr-cta" onclick="startFlow()">Book My Solar Consultation</button></header>
 
 <section class="band hero"><div class="wrap">
-  <div>
-    <h1 data-i="See how much solar can cut your electric bill">See how much solar can cut your electric bill</h1>
-    <p data-i="Answer a few quick questions — about 2 minutes. You&#39;ll get a recommended system size, estimated monthly savings, package options and the brands you can choose. Then book a free call with our solar consultant on Viber, WhatsApp, Messenger or phone.">Answer a few quick questions — about 2 minutes. You'll get a recommended system size, estimated monthly savings, package options and the brands you can choose. Then book a free call with our solar consultant on Viber, WhatsApp, Messenger or phone.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-      <a class="btn" href="#start" onclick="startFlow();return false" data-i="Start my free assessment">Start my free assessment</a>
-      <button class="btn alt" onclick="openChat()" data-i="Ask Engr. Sol a question">Ask Engr. Sol a question</button>
-      <button class="btn alt" onclick="demo()" data-i="View sample">View sample</button>
+  <div class="hero-copy">
+    <span class="campaign">Road to Zero Bill</span>
+    <h1>Sulit ba ang solar para sa bahay mo?</h1>
+    <p>Alamin kung anong solar setup ang bagay sa konsumo, bubong, at budget mo. Tutulungan ka naming maintindihan ang posibleng matipid, kung ano ang kayang i-backup kapag brownout, at kung magkano ang kailangan mong ihanda.</p>
+    <div class="cta-wrap"><a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a>
+      <p class="cta-help">May recent electric bill? Ihanda ito para mas realistic ang estimate.</p></div>
+    <ul class="hero-points"><li>Magkano ang posibleng matipid</li><li>Ano ang gagana kapag brownout</li><li>Anong setup ang pasok sa budget</li></ul>
+  </div>
+  <figure class="hero-img"><img src="hero.jpg" onerror="this.onerror=null;this.src='sol-full.jpg';this.classList.add('fallback')" alt="SolarMall engineer explaining a client's electric bill" width="960" height="720"></figure>
+</div></section>
+
+<section class="band qs" id="sagot"><div class="wrap">
+  <h2 class="sec-t">Tatlong tanong na sasagutin namin sa consultation</h2>
+  <article class="q-card" id="q1">
+    <div class="q-text"><span class="q-num">1</span><h3>Magkano ang posibleng matipid ko?</h3>
+      <p>Nagsisimula kami sa electric bill mo. Mula sa buwanang kWh na konsumo, tinatantya namin kung gaano kalaking solar system ang kailangan at kung magkano ang posibleng mabawas sa bill mo buwan-buwan.</p>
+      <p class="fine">Ang lahat ng savings na makikita mo ay <b>estimate</b> lang — batay sa konsumo mo, kondisyon ng site (bubong, lilim, direksyon), at sa system na ipo-propose namin.</p></div>
+    <div class="q-visual est"><label for="estBill">Average na monthly bill mo</label>
+      <div class="est-in">₱<input id="estBill" type="number" inputmode="numeric" min="500" max="200000" value="6000" aria-label="Monthly bill in pesos"></div>
+      <input id="estRange" type="range" min="1000" max="40000" step="500" value="6000" aria-label="Bill slider">
+      <div class="est-out"><div><span>Tantyang konsumo</span><b id="estKwh">—</b></div><div><span>Tantyang laki ng system</span><b id="estKw">—</b></div><div class="wide"><span>Posibleng matipid kada buwan</span><b id="estSave">—</b></div></div>
+      <p class="fine">Rough estimate: ≈₱12/kWh at ≈4 oras ng araw kada araw. Ang final na numero ay ibibigay pagkatapos ng consultation at site inspection.</p></div>
+  </article>
+  <article class="q-card" id="q2">
+    <div class="q-text"><span class="q-num">2</span><h3>Ano ang puwedeng gumana kapag brownout?</h3>
+      <p>Depende sa setup. Ang <b>grid-tie</b> system (walang battery) ay automatic na namamatay kapag brownout — para sa safety ng mga nag-aayos ng linya. Kung gusto mong may kuryente pa rin, kailangan ng <b>hybrid</b> system na may battery.</p>
+      <ul class="loads"><li><b>Ilaw, electric fan, WiFi, ref</b><span>Kadalasang kaya ng mas maliit na battery</span></li><li><b>Aircon, water pump, buong bahay</b><span>Kailangan ng mas malaking battery at inverter</span></li></ul>
+      <p class="fine">Sa consultation, itatanong namin kung ano ang gusto mong tuloy-tuloy na gumagana para tama ang laki ng battery.</p></div>
+    <div class="q-visual" id="boHome"></div>
+  </article>
+  <article class="q-card" id="q3">
+    <div class="q-text"><span class="q-num">3</span><h3>Anong setup ang pasok sa budget ko?</h3>
+      <p>Iba-iba ang bawat bahay, kaya hindi kami naglalagay ng presyo dito. Sa consultation, pag-uusapan natin ang budget mo at kung aling setup ang may pinakamagandang balik para sa'yo. Ang written quotation ay ibinibigay pagkatapos ng site inspection.</p></div>
+    <div class="q-visual setups">
+      <div class="su"><b>Grid-tie</b><span class="tag">Pinakamababang puhunan</span><p>Bawas-bill habang may araw. Walang backup kapag brownout.</p></div>
+      <div class="su"><b>Hybrid</b><span class="tag">Tipid + backup</span><p>May battery para sa gabi at brownout. Mas mataas ang puhunan kaysa grid-tie.</p></div>
+      <div class="su"><b>Off-grid</b><span class="tag">Walang Meralco o coop</span><p>Para sa farm, resort o liblib na lugar. Pinakamalaking battery ang kailangan.</p></div>
     </div>
-    <div class="trust"><span><b>Grid-tie, hybrid &amp; off-grid</b></span><span><b>Site visit</b> by technical engineers</span><span><b>Warranty</b> support after install</span></div>
-  </div>
-  <div class="heroav" id="heroAv">
-    <div class="glow"></div>
-    <div class="livew holo heroholo"><div class="live" id="heroStage"></div></div>
-    <div class="bub"><b>Engr. Sol</b><span id="heroSay" data-i="Hi! I'm your solar engineer assistant. Let's see how much you can save.">Hi! I'm your solar engineer assistant. Let's see how much you can save.</span>
-      <button class="btn" id="heroTalk" style="min-height:40px;padding:8px 14px;font-size:14px" data-i="▶ Talk to me">▶ Talk to me</button></div>
-  </div>
+  </article>
+  <div class="mid-cta"><a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a><p class="cta-help">May recent electric bill? Ihanda ito para mas realistic ang estimate.</p></div>
+</div></section>
+
+<section class="band proc" id="proseso"><div class="wrap">
+  <h2 class="sec-t">Ano ang mangyayari pagkatapos mong mag-book</h2>
+  <ol class="steps">
+    <li><b>Consultation</b><p>Tatawagan ka namin sa oras at app na pinili mo. Pag-uusapan natin ang bill, property, at goals mo.</p></li>
+    <li><b>Site inspection</b><p>Titingnan ng technical engineer namin ang bubong, sikat ng araw, electrical setup, at access para sa installation.</p></li>
+    <li><b>Custom solar design</b><p>Makakatanggap ka ng package recommendation: equipment, estimate, at timeline.</p></li>
+    <li><b>Installation at support</b><p>Ini-install at tine-test ng team ang system, at may post-handover guidance at warranty support pagkatapos.</p></li>
+  </ol>
+  <div class="prep"><h3>Ihanda bago ang consultation</h3><ul><li>Recent electric bill (o litrato nito)</li><li>Location ng bahay</li><li>Litrato ng bubong — optional</li></ul></div>
+  <p class="area"><b>Service area:</b> Base kami sa Bulacan, may opisina sa Baliwag at Bustos. Itanong sa consultation kung sakop ang location mo.</p>
 </div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -341,18 +444,12 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
   <g id="mini"><circle cx="60" cy="60" r="60" fill="#dfe7ff"/><g transform="translate(0 10)"><path d="M22 120c0-28 16-42 38-42s38 14 38 42z" fill="#1846c9"/><use href="#solhead" transform="translate(0 -4)"/></g></g>
 </defs></svg>
 
-<section class="band" id="start"><div class="abar"><button onclick="back()" aria-label="Back">‹</button><div class="mid"><b id="abT">Free solar assessment</b><small id="abS"></small></div><button onclick="home()" aria-label="Close">×</button><div class="pr"><i id="abP"></i></div></div><div id="app"></div></section>
+<section class="band" id="start"><div class="abar"><button onclick="back()" aria-label="Back">‹</button><div class="mid"><b id="abT">Solar consultation</b><small id="abS"></small></div><button onclick="home()" aria-label="Close">×</button><div class="pr"><i id="abP"></i></div></div><div id="app"></div></section>
 
-<section class="band whyb"><div class="wrap">
-  <h2>What happens after you book</h2>
-  <div class="why">
-    <div><h3>1. Consultation call</h3><p>Our consultant calls you at your chosen time on the app you prefer, reviews your answers and bill, and explains your options in plain language.</p></div>
-    <div><h3>2. Site visit</h3><p>A technical engineer checks your roof, wiring and shading so the system is sized right — no guesswork.</p></div>
-    <div><h3>3. Final quotation</h3><p>You get a written quote with your chosen brands, package, payment terms and installation schedule.</p></div>
-    <div><h3>4. Install &amp; support</h3><p>Our installer team sets up the system, then our warranty team monitors and supports you after.</p></div>
-  </div>
-</div></section>
-<footer><div class="wrap">Savings and sizes on this page are estimates based on your answers and average Philippine sun hours. Final system design and price are confirmed after the consultation and site visit.</div></footer>
+<section class="band closer"><div class="wrap"><span class="campaign">Road to Zero Bill</span><h2>Simulan sa isang consultation.</h2>
+  <a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a><p class="cta-help">May recent electric bill? Ihanda ito para mas realistic ang estimate.</p></div></section>
+<footer><div class="wrap"><img src="/shop/assets/logo_nav.png" alt="SolarMall PH" class="logo-img foot-logo"><p>Lahat ng savings, laki ng system at setup sa page na ito ay estimate lang — batay sa konsumo mo, kondisyon ng site, at sa system na ipo-propose namin. Ang final na design at presyo ay kinukumpirma pagkatapos ng consultation at site inspection.</p><p><a href="/">solarmallph.com</a></p></div></footer>
+<div class="stk" id="stk" hidden><a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a></div>
 
 <div id="langPick" role="dialog" aria-modal="true" aria-labelledby="lpT" hidden>
  <div class="lp-card">
@@ -387,11 +484,11 @@ const CFG={
   closedDays:[0]              // 0 = Sunday
 };
 const PACKS=[
- {id:"s3",kw:3,name:"Starter 3 kW",type:"Hybrid",bat:"5 kWh battery",price:"from ₱180,000",fit:"Bills ₱2,500–5,000",items:["6–7 panels","3 kW hybrid inverter","Lights, fans, ref backup"]},
- {id:"h6",kw:6,name:"Home 6 kW",type:"Hybrid",bat:"10 kWh battery",price:"from ₱330,000",fit:"Bills ₱5,000–10,000",items:["12–13 panels","6 kW hybrid inverter","1–2 aircons in daytime"]},
- {id:"p8",kw:8,name:"Plus 8 kW",type:"Hybrid",bat:"15 kWh battery",price:"from ₱450,000",fit:"Bills ₱10,000–15,000",items:["16–17 panels","8 kW hybrid inverter","Whole-house backup"]},
- {id:"m12",kw:12,name:"Max 12 kW",type:"Hybrid",bat:"20 kWh battery",price:"from ₱650,000",fit:"Bills ₱15,000–25,000",items:["24–25 panels","12 kW hybrid inverter","Large homes, small shops"]},
- {id:"c20",kw:20,name:"Business 20 kW+",type:"Grid-tie / Hybrid",bat:"Optional",price:"custom quote",fit:"Bills ₱25,000 and up",items:["Commercial roofs","3-phase options","Net-metering ready"]}
+ {id:"s3",kw:3,name:"Starter 3 kW",type:"Hybrid",bat:"5 kWh battery",price:"Quote after site inspection",fit:"Bills ₱2,500–5,000",items:["6–7 panels","3 kW hybrid inverter","Lights, fans, ref backup"]},
+ {id:"h6",kw:6,name:"Home 6 kW",type:"Hybrid",bat:"10 kWh battery",price:"Quote after site inspection",fit:"Bills ₱5,000–10,000",items:["12–13 panels","6 kW hybrid inverter","1–2 aircons in daytime"]},
+ {id:"p8",kw:8,name:"Plus 8 kW",type:"Hybrid",bat:"15 kWh battery",price:"Quote after site inspection",fit:"Bills ₱10,000–15,000",items:["16–17 panels","8 kW hybrid inverter","Whole-house backup"]},
+ {id:"m12",kw:12,name:"Max 12 kW",type:"Hybrid",bat:"20 kWh battery",price:"Quote after site inspection",fit:"Bills ₱15,000–25,000",items:["24–25 panels","12 kW hybrid inverter","Large homes, small shops"]},
+ {id:"c20",kw:20,name:"Business 20 kW+",type:"Grid-tie / Hybrid",bat:"Optional",price:"Quote after site inspection",fit:"Bills ₱25,000 and up",items:["Commercial roofs","3-phase options","Net-metering ready"]}
 ];
 const BRANDS={
  "Solar panels":["Jinko","LONGi","Trina","JA Solar","Canadian Solar","Aiko"],
@@ -430,8 +527,8 @@ const TL={
 "City / municipality and province":"Lungsod / bayan at probinsya","e.g. Baliwag, Bulacan":"hal. Baliwag, Bulacan","Timeline":"Kailan","As soon as possible":"Sa lalong madaling panahon","Within 1–3 months":"Sa loob ng 1–3 buwan","Just researching":"Nagtatanong-tanong pa lang",
 "Here is your estimate! I picked the package that fits you best, but feel free to choose another.":"Heto ang estimate mo! Pinili ko ang package na pinaka-bagay sa'yo, pero pwede kang pumili ng iba.",
 "Do you have favorite brands? Pick them here, or let our consultant recommend.":"May paborito ka bang brand? Piliin dito, o hayaan ang consultant namin na mag-rekomenda.",
-"Last step! Choose when and how you want our consultant to call you. It is free, and there is no obligation.":"Huling hakbang na! Piliin kung kailan at paano ka tatawagan ng consultant namin. Libre ito at walang obligasyon.",
-"You are all set! Please send your booking to our team so we can confirm your schedule. Talk soon!":"Ayos na! Paki-send ang booking mo sa team namin para ma-confirm ang schedule mo. Usap tayo soon!",
+"Last step! Choose when and how you want our consultant to call you.":"Last step na! Piliin mo kung kailan at paano ka namin tatawagan.",
+"Thank you! We received your request. Our team will call you to confirm your schedule. Talk soon!":"Salamat! Natanggap na namin ang request mo. Tatawagan ka ng team namin para i-confirm ang schedule. Usap tayo soon!",
 "Nice, a house! Homes are perfect for hybrid solar.":"Ayos, bahay! Bagay na bagay ang hybrid solar sa bahay.",
 "Got it. Townhouses work great, we'll just check your roof space.":"Sige. Pwedeng-pwede sa townhouse, titingnan lang namin ang espasyo sa bubong.",
 "Great! Businesses use most power in the daytime, so solar pays back fast.":"Maganda! Sa araw gumagamit ng kuryente ang negosyo, kaya mabilis bumawi ang solar.",
@@ -450,13 +547,13 @@ const TL={
 "GI roofing is the easiest to mount panels on.":"Pinakamadaling kabitan ng panels ang yero.","Concrete deck, we'll use a tilted frame for the best sun.":"Konkretong deck, gagamit kami ng nakahilig na frame para sa pinakamagandang araw.","Tile roofs need special hooks, our installers handle that.":"May espesyal na hooks para sa tile roof, kami na ang bahala.","No problem, ground mounting works great.":"Walang problema, maganda rin ang ground mount.","No worries, our engineer will check during the site visit.":"Huwag mag-alala, titingnan ng engineer namin sa site visit.",
 "Your solar estimate":"Ang solar estimate mo","System size":"Laki ng system","Type":"Klase","Est. monthly savings":"Tantyang tipid kada buwan","Yearly savings":"Tipid kada taon","Bill today":"Bill ngayon","With solar":"May solar",
 "Choose a package":"Pumili ng package","We've marked the best fit — you can pick another.":"Minarkahan namin ang pinaka-bagay — pwede kang pumili ng iba.","Best fit":"Bagay sa'yo",
-"Sample prices — final quotation depends on brands, roof and wiring.":"Sample na presyo — ang final quotation ay depende sa brand, bubong at wiring.",
+"Final price depends on your consumption, roof, brands and wiring — confirmed in a written quotation after site inspection.":"Ang final na presyo ay depende sa konsumo, bubong, brands at wiring — makukuha sa written quotation pagkatapos ng site inspection.",
 "Pick your preferred brands":"Piliin ang gusto mong brands","Solar panels":"Solar panels","Inverter":"Inverter","Battery":"Battery","Let the consultant recommend":"Bahala na ang consultant",
-"Book your free consultation call":"Mag-book ng libreng consultation call","Your name":"Pangalan mo","Mobile number":"Mobile number","Call me on":"Tawagan ako sa","Regular phone call":"Regular na tawag","Day":"Araw","Time":"Oras","Anything else we should know? (optional)":"May iba pa ba kaming dapat malaman? (optional)",
+"Book your solar consultation call":"Mag-book ng solar consultation call","Pick a day and time and how you would like us to call. Fields marked * are required.":"Piliin ang araw, oras, at paano ka namin tatawagan. Required ang may *.","Optional":"Optional","Skip":"Laktawan","Please enter your city or municipality.":"Ilagay ang lungsod o bayan mo.","Your name":"Pangalan mo","Mobile number":"Mobile number","Call me on":"Tawagan ako sa","Regular phone call":"Regular na tawag","Day":"Araw","Time":"Oras","Anything else we should know? (optional)":"May iba pa ba kaming dapat malaman? (optional)",
 "Back":"Bumalik","Next":"Susunod","Confirm booking":"I-confirm ang booking","Edit booking":"I-edit ang booking","Start over":"Ulitin",
 "Copy summary":"Kopyahin ang summary","Send on Viber":"I-send sa Viber",
 "Please choose an option.":"Pumili muna ng sagot.","Please enter a monthly bill of at least ₱500.":"Ilagay ang bill na hindi bababa sa ₱500.","Please enter your location and timeline.":"Ilagay ang lugar at kailan mo balak magpakabit.","Please enter your name.":"Ilagay ang pangalan mo.","Please enter a valid mobile number.":"Ilagay ang tamang mobile number.","Please choose an app, a day and a time.":"Pumili ng app, araw at oras.",
-"Free solar assessment":"Libreng solar assessment","Your estimate":"Ang estimate mo","Choose brands":"Pumili ng brands","Book a call":"Mag-book ng tawag","All set!":"Ayos na!","Booking ready":"Handa na ang booking",
+"Solar consultation":"Solar consultation","Your estimate":"Ang estimate mo","Choose brands":"Pumili ng brands","Book a call":"Mag-book ng tawag","All set!":"Ayos na!","Booking ready":"Handa na ang booking",
 "Lights, fans, ref backup":"Backup ng ilaw, fan, ref","1–2 aircons in daytime":"1–2 aircon sa araw","Whole-house backup":"Backup ng buong bahay","Large homes, small shops":"Malaking bahay, maliit na tindahan","Commercial roofs":"Commercial na bubong","Net-metering ready":"Handa sa net metering",
 "How much does solar cost?":"Magkano ang solar?","Do I need a battery?":"Kailangan ko ba ng battery?","What brands do you use?":"Anong brands ang gamit ninyo?",
 "See how much solar can cut your electric bill":"Alamin kung gaano kalaki ang matitipid mo sa solar",
@@ -465,25 +562,25 @@ const TL={
 "Hi! I'm your solar engineer assistant. Let's see how much you can save.":"Hi! Ako ang solar engineer assistant mo. Alamin natin kung magkano ang matitipid mo.",
 "▶ Talk to me":"▶ Kausapin ako"
 };
-Object.assign(TL,{"Hi, I'm Engr. Sol! I'll guide you through a quick 2-minute assessment. First, what kind of property is this for?": "Hi! Ako si Engr. Sol. Tutulungan kita sa quick 2-minute assessment. Una, para saan ba ang solar mo?", "Next, how much is your electric bill every month? An estimate is okay.": "Next, magkano ang average na bill mo sa kuryente every month? Okay lang kahit estimate.", "When do you use the most electricity — daytime or at night? This tells me if you need a battery.": "Kailan kayo pinakamaraming gumagamit ng kuryente, sa umaga o sa gabi? Dito ko malalaman kung kailangan mo ng battery.", "What's most important to you? You can pick more than one.": "Ano ang pinaka-importante sa'yo? Pwede kang pumili ng higit sa isa.", "How often do you get brownouts in your area?": "Gaano kadalas ang brownout sa lugar n'yo?", "During a brownout, what do you want to keep running?": "Kapag nag-brownout, ano ang gusto mong tuloy-tuloy na gumagana?", "Tell me about your roof, and how many aircons you have.": "Kwento mo naman ang bubong n'yo, at ilan ang aircon sa bahay.", "Almost done! Where is the property, and when are you planning to install?": "Konti na lang! Saan ang location, at kailan mo balak magpa-install?", "Here is your estimate! I picked the package that fits you best, but feel free to choose another.": "Ito na ang estimate mo! Pinili ko na 'yung package na pinaka-swak sa'yo, pero pwede ka pang pumili ng iba.", "Do you have favorite brands? Pick them here, or let our consultant recommend.": "May favorite brand ka ba? Piliin mo dito, o hayaan mo na lang ang consultant namin na mag-recommend.", "Last step! Choose when and how you want our consultant to call you. It is free, and there is no obligation.": "Last step na! Piliin mo kung kailan at paano ka namin tatawagan. Libre 'to at walang obligasyon.", "You are all set! Please send your booking to our team so we can confirm your schedule. Talk soon!": "Ayos, all set ka na! I-send mo lang ang booking mo sa team namin para ma-confirm ang schedule. Usap tayo soon!", "Nice, a house! Homes are perfect for hybrid solar.": "Ayos, bahay pala! Swak na swak ang hybrid solar sa bahay.", "Got it. Townhouses work great, we'll just check your roof space.": "Okay! Pwedeng-pwede sa townhouse, titingnan lang namin ang space sa bubong.", "Great! Businesses use most power in the daytime, so solar pays back fast.": "Nice! Sa negosyo, sa umaga ang malakas na gamit ng kuryente, kaya mabilis bumawi ang solar.", "Farms are ideal. Solar can run your pumps and can even go fully off-grid.": "Perfect ang farm! Kaya ng solar ang water pump, at pwede pang full off-grid.", "Perfect! Daytime use means solar powers you directly. That's the fastest payback.": "Perfect! Kung sa umaga ang gamit, diretso sa solar. 'Yan ang pinakamabilis bumawi.", "Okay, mostly at night. A battery will store your daytime solar for the evening.": "Okay, mostly sa gabi. 'Yung battery ang mag-iipon ng solar sa umaga para magamit mo pag gabi.", "Day and night, got it. A hybrid system with battery covers both.": "Umaga at gabi, gets ko. Kayang-kaya 'yan ng hybrid system na may battery.", "Lucky you! A battery is optional then, but nice to have.": "Buti naman! Optional ang battery sa'yo, pero maganda pa ring meron.", "A few times a month. A battery will keep your essentials running.": "Ilang beses kada buwan, ha. Sa battery, tuloy pa rin ang mga importanteng gamit mo.", "Weekly brownouts? A hybrid system will be a big relief for you.": "Linggo-linggo ang brownout? Naku, malaking ginhawa sa'yo ang hybrid system.", "Great, let's get you saving soon!": "Sige, simulan na natin ang pagtitipid mo!", "Perfect timing, that gives us room for the site visit and permits.": "Sakto ang timing, may oras pa para sa site visit at permits.", "No problem, it's smart to compare first.": "Walang problema, mas okay talaga na nagkukumpara muna.", "Noted! I'll include battery backup so you're never left in the dark.": "Noted! Isasama ko ang battery backup para hindi ka na mawalan ng ilaw.", "Saving money it is! Let's maximize your savings.": "Tipid ang goal natin! Sige, i-maximize natin ang savings mo.", "Aircon backup needs a bigger battery. I'll factor that in.": "Para sa aircon, mas malaking battery ang kailangan. Isasama ko 'yan sa computation.", "Got it. I'll size the battery for those essentials.": "Sige, itutugma ko ang battery sa mga gamit na 'yan.", "GI roofing is the easiest to mount panels on.": "Madaling kabitan ng panels ang yero, ayos 'yan.", "Concrete deck, we'll use a tilted frame for the best sun.": "Concrete deck? Gagamit kami ng tilted frame para sakto sa araw.", "Tile roofs need special hooks, our installers handle that.": "Sa tile roof, may special hooks kami. Kami na ang bahala.", "No problem, ground mounting works great.": "No problem, maganda rin ang ground mount.", "No worries, our engineer will check during the site visit.": "Don't worry, titingnan 'yan ng engineer namin sa site visit."});
+Object.assign(TL,{"Hi, I'm Engr. Sol! I'll guide you through a quick 2-minute assessment. First, what kind of property is this for?": "Hi! Ako si Engr. Sol. Tutulungan kita sa quick 2-minute assessment. Una, para saan ba ang solar mo?", "Next, how much is your electric bill every month? An estimate is okay.": "Next, magkano ang average na bill mo sa kuryente every month? Okay lang kahit estimate.", "When do you use the most electricity — daytime or at night? This tells me if you need a battery.": "Kailan kayo pinakamaraming gumagamit ng kuryente, sa umaga o sa gabi? Dito ko malalaman kung kailangan mo ng battery.", "What's most important to you? You can pick more than one.": "Ano ang pinaka-importante sa'yo? Pwede kang pumili ng higit sa isa.", "How often do you get brownouts in your area?": "Gaano kadalas ang brownout sa lugar n'yo?", "During a brownout, what do you want to keep running?": "Kapag nag-brownout, ano ang gusto mong tuloy-tuloy na gumagana?", "Tell me about your roof, and how many aircons you have.": "Kwento mo naman ang bubong n'yo, at ilan ang aircon sa bahay.", "Almost done! Where is the property, and when are you planning to install?": "Konti na lang! Saan ang location, at kailan mo balak magpa-install?", "Here is your estimate! I picked the package that fits you best, but feel free to choose another.": "Ito na ang estimate mo! Pinili ko na 'yung package na pinaka-swak sa'yo, pero pwede ka pang pumili ng iba.", "Do you have favorite brands? Pick them here, or let our consultant recommend.": "May favorite brand ka ba? Piliin mo dito, o hayaan mo na lang ang consultant namin na mag-recommend.", "Last step! Choose when and how you want our consultant to call you.": "Last step na! Piliin mo kung kailan at paano ka namin tatawagan.", "Thank you! We received your request. Our team will call you to confirm your schedule. Talk soon!": "Salamat! Natanggap na namin ang request mo. Tatawagan ka ng team namin para i-confirm ang schedule. Usap tayo soon!", "Nice, a house! Homes are perfect for hybrid solar.": "Ayos, bahay pala! Swak na swak ang hybrid solar sa bahay.", "Got it. Townhouses work great, we'll just check your roof space.": "Okay! Pwedeng-pwede sa townhouse, titingnan lang namin ang space sa bubong.", "Great! Businesses use most power in the daytime, so solar pays back fast.": "Nice! Sa negosyo, sa umaga ang malakas na gamit ng kuryente, kaya mabilis bumawi ang solar.", "Farms are ideal. Solar can run your pumps and can even go fully off-grid.": "Perfect ang farm! Kaya ng solar ang water pump, at pwede pang full off-grid.", "Perfect! Daytime use means solar powers you directly. That's the fastest payback.": "Perfect! Kung sa umaga ang gamit, diretso sa solar. 'Yan ang pinakamabilis bumawi.", "Okay, mostly at night. A battery will store your daytime solar for the evening.": "Okay, mostly sa gabi. 'Yung battery ang mag-iipon ng solar sa umaga para magamit mo pag gabi.", "Day and night, got it. A hybrid system with battery covers both.": "Umaga at gabi, gets ko. Kayang-kaya 'yan ng hybrid system na may battery.", "Lucky you! A battery is optional then, but nice to have.": "Buti naman! Optional ang battery sa'yo, pero maganda pa ring meron.", "A few times a month. A battery will keep your essentials running.": "Ilang beses kada buwan, ha. Sa battery, tuloy pa rin ang mga importanteng gamit mo.", "Weekly brownouts? A hybrid system will be a big relief for you.": "Linggo-linggo ang brownout? Naku, malaking ginhawa sa'yo ang hybrid system.", "Great, let's get you saving soon!": "Sige, simulan na natin ang pagtitipid mo!", "Perfect timing, that gives us room for the site visit and permits.": "Sakto ang timing, may oras pa para sa site visit at permits.", "No problem, it's smart to compare first.": "Walang problema, mas okay talaga na nagkukumpara muna.", "Noted! I'll include battery backup so you're never left in the dark.": "Noted! Isasama ko ang battery backup para hindi ka na mawalan ng ilaw.", "Saving money it is! Let's maximize your savings.": "Tipid ang goal natin! Sige, i-maximize natin ang savings mo.", "Aircon backup needs a bigger battery. I'll factor that in.": "Para sa aircon, mas malaking battery ang kailangan. Isasama ko 'yan sa computation.", "Got it. I'll size the battery for those essentials.": "Sige, itutugma ko ang battery sa mga gamit na 'yan.", "GI roofing is the easiest to mount panels on.": "Madaling kabitan ng panels ang yero, ayos 'yan.", "Concrete deck, we'll use a tilted frame for the best sun.": "Concrete deck? Gagamit kami ng tilted frame para sakto sa araw.", "Tile roofs need special hooks, our installers handle that.": "Sa tile roof, may special hooks kami. Kami na ang bahala.", "No problem, ground mounting works great.": "No problem, maganda rin ang ground mount.", "No worries, our engineer will check during the site visit.": "Don't worry, titingnan 'yan ng engineer namin sa site visit."});
 const TLFAQ=[
- [/book|call|schedule|appoint|talk|tawag/i,"Sige! I-tap ang \"Simulan ang libreng assessment\" — 2 minuto lang, at sa dulo pipili ka ng araw, oras at app (Viber, WhatsApp, Messenger o tawag) para sa libreng consultation."],
- [/price|cost|magkano|how much|presyo|budget|halaga/i,"Ang hybrid packages namin ay nagsisimula sa mga ₱180,000 para sa 3 kW na may battery, at tumataas ayon sa laki. Depende ito sa buwanang bill mo. Sagutan ang 2-minutong assessment para makita ang package at tipid mo, tapos bibigyan ka ng consultant ng eksaktong quote sa libreng tawag."],
+ [/book|call|schedule|appoint|talk|tawag/i,"Sige! I-tap ang \"Book My Solar Consultation\" — sagutin ang ilang mabilis na tanong, tapos pumili ng araw, oras at app (Viber, WhatsApp, Messenger o tawag) para sa consultation call mo."],
+ [/price|cost|magkano|how much|presyo|budget|halaga/i,"Depende ito sa konsumo mo, sa bubong, at sa setup na pipiliin mo (grid-tie, hybrid o off-grid). Pagkatapos ng maikling consultation at site inspection, bibigyan ka namin ng written quotation. I-tap ang \"Book My Solar Consultation\" para magsimula."],
  [/battery|baterya|night|gabi/i,"Iniimbak ng battery ang solar sa araw para magamit sa gabi, at tuloy ang kuryente kahit brownout. Kung sa gabi ka madalas gumamit o madalas ang brownout, hybrid na may battery ang pinakabagay. Kung sa araw lang, grid-tie (walang battery) ang pinakamabilis bumawi."],
  [/brownout|outage|blackout|walang kuryente/i,"Sa hybrid system, awtomatikong tuloy ang ilaw, ref, WiFi, at pati aircon sa mas malaking system kapag brownout."],
  [/brand|panel|inverter|deye|jinko|longi|growatt|huawei/i,"Tier-1 panels ang kinakabit namin tulad ng Jinko, LONGi, Trina at JA Solar; inverters tulad ng Deye, Growatt, Solis at Huawei; at batteries tulad ng Deye, Dyness at Pylontech. Pwede mong piliin ang gusto mo sa assessment."],
  [/net ?meter/i,"Sa net metering, pwede mong ibenta ang sobrang solar sa Meralco o coop bilang bill credit. Tutulungan ka namin sa application."],
- [/warrant/i,"Mahaba ang performance warranty ng panels (kadalasan 25 taon pataas) at ilang taon sa inverter at battery, depende sa brand. May after-install support at online monitoring din ang technical team namin."],
+ [/warrant/i,"Ang warranty coverage ay depende sa brand ng panels, inverter at battery ng system mo. Ipapaliwanag namin ang eksaktong coverage sa quotation, at may warranty team kami na tutulong pagkatapos ng installation."],
  [/install|gaano katagal|how long|days|tagal/i,"Karaniwang 1–3 araw ang kabit sa bahay pagkatapos ng site visit at permits."],
  [/install?ment|hulugan|payment|financ|bayad|hulog/i,"May flexible payment terms kami — itanong sa consultation call para maitugma sa budget mo."],
- [/save|tipid|savings|bill/i,"Karamihan ng clients namin ay nakakatipid ng 50–90% sa bill, depende sa laki ng system at gamit. Ilagay ang bill mo sa assessment para makita ang sarili mong estimate."],
+ [/save|tipid|savings|bill/i,"Depende ang matitipid sa konsumo mo, kondisyon ng site, at sa system na ipo-propose namin. Ilagay ang bill mo sa assessment para makita ang sarili mong estimate."],
  [/aircon|ac\b/i,"Oo, kaya ng solar ang aircon — kadalasan 6 kW pataas para sa 1–2 inverter aircon sa araw. Nagkakabit din kami ng aircon kung kailangan mo."]
 ];
 let lang='en';try{lang=localStorage.getItem('solL')||'en'}catch(e){}
 const tr=x=>lang==='tl'&&TL[x]||x;
 const isTag=q=>/\b(ang|ng|mga|po|ba|magkano|paano|kailan|ilan|sa|ko|ako|namin|kayo|kami|pwede|gusto|wala|meron|ano)\b/i.test(q);
 
-document.getElementById('brandName').textContent=CFG.name;
+{const bn=document.getElementById('brandName');if(bn)bn.textContent=CFG.name;}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
 const A={bill:6000,brands:{}};
@@ -493,7 +590,7 @@ const save=()=>{try{localStorage.setItem('solarA',JSON.stringify(A))}catch(e){}}
 const radio=(k,list,multi)=>`<div class="opts">${list.map(([v,t,s])=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${k}" value="${esc(v)}" ${(multi?(A[k]||[]).includes(v):A[k]===v)?'checked':''}><b>${esc(tr(t))}</b>${s?`<small>${esc(tr(s))}</small>`:''}</label>`).join('')}</div>`;
 
 const STEPS=[
- {say:"Hi, I'm Engr. Sol! I'll guide you through a quick 2-minute assessment. First, what kind of property is this for?",t:"What kind of property is this for?",h:"This helps us pick the right system type.",need:"prop",
+ {say:"Hi, I'm Engr. Sol! I'll guide you through a quick 2-minute assessment. First, what kind of property is this for?",t:"What kind of property is this for?",h:"This helps us pick the right system type.",need:"prop",opt:1,
   r:()=>radio('prop',[["House","House","Bungalow or 2-storey"],["Apartment/Townhouse","Townhouse / apartment"],["Business","Business / shop","Store, office, resto"],["Farm","Farm / resort","Pumps, poultry, off-grid"]])},
  {say:"Next, how much is your electric bill every month? An estimate is okay.",t:"What's your average monthly electric bill?",h:"Use your Meralco / electric coop bill. An estimate is fine.",
   r:()=>`<div class="bill">₱<input id="billIn" type="number" inputmode="numeric" min="500" max="200000" value="${A.bill}" aria-label="Monthly bill in pesos"></div>
@@ -504,15 +601,15 @@ const STEPS=[
    i.oninput=()=>{A.bill=+i.value||0;r.value=Math.min(A.bill,60000);save()};r.oninput=()=>{A.bill=+r.value;i.value=r.value;save()};
    document.getElementById('prov').onchange=e=>{A.prov=e.target.value;save()};A.prov=A.prov||'Meralco'},
   ok:()=>A.bill>=500||'Please enter a monthly bill of at least ₱500.'},
- {say:"When do you use the most electricity — daytime or at night? This tells me if you need a battery.",t:"When do you use the most electricity?",h:"Solar produces during the day; batteries cover the night.",need:"use",
+ {say:"When do you use the most electricity — daytime or at night? This tells me if you need a battery.",t:"When do you use the most electricity?",h:"Solar produces during the day; batteries cover the night.",need:"use",opt:1,
   r:()=>radio('use',[["Day","Mostly daytime","Work-from-home, business hours"],["Night","Mostly at night","Aircon at night, everyone out by day"],["Both","Both day and night"]])},
- {say:"What's most important to you? You can pick more than one.",t:"What matters most to you?",h:"Choose all that apply.",need:"goals",multi:1,
+ {say:"What's most important to you? You can pick more than one.",t:"What matters most to you?",h:"Choose all that apply.",need:"goals",opt:1,multi:1,
   r:()=>radio('goals',[["Save","Lower my monthly bill"],["Backup","Backup during brownouts"],["Offgrid","Go fully off-grid"],["Netmeter","Sell excess power (net metering)"]],1)},
- {say:"How often do you get brownouts in your area?",t:"How often do you experience brownouts?",need:"brown",
+ {say:"How often do you get brownouts in your area?",t:"How often do you experience brownouts?",need:"brown",opt:1,
   r:()=>brownScene()+radio('brown',[["Rare","Rarely"],["Monthly","A few times a month"],["Weekly","Weekly or more"]])},
- {say:"During a brownout, what do you want to keep running?",t:"What should run during a brownout?",h:"Choose all that apply.",need:"loads",multi:1,
+ {say:"During a brownout, what do you want to keep running?",t:"What should run during a brownout?",h:"Choose all that apply.",need:"loads",opt:1,multi:1,
   r:()=>radio('loads',[["Lights","Lights & fans"],["Ref","Refrigerator"],["TV/WiFi","TV, WiFi, gadgets"],["Aircon","Aircon"],["Pump","Water pump"],["All","Whole house"]],1)},
- {say:"Tell me about your roof, and how many aircons you have.",t:"Tell us about your roof",need:"roof",
+ {say:"Tell me about your roof, and how many aircons you have.",t:"Tell us about your roof",need:"roof",opt:1,
   r:()=>radio('roof',[["GI","GI / metal sheet"],["Concrete","Concrete deck"],["Tile","Tile / shingles"],["Ground","No roof space – ground mount"],["Unsure","Not sure"]])
    +`<label class="f" for="ac">${tr(`How many aircons do you have?`)}</label><select id="ac">${["0","1","2","3","4","5+"].map(x=>`<option ${A.ac===x?'selected':''}>${x}</option>`).join('')}</select>`,
   bind:()=>{A.ac=A.ac||'0';document.getElementById('ac').onchange=e=>{A.ac=e.target.value;save()}}},
@@ -520,14 +617,14 @@ const STEPS=[
   r:()=>`<label class="f" for="loc">${tr(`City / municipality and province`)}</label><input id="loc" type="text" placeholder="${tr(`e.g. Baliwag, Bulacan`)}" value="${esc(A.loc||'')}">`
    +`<label class="f">${tr(`Timeline`)}</label>`+radio('when',[["ASAP","As soon as possible"],["1-3 months","Within 1–3 months"],["Researching","Just researching"]]),
   bind:()=>{document.getElementById('loc').oninput=e=>{A.loc=e.target.value;save()}},
-  ok:()=>(A.loc||'').trim().length>2&&A.when?true:'Please enter your location and timeline.'},
- {res:1,say:"Here is your estimate! I picked the package that fits you best, but feel free to choose another."},{brand:1,say:"Do you have favorite brands? Pick them here, or let our consultant recommend."},{book:1,say:"Last step! Choose when and how you want our consultant to call you. It is free, and there is no obligation."},{done:1,say:"You are all set! Please send your booking to our team so we can confirm your schedule. Talk soon!"}
+  ok:()=>(A.loc||'').trim().length>2?true:'Please enter your city or municipality.'},
+ {res:1,say:"Here is your estimate! I picked the package that fits you best, but feel free to choose another."},{brand:1,say:"Do you have favorite brands? Pick them here, or let our consultant recommend."},{book:1,say:"Last step! Choose when and how you want our consultant to call you."},{done:1,say:"Thank you! We received your request. Our team will call you to confirm your schedule. Talk soon!"}
 ];
 
 const BO_SPEED={Rare:'9s',Monthly:'6s',Weekly:'3.8s'};
-function brownScene(){const tl=lang==='tl';
+function brownScene(id){id=id||'bo';const tl=lang==='tl';
   const win=(x,y,c)=>`<rect class="${c}" x="${x}" y="${y}" width="22" height="20" rx="2"/>`;
-  return `<div class="bo" id="bo" style="--cy:${BO_SPEED[A.brown]||'6s'}"><svg viewBox="0 0 360 200" role="img" aria-label="${tl?'Bahay na nag-brownout at ilaw mula sa solar battery':'A house in a brownout, then lit by its solar battery'}">
+  return `<div class="bo" id="${id}" style="--cy:${BO_SPEED[A.brown]||'6s'}"><svg viewBox="0 0 360 200" role="img" aria-label="${tl?'Bahay na nag-brownout at ilaw mula sa solar battery':'A house in a brownout, then lit by its solar battery'}">
    <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset="1" stop-color="#4a5fa8"/></linearGradient></defs>
    <rect width="360" height="200" fill="url(#bsky)"/>
    <g fill="#fff" class="bst"><circle cx="40" cy="22" r="1.4"/><circle cx="120" cy="14" r="1.2"/><circle cx="210" cy="28" r="1.3"/><circle cx="300" cy="18" r="1.5"/><circle cx="335" cy="44" r="1"/><circle cx="85" cy="48" r="1"/></g>
@@ -615,7 +712,7 @@ const mob=()=>matchMedia('(max-width:600px)').matches;
 window.home=()=>{document.body.classList.remove('flow');stopVoice();scrollTo(0,0)};
 window.back=()=>{cur>0?go(cur-1):home()};
 function go(i,scroll){
-  if(scroll){started=true;document.body.classList.add('flow')}
+  if(scroll){started=true;document.body.classList.add('flow','started')}
   const dir=i<cur?'slideb':'slide';
   cur=i;const s=STEPS[i],el=document.getElementById('app'),tot=STEPS.length-1;
   let h=`<div class="prog"><i style="width:${Math.round(i/tot*100)}%"></i></div><div class="stepn">${s.done?'All done':'Step '+(i+1)+' of '+tot}</div>`;
@@ -631,26 +728,33 @@ function go(i,scroll){
     <p class="note">About ${c.panels} panels (610 W). Estimate assumes ${peso(CFG.rate)}/kWh and ~4 sun-hours a day; final sizing after site visit.</p></div>
     <h3>${tr(`Choose a package`)}</h3><p class="hint">${tr(`We've marked the best fit — you can pick another.`)}</p>
     <div class="pk">${PACKS.map(p=>`<label class="opt">${p.id===c.pack.id?'<span class="tag">${tr(`Best fit`)}</span>':''}<input type="radio" name="pack" value="${p.id}" ${A.pack===p.id?'checked':''}><b>${esc(p.name)}</b><small>${esc(p.type)} · ${esc(p.bat)}</small><div class="p">${esc(p.price)}</div><small>${esc(p.fit)}</small><ul>${p.items.map(x=>`<li>${esc(tr(x))}</li>`).join('')}</ul></label>`).join('')}</div>
-    <p class="note">${tr(`Sample prices — final quotation depends on brands, roof and wiring.`)}</p>`;}
+    <p class="note">${tr(`Final price depends on your consumption, roof, brands and wiring — confirmed in a written quotation after site inspection.`)}</p>`;}
   else if(s.brand){h+=`<h2>${tr(`Pick your preferred brands`)}</h2><p class="hint">All are brands we install. Not sure? Choose "Let the consultant recommend".</p>`+
     Object.entries(BRANDS).map(([g,l])=>`<div class="brandgrp"><h3>${esc(tr(g))}</h3><div class="brands">${[...l,"Let the consultant recommend"].map(b=>`<label class="chip"><input type="radio" name="b_${esc(g)}" value="${esc(b)}" ${A.brands[g]===b?'checked':''} data-g="${esc(g)}">${esc(tr(b))}</label>`).join('')}</div></div>`).join('');}
   else if(s.book){const d=[];for(let k=1;d.length<10;k++){const t=new Date();t.setDate(t.getDate()+k);if(!CFG.closedDays.includes(t.getDay()))d.push(t)}
-    h+=`<h2>${tr(`Book your free consultation call`)}</h2><p class="hint">Pick a day and time and how you'd like us to call. Your consultant will go over your estimate and answer every question.</p>
-    <label class="f" for="nm">${tr(`Your name`)}</label><input id="nm" type="text" autocomplete="name" value="${esc(A.nm||'')}">
-    <label class="f" for="ph">${tr(`Mobile number`)}</label><input id="ph" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" value="${esc(A.ph||'')}">
-    <label class="f">${tr(`Call me on`)}</label>`+radio('app',[["Viber","Viber"],["WhatsApp","WhatsApp"],["Messenger","Messenger"],["Phone call","Regular phone call"],["Telegram","Telegram"]])+
+    h+=`<h2>${tr(`Book your solar consultation call`)}</h2><p class="hint">${tr(`Pick a day and time and how you would like us to call. Fields marked * are required.`)}</p>
+    <label class="f" for="nm">${tr(`Your name`)} <span class="req">*</span></label><input id="nm" type="text" autocomplete="name" value="${esc(A.nm||'')}">
+    <label class="f" for="ph">${tr(`Mobile number`)} <span class="req">*</span></label><input id="ph" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" value="${esc(A.ph||'')}">
+    <label class="f">${tr(`Call me on`)} <span class="req">*</span></label>`+radio('app',[["Viber","Viber"],["WhatsApp","WhatsApp"],["Messenger","Messenger"],["Phone call","Regular phone call"],["Telegram","Telegram"]])+
     `<label class="f">${tr(`Day`)}</label><div class="days">${d.map(t=>{const v=t.toDateString();return`<label class="opt day"><input type="radio" name="day" value="${v}" ${A.day===v?'checked':''}><small>${t.toLocaleDateString('en-PH',{weekday:'short'})}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString('en-PH',{month:'short'})}</small></label>`}).join('')}</div>
     <label class="f">${tr(`Time`)}</label><div class="times">${CFG.hours.map(x=>`<label class="opt"><input type="radio" name="time" value="${x}" ${A.time===x?'checked':''}><b>${x}</b></label>`).join('')}</div>
     <label class="f" for="nt">${tr(`Anything else we should know? (optional)`)}</label><textarea id="nt" rows="3">${esc(A.nt||'')}</textarea>`;}
-  else if(s.done){const t=summary();
-    h+=`<h2>You're booked, ${esc((A.nm||'').split(' ')[0])}!</h2><p class="hint">Last step: send your booking to our team so we can confirm your slot. Tap your app below — your summary is copied automatically, just paste and send.</p>
-    <div class="send"><a class="btn" href="viber://chat?number=${encodeURIComponent(CFG.viber)}" data-s>${tr(`Send on Viber`)}</a><a class="btn blue" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}" data-s>WhatsApp</a><a class="btn blue" href="https://m.me/${CFG.messenger}" data-s>Messenger</a><button class="btn alt" id="cp">${tr(`Copy summary`)}</button></div>
-    <p id="bst" class="sum" style="font-weight:600;white-space:normal"></p><p class="note">Or call / text us: ${esc(CFG.phone)}</p><div class="sum">${esc(t)}</div><div class="nav"><button class="btn alt" onclick="go(${i-1})">${tr(`Edit booking`)}</button><button class="btn alt" onclick="restart()">${tr(`Start over`)}</button></div>`;}
-  else h+=`<p class="q">${esc(tr(s.t))}</p>${s.h?`<p class="hint">${esc(tr(s.h))}</p>`:''}${s.r()}`;
-  if(!s.done)h+=`<div class="err" id="err"></div><div class="nav"><button class="btn alt" ${i?'':'disabled'} onclick="go(${i-1})">${tr('Back')}</button><button class="btn blue" id="nx">${tr(s.book?'Confirm booking':'Next')}</button></div>`;
+  else if(s.done){const t=summary(),fn=esc((A.nm||'').split(' ')[0]),tl=lang==='tl',real=x=>x&&!/9000000000|yourpage/.test(x);
+    const msgBtns=[real(CFG.viber)?`<a class="btn alt" href="viber://chat?number=${encodeURIComponent(CFG.viber)}" data-s>Viber</a>`:'',real(CFG.whatsapp)?`<a class="btn alt" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}" data-s>WhatsApp</a>`:'',real(CFG.messenger)?`<a class="btn alt" href="https://m.me/${CFG.messenger}" data-s>Messenger</a>`:''].join('');
+    h+=`<h2>${tl?`Salamat, ${fn}!`:`Thank you, ${fn}!`}</h2>
+    <p id="bst" class="okbox" style="white-space:normal"></p>
+    <div class="res" style="margin-top:14px"><h3 style="margin-top:0">${tl?'Ano ang susunod':'What happens next'}</h3>
+     <ol style="margin:0;padding-left:20px"><li>${tl?`Tatawagan ka ng consultant namin sa <b>${esc(A.day||'')}, ${esc(A.time||'')}</b> via <b>${esc(A.app||'')}</b> para i-confirm ang schedule.`:`Our consultant will contact you on <b>${esc(A.day||'')}, ${esc(A.time||'')}</b> via <b>${esc(A.app||'')}</b> to confirm.`}</li>
+     <li>${tl?'Ihanda ang recent electric bill mo para mas realistic ang estimate.':'Have your recent electric bill ready for a more realistic estimate.'}</li>
+     <li>${tl?'Kung tuloy, susunod ang site inspection ng technical engineer namin.':'If you decide to proceed, our technical engineer schedules a site inspection.'}</li></ol></div>
+    ${msgBtns?`<p class="hint">${tl?'Gusto mo ng mas mabilis? I-message kami — naka-copy na ang summary mo:':'Want a faster reply? Message us — your summary is copied for you:'}</p><div class="send">${msgBtns}</div>`:''}
+    <details style="margin-top:12px"><summary>${tl?'Tingnan ang summary ng request mo':'View your request summary'}</summary><div class="sum" style="margin-top:8px">${esc(t)}</div><button class="btn alt" id="cp" style="margin-top:8px">${tr(`Copy summary`)}</button></details>
+    <div class="nav"><button class="btn alt" onclick="go(${i-1})">${tr(`Edit booking`)}</button><button class="btn alt" onclick="restart()">${tr(`Start over`)}</button></div>`;}
+  else h+=`<p class="q">${esc(tr(s.t))}${s.opt?`<span class="opt-tag">${tr('Optional')}</span>`:''}</p>${s.h?`<p class="hint">${esc(tr(s.h))}</p>`:''}${s.r()}`;
+  if(!s.done)h+=`<div class="err" id="err"></div><div class="nav"><button class="btn alt" ${i?'':'disabled'} onclick="go(${i-1})">${tr('Back')}</button>${s.opt&&!s.multi?`<button class="skip" type="button" onclick="next(true)">${tr('Skip')}</button>`:''}<button class="btn ${s.book?'cta':'blue'}" id="nx">${s.book?'Book My Solar Consultation':tr('Next')}</button></div>`;
   el.innerHTML=h;el.classList.remove('slide','slideb');void el.offsetWidth;if(started)el.classList.add(dir);
   document.getElementById('abS').textContent=s.done?tr('Booking ready'):(lang==='tl'?'Hakbang '+(i+1)+' sa '+tot:'Step '+(i+1)+' of '+tot);
-  document.getElementById('abT').textContent=tr(s.res?'Your estimate':s.brand?'Choose brands':s.book?'Book a call':s.done?'All set!':'Free solar assessment');
+  document.getElementById('abT').textContent=tr(s.res?'Your estimate':s.brand?'Choose brands':s.book?'Book a call':s.done?'All set!':'Solar consultation');
   document.getElementById('abP').style.width=Math.round(i/tot*100)+'%';
   if(started&&mob())scrollTo(0,0);
   {const b=document.getElementById('bst');if(b)showBst(b)}
@@ -701,7 +805,7 @@ function react(txt,done){reacting=true;const g=document.getElementById('gd'),gs=
   },550)}
 function next(force){started=true;if(reacting)return;
   const s=STEPS[cur],e=document.getElementById('err');let ok=true;
-  if(s.need){const v=A[s.need];if(!v||(Array.isArray(v)&&!v.length))ok='Please choose an option.'}
+  if(s.need&&!s.opt){const v=A[s.need];if(!v||(Array.isArray(v)&&!v.length))ok='Please choose an option.'}
   if(ok===true&&s.ok)ok=s.ok();
   if(s.book){if(!(A.nm||'').trim())ok='Please enter your name.';else if((A.ph||'').replace(/\D/g,'').length<10)ok='Please enter a valid mobile number.';else if(!A.app||!A.day||!A.time)ok='Please choose an app, a day and a time.'}
   if(ok!==true){e.textContent=tr(ok);return}
@@ -731,8 +835,8 @@ async function store(){bookRes={pending:true};
   try{const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'book',booking:{...A,lang},summary:summary()})});
     const j=await r.json();bookRes=j.ok?{ok:true,id:j.id}:{err:j.error||'error'}}catch(e){bookRes={err:'offline'}}
   const b=document.getElementById('bst');if(b)showBst(b)}
-function showBst(b){if(!bookRes)return;b.textContent=bookRes.pending?(lang==='tl'?'Sine-save ang booking…':'Saving your booking…'):bookRes.ok?(lang==='tl'?'✓ Natanggap na namin ang booking mo (#'+bookRes.id+'). Tatawagan ka namin sa napili mong oras.':'✓ We received your booking (#'+bookRes.id+'). We will call you at your chosen time.'):(lang==='tl'?'Hindi na-save online — paki-send gamit ang button sa ibaba.':'Could not save online — please send it with a button below.');
-  b.style.background=bookRes.ok?'#d9f6e3':bookRes.pending?'var(--soft)':'#ffe7c2'}
+function showBst(b){if(!bookRes)return;const tl=lang==='tl';b.textContent=bookRes.pending?(tl?'Sine-save ang request mo…':'Sending your request…'):bookRes.ok?(tl?'✓ Natanggap na namin ang consultation request mo (Ref #'+bookRes.id+').':'✓ We received your consultation request (Ref #'+bookRes.id+').'):(tl?'Hindi namin ma-save online ang request mo ngayon ('+bookRes.err+'). Paki-try ulit, o i-copy ang summary sa ibaba at i-message kami.':'We could not save your request online right now ('+bookRes.err+'). Please try again, or copy the summary below and message us.');
+  b.style.background=bookRes.ok?'#d9f6e3':bookRes.pending?'var(--soft)':'#ffe7c2';b.style.color=bookRes.ok?'#14532d':'inherit'}
 window.restart=()=>{isDemo=false;for(const k in A)delete A[k];A.bill=6000;A.brands={};save();go(0,true)};
 window.go=go;
 function setLang(l){lang=l;try{localStorage.setItem('solL',l)}catch(e){}
@@ -743,8 +847,8 @@ function setLang(l){lang=l;try{localStorage.setItem('solL',l)}catch(e){}
   if(cur>=0)go(cur);quick&&quick()}
 window.setLang=setLang;Object.defineProperty(window,'isDemo',{set:v=>{isDemo=v},get:()=>isDemo});
 if(location.hash==='#sample')setTimeout(()=>demo(),0);
-go(0);if(lang==='tl')setLang('tl');document.getElementById('heroStage').innerHTML=holoStage();
-document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutin mo lang ang ilang quick questions, tapos ipapakita ko kung anong system ang swak sa'yo at magkano ang matitipid mo every month. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.querySelector('.heroholo'))};
+go(0);if(lang==='tl')setLang('tl');{const hs=document.getElementById('heroStage');if(hs)hs.innerHTML=holoStage();}
+if(document.getElementById('heroTalk'))document.getElementById('heroTalk').onclick=()=>{voiceOn=true;const t=lang==='tl'?"Hi! Ako si Engineer Sol, ang solar engineer assistant mo. Sagutin mo lang ang ilang quick questions, tapos ipapakita ko kung anong system ang swak sa'yo at magkano ang matitipid mo every month. Tara, simulan na natin!":"Hi! I'm Engineer Sol, your solar engineer assistant. Answer a few quick questions and I'll show you your recommended system and how much you can save every month. Ready? Tap start my free assessment!";document.getElementById('heroSay').textContent=lang==='tl'?"Sagutan ang ilang tanong at ipapakita ko kung magkano ang matitipid mo. I-tap ang Simulan!":"Answer a few quick questions and I'll show you how much you can save every month. Tap Start!";speak(t,document.querySelector('.heroholo'))};
 
 
 /* ===== tap animations ===== */
@@ -792,6 +896,21 @@ document.querySelectorAll('#langPick .lp-opt').forEach(b=>b.addEventListener('cl
   ensureCtx();document.getElementById('langPick').hidden=true;if(b.dataset.l!==lang)setLang(b.dataset.l);go(0,true)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('langPick').hidden=true});
 
+
+/* ===== landing: estimator, brownout scene, sticky CTA ===== */
+{const bi=document.getElementById('estBill'),br=document.getElementById('estRange');
+ if(bi){const upd=()=>{const b=Math.max(0,+bi.value||0),kwh=b/CFG.rate,kw=Math.max(3,Math.round(kwh/CFG.kwhPerKwp*2)/2);
+   document.getElementById('estKwh').textContent=b?Math.round(kwh).toLocaleString('en-PH')+' kWh/buwan':'—';
+   document.getElementById('estKw').textContent=b?'≈ '+kw+' kW':'—';
+   document.getElementById('estSave').textContent=b>=500?peso(b*.5)+' – '+peso(b*.85):'—'};
+  bi.oninput=()=>{br.value=Math.min(+bi.value||0,40000);A.bill=+bi.value||A.bill;save();upd()};br.oninput=()=>{bi.value=br.value;A.bill=+br.value;save();upd()};
+  if(A.bill){bi.value=A.bill;br.value=Math.min(A.bill,40000)}upd()}}
+{const h=document.getElementById('boHome');if(h)h.innerHTML=brownScene('boh')}
+{const stk=document.getElementById('stk'),hc=document.querySelector('.hero .cta-wrap');
+ if(stk&&hc&&'IntersectionObserver' in window){let heroVis=true;const sync=()=>{const on=!heroVis&&!document.body.classList.contains('flow');stk.hidden=!on;document.body.classList.toggle('stkon',on)};
+  new IntersectionObserver(e=>{heroVis=e[0].isIntersecting;sync()}).observe(hc);
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']})}}
+
 /* ===== Chat with Sol ===== */
 const msgs=document.getElementById('msgs'),qr=document.getElementById('qr'),hist=[];let sampleFn=null,busy=false;
 (async()=>{try{if(window.claude&&!CFG.api)sampleFn=await claude.use('sample')}catch(e){}})();
@@ -802,24 +921,24 @@ function quick(){qr.innerHTML='';["How much does solar cost?","Do I need a batte
 window.openChat=()=>{document.getElementById('chat').classList.add('on');if(!msgs.children.length){add(lang==='tl'?"Hi! Ako si Engr. Sol, ang solar engineer assistant mo 👋\nMagtanong ka lang tungkol sa solar — presyo, battery, brownout, net metering, brands. Pwede rin sa English!":"Hi! I'm Engr. Sol, your solar engineer assistant 👋\nAsk me anything about solar — costs, batteries, brownouts, net metering, brands. Pwede rin sa Tagalog!",'b');quick()}document.getElementById('ci').focus()};
 window.closeChat=()=>{document.getElementById('chat').classList.remove('on');stopVoice()};
 const FAQ=[
- [/book|call|schedule|appoint|talk|tawag/i,"Great! Tap \"Start my free assessment\" — it takes 2 minutes, and at the end you pick a day, time and app (Viber, WhatsApp, Messenger or phone) for your free consultation call."],
- [/price|cost|magkano|how much|presyo|budget/i,"Our hybrid packages start from about ₱180,000 for a 3 kW system with battery, and go up with size. The right size depends on your monthly bill. Take the 2-minute assessment and I'll show your recommended package and estimated savings — then our consultant can give you an exact quote on a free call."],
+ [/book|call|schedule|appoint|talk|tawag/i,"Great! Tap \"Book My Solar Consultation\" — answer a few quick questions, then pick a day, time and app (Viber, WhatsApp, Messenger or phone) for your consultation call."],
+ [/price|cost|magkano|how much|presyo|budget/i,"It depends on your consumption, roof and the setup you choose (grid-tie, hybrid or off-grid). After a short consultation and a site inspection, we give you a written quotation. Tap \"Book My Solar Consultation\" to start."],
  [/battery|baterya|night|gabi/i,"A battery stores daytime solar for night use and keeps power on during brownouts. If you mostly use power at night or get frequent brownouts, a hybrid system with battery is usually best. If you mainly use power in the daytime, grid-tie (no battery) gives the fastest payback."],
  [/brownout|outage|blackout|walang kuryente/i,"With a hybrid system, your essential loads (lights, ref, WiFi, even aircon on bigger systems) keep running automatically during brownouts. Tell us what you want backed up in the assessment."],
  [/brand|panel|inverter|deye|jinko|longi|growatt|huawei/i,"We install tier-1 panels like Jinko, LONGi, Trina and JA Solar, inverters like Deye, Growatt, Solis and Huawei, and batteries like Deye, Dyness and Pylontech. You can choose your preferred brands in the assessment."],
  [/net ?meter/i,"Net metering lets you sell excess solar power back to Meralco or your coop as bill credits. We can help with the application — mention it on your consultation call."],
- [/warrant/i,"Panels typically carry long performance warranties (often 25+ years) and inverters/batteries several years, depending on brand. Our technical team also does after-install support and online monitoring."],
+ [/warrant/i,"Warranty coverage depends on the brands of panels, inverter and battery in your system. We explain the exact coverage in your quotation, and our warranty team supports you after installation."],
  [/install|gaano katagal|how long|days/i,"Most home installs take 1–3 days after the site visit and permit preparation. Your consultant will give you the full timeline."],
  [/install?ment|hulugan|payment|financ|bayad/i,"We offer flexible payment terms — ask about available options on your consultation call so we can match one to your budget."],
- [/save|tipid|savings|bill/i,"Most clients cut 50–90% of their bill depending on system size and usage. Enter your bill in the assessment to see your own estimate."],
+ [/save|tipid|savings|bill/i,"Savings depend on your consumption, site conditions and the system we propose. Enter your bill in the assessment to see your own estimate."],
  [/aircon|ac\b/i,"Yes, solar can run aircons — usually a 6 kW+ system for 1–2 inverter aircons in the daytime. We also do aircon installation if you need new units."]
 ];
-function faq(q){const t=lang==='tl'||isTag(q);for(const[r,a]of(t?TLFAQ:FAQ))if(r.test(q))return a;if(t)return"Magandang tanong! Masasagot iyan nang buo ng consultant namin sa libreng tawag. Habang naghihintay, sagutan ang 2-minutong assessment para makita ang system at tipid mo — simulan na natin?";return"Good question! Our consultant can answer that in detail on a free call. Meanwhile, the 2-minute assessment gives you your recommended system and savings — want to start it?"}
+function faq(q){const t=lang==='tl'||isTag(q);for(const[r,a]of(t?TLFAQ:FAQ))if(r.test(q))return a;if(t)return"Magandang tanong! Masasagot iyan nang buo ng consultant namin sa consultation call. Habang naghihintay, sagutan ang 2-minutong assessment para makita ang system at tipid mo — simulan na natin?";return"Good question! Our consultant can answer that in detail on your consultation call. Meanwhile, the 2-minute assessment gives you your recommended system and savings — want to start it?"}
 async function ask(q){if(busy||!q.trim())return;add(q,'u');hist.push({role:'user',content:q});qr.innerHTML='';
   if(/book a call/i.test(q)){add(faq('book'),'b');closeChat();startFlow();return}
   if(!sampleFn){const a=faq(q);setTimeout(()=>{add(a,'b');speak(a,document.querySelector('.ch'));hist.push({role:'assistant',content:a});quick()},450);return}
   busy=true;const d=add('…','b');
-  const ctx=`You are Engr. Sol, a friendly, professional solar consultant for ${CFG.name}, a Philippine solar installer (grid-tie, hybrid, off-grid; also aircon installation). Speak warmly and confidently, short replies (2-4 sentences), English or Taglish matching the client. Be honest; never invent exact final prices — packages start around: ${PACKS.map(p=>p.name+' '+p.price).join('; ')}. Brands: ${JSON.stringify(BRANDS)}. Reply in the same language the client uses (Tagalog, Taglish or English); current site language is ${lang==='tl'?'Tagalog':'English'}. Sound soft-spoken, warm and smart, like a knowledgeable young female engineer. Always guide the client toward taking the 2-minute assessment on this page and booking a free consultation call on Viber/WhatsApp/Messenger/phone. Client answers so far: ${JSON.stringify({bill:A.bill,use:A.use,goals:A.goals,loc:A.loc})}. Plain text only.`;
+  const ctx=`You are Engr. Sol, a friendly, professional solar consultant for SolarMall PH, a Philippine solar installer (grid-tie, hybrid, off-grid). Speak warmly and clearly, short replies (2-4 sentences), in clear respectful Taglish or English matching the client. Never state prices, discounts, financing terms, warranty durations, or that consultations are free; say these are confirmed in the consultation and written quotation after site inspection. Describe any savings only as estimates based on consumption, site conditions and the proposed system. Guide the client to tap "Book My Solar Consultation". Client answers so far: ${JSON.stringify({bill:A.bill,use:A.use,goals:A.goals,loc:A.loc})}. Plain text only.`;
   try{const r=await sampleFn([{role:'user',content:ctx+'\n\nConversation follows.'},{role:'assistant',content:'Understood.'},...hist.slice(-10)],{modelTier:'quick',cache:false,onText:({text})=>{d.textContent=text;msgs.scrollTop=1e6}});
     d.textContent=r.text;speak(r.text,document.querySelector('.ch'));hist.push({role:'assistant',content:r.text})}
   catch(e){if(e&&e.code==='not_granted')sampleFn=null;if(e&&e.code==='fallback'&&CFG.api)sampleFn=null;const a=faq(q);d.textContent=a;speak(a,document.querySelector('.ch'));hist.push({role:'assistant',content:a})}
