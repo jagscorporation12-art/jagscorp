@@ -27,6 +27,17 @@ if (!empty($_SESSION['ok'])) {
       file_put_contents($cfgFile, $c2, LOCK_EX); header('Location: admin.php?voice=saved#voice'); exit;
     }
   }
+  if (($_POST['act'] ?? '') === 'elkey' && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    $nk = trim(str_replace(["\r", "\n", "\0", "'", '\\'], '', (string)($_POST['el_key'] ?? '')));
+    if (!preg_match('/^sk_[A-Za-z0-9]{20,120}$/', $nk)) $vmsg = 'That is not an ElevenLabs API key. The real key starts with sk_ and is only shown once when you create it.';
+    elseif (!is_file($cfgFile) || !is_writable($cfgFile)) $vmsg = 'Cannot write config.php.';
+    else {
+      $c = file_get_contents($cfgFile);
+      $c2 = preg_replace("/define\\('ELEVEN_KEY',\\s*'[^']*'\\);/", "define('ELEVEN_KEY', '" . $nk . "');", $c, 1, $n);
+      if (!$n) $c2 = rtrim($c) . "\ndefine('ELEVEN_KEY', '" . $nk . "');\n";
+      file_put_contents($cfgFile, $c2, LOCK_EX); header('Location: admin.php?key=saved#voice'); exit;
+    }
+  }
   $voices = []; $verr = '';
   if (isset($_GET['voices'])) {
     $k = defined('ELEVEN_KEY') ? ELEVEN_KEY : '';
@@ -76,6 +87,8 @@ a.b{display:inline-block;margin:6px 6px 0 0}.login{max-width:340px;margin:12vh a
 <?php foreach ($voices as $v): ?><div style="border-top:1px solid #e6ebf5;padding:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b><?= e($v['name']) ?></b><br><small><?= e($v['cat'] . ($v['labels'] ? ' · ' . $v['labels'] : '')) ?></small></div>
 <?php if (preg_match('#^https://#', $v['prev'])): ?><audio controls preload="none" src="<?= e($v['prev']) ?>" style="height:36px;max-width:180px"></audio><?php endif; ?>
 <form method="post" style="display:inline"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input type="hidden" name="voice_id" value="<?= e($v['id']) ?>"><button>Use this voice</button></form></div><?php endforeach; ?>
+<form method="post" autocomplete="off" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="elkey"><input name="el_key" type="password" autocomplete="new-password" placeholder="Replace ElevenLabs API key (starts with sk_)" style="flex:1;min-width:180px"><button>Save API key</button></form>
+<p style="margin:6px 0 0;font-size:13px;color:#5b6478">ElevenLabs key: <?= (defined('ELEVEN_KEY') && strpos(ELEVEN_KEY, 'sk_') === 0) ? 'set ✓ (ends …' . e(substr(ELEVEN_KEY, -4)) . ')' : '<b style="color:#c22">not valid — paste the real key that starts with sk_</b>' ?><?php if (isset($_GET['key'])) echo ' · <span class="st closed">key saved ✓</span>'; ?></p>
 <form method="post" autocomplete="off" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><input type="hidden" name="act" value="voice"><input name="voice_id" placeholder="or paste a Voice ID" autocomplete="off" style="flex:1;min-width:180px"><button>Save Voice ID</button></form>
 <script>document.getElementById('tv').onclick=async()=>{const o=document.getElementById('tvr');o.textContent='Loading…';try{const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tts',text:'Hello po! Ako si Engineer Sol. Ready na ako tumulong sa mga clients ninyo.'})});if(!(r.headers.get('content-type')||'').includes('audio')){o.textContent='Voice not working yet — pick a voice above.';return}const a=new Audio(URL.createObjectURL(await r.blob()));await a.play();o.textContent='✓ Playing'}catch(e){o.textContent='Could not play'}}</script>
 </section>
