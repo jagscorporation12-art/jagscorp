@@ -299,7 +299,7 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .lp-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#9fb6d6;font-size:26px;cursor:pointer}
 
 /* ===== SolarMall consult landing ===== */
-#start{display:none}body.started #start{display:block}
+#start{display:none;scroll-margin-top:76px}body.started #start{display:block}
 header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}
 .logo-img{height:40px;width:auto;display:block}
 .hdr-cta{min-height:44px;padding:8px 18px;font-size:15px}
@@ -396,7 +396,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 @keyframes fpin{from{opacity:0;transform:translateY(6px)}}
 /* scene states */
 .scn *{transition:opacity .6s ease,fill .6s ease}
-.sky-n,.moon,.stars,.flow,.dots,.loads,.bflows,.exploded,.pv-glow{opacity:0}
+.sky-n,.moon,.stars,.eflow,.dots,.loads,.bflows,.exploded,.pv-glow{opacity:0}
 .win{fill:#b9d6f2}
 .st-backup .sky-n,.st-backup .moon,.st-backup .stars{opacity:1}.st-backup .sun{opacity:0}.st-backup .hill{fill:#3e5c55}.st-backup .tree circle{fill:#2b5a40}
 .st-backup .win{fill:#2a3156}
@@ -404,17 +404,17 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .ld circle{fill:#1d2650;stroke:#3b4a80;stroke-width:2}.ld text{font-size:14px;text-anchor:middle}
 .ld.on circle{fill:#ffe9a6;stroke:#ffc35a}
 .st-backup .win.lit{fill:#ffe08a}
-.flow{fill:none;stroke:#ffcf4d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12}
+.eflow{fill:none;stroke:#ffcf4d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12}
 .dots circle{fill:#fff3b0;stroke:#ffb000;stroke-width:2}
 .bflows path{fill:none;stroke:#36d27a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:8 10}
-.st-savings .flow,.st-savings .dots{opacity:1}
+.st-savings .eflow,.st-savings .dots{opacity:1}
 .st-backup .bflows{opacity:1}
 .st-setup .exploded{opacity:1}.st-setup .house{opacity:.85}
 .cl{font:700 16px Sora,Inter,sans-serif;fill:#fff;text-anchor:middle}.cs{font:13px Inter,sans-serif;fill:#d7e3ff;text-anchor:middle}
 .xf{fill:none;stroke:#ffcf4d;stroke-width:3;stroke-dasharray:6 8;opacity:.8}
 .st-book .scn{filter:saturate(.35) brightness(1.05);opacity:.55}
 /* play once per selection */
-.play.st-savings .flow{animation:dash 2.4s linear 1}
+.play.st-savings .eflow{animation:dash 2.4s linear 1}
 .play.st-savings .pv-glow{animation:glow 2.4s ease 1}
 .play.st-savings .d-save circle{offset-path:path("M262 150 C 300 160, 420 200, 423 318 C 380 300, 320 290, 286 300");animation:ride 2.4s ease-in-out 1 both}
 .play.st-savings .d-save circle:nth-child(2){animation-delay:.35s}.play.st-savings .d-save circle:nth-child(3){animation-delay:.7s}
@@ -502,7 +502,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
         <path d="M120 370H580" stroke="#d6cbb9" stroke-width="10"/><path d="M130 352V388M170 352V388M210 352V388M500 352V388M540 352V388M575 352V388" stroke="#c9bca8" stroke-width="5"/>
       </g>
       <!-- savings flow: panels -> inverter -> home -->
-      <path id="flowSave" class="flow f-save" d="M262 150 C 300 160, 420 200, 423 318 M423 318 C 380 300, 320 290, 286 300"/>
+      <path id="flowSave" class="eflow f-save" d="M262 150 C 300 160, 420 200, 423 318 M423 318 C 380 300, 320 290, 286 300"/>
       <g class="dots d-save"><circle r="5"/><circle r="5"/><circle r="5"/></g>
       <!-- backup loads -->
       <g class="loads">
