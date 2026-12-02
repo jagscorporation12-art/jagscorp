@@ -489,6 +489,50 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:600px){
  body.flow:not(.kb) .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:15;background:#fff1f1;color:#a61b1b;border:1px solid #f3b4b4;border-radius:12px;padding:10px 12px;font-size:14.5px;box-shadow:0 8px 20px rgba(0,0,0,.12);min-height:0}
 }
+
+/* ===== load calculator + setup builder ===== */
+#builder{scroll-margin-top:64px}@media(max-width:600px){#builder{scroll-margin-top:56px}}
+.builder{background:var(--bg)}
+.bintro{margin:-10px 0 14px;color:var(--mute)}
+.bsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;position:sticky;top:64px;z-index:5;background:var(--bg);padding:6px 0}
+.bstep{display:flex;align-items:center;gap:8px;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 15px Sora,sans-serif;cursor:pointer;padding:6px 8px}
+.bstep span{font:600 13.5px Inter,sans-serif}.bstep[aria-current=step]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.btot div,.bsum div{background:var(--soft);border-radius:14px;padding:10px 12px}.btot span,.bsum span{display:block;font-size:12.5px;color:var(--mute)}
+.btot b,.bsum b{font:800 19px Sora,sans-serif;color:var(--blue);white-space:nowrap}
+.bsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.bsum .wide{grid-column:1/-1}.bsum b.rv{font:700 14px Inter,sans-serif;color:#9a4a00;white-space:normal}
+.bpre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bpre button{display:flex;flex-direction:column;align-items:flex-start;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+.bpre button small{font-weight:400;color:var(--mute);font-size:12px}.bpre .bcustom{border-style:dashed;border-color:var(--blue);color:var(--blue);justify-content:center}
+.blist{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.bitem{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.bi-top{display:flex;gap:8px}.bi-name{flex:1;font-weight:700!important}
+.bi-x{width:44px;height:44px;border:0;background:var(--soft);border-radius:12px;font-size:22px;cursor:pointer;color:var(--ink)}
+.bi-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;margin-top:8px}.bi-grid label,.bitem label{font-size:13px;font-weight:600;display:block}
+.bitem input[type=number],.bitem input[type=text],.bi-name,.bsel select,.bsel input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.bitem small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+.qty{display:flex;align-items:center;gap:4px}.qty input{text-align:center;padding:10px 4px!important}.qty button{flex:none;width:38px;height:46px;border:0;border-radius:10px;background:var(--soft);color:var(--blue);font:800 20px Sora,sans-serif;cursor:pointer}
+.bi-hint{font-size:13px;color:#6b4a00;background:#fff6e5;border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.bitem details{margin-top:8px;font-size:14px}.bitem summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
+.bi-tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:flex-end}
+.tg{display:flex!important;align-items:center;gap:8px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--blue)}.tg:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.bh{flex:1;min-width:140px}.bi-surge{margin-top:8px}
+.bi-out{margin:8px 0 0;font-size:13.5px;color:var(--green);font-weight:600}
+.bempty{color:var(--mute);border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+.bsel{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}.bsel h3{margin:0;font-size:18px;color:var(--blue)}.bsel label{font-size:13px;font-weight:600}
+.bspec{margin:0;font-size:13.5px;color:var(--ink)}.bspec .src{color:var(--mute);font-size:12px}
+.bnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.bnav .btn{justify-content:center}
+.brev ul,.bchk ul,.bassume ul{margin:4px 0 12px;padding-left:18px}.brev h4,.bchk h4,.bassume h4,.bsend h4{margin:12px 0 4px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+.lnk{background:none;border:0;color:var(--blue);text-decoration:underline;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.bchk ul{list-style:none;padding:0}.bchk li{display:flex;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:14px}.bchk li span{flex:none;font-weight:800}
+.c-ok{background:#e7f6ee;color:#14532d}.c-review{background:#fff6e5;color:#6b4a00}.c-bad{background:#fdecec;color:#8a1c1c}
+.bsend pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font-size:12.5px;max-height:260px;overflow:auto}
+.bnote{margin-top:16px;background:#0b2447;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
+.bopen{margin-top:10px;min-height:46px}
+@media(max-width:600px){.bsteps{top:52px}.bstep{flex-direction:column;gap:0;font-size:14px}.bstep span{font-size:11.5px;line-height:1.2;text-align:center}
+ .btot b{font-size:16px}.btot span{font-size:11px}.bi-grid{grid-template-columns:1.2fr 1fr 1fr}.bnav{flex-direction:column-reverse}.bnav .btn,.bnav span{width:100%}
+ .bsum b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -600,6 +644,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
         <button data-v="Lights">💡 Ilaw at electric fan</button><button data-v="Ref">🧊 Ref</button><button data-v="TV/WiFi">📶 TV at WiFi</button><button data-v="Aircon">❄️ Aircon</button><button data-v="Pump">💧 Water pump</button>
       </div>
       <p class="fp-out" id="fpBackOut"></p>
+      <button class="btn alt bopen" onclick="window.SMBuilder&&SMBuilder.open()">Kalkulahin ang eksaktong loads ko →</button>
     </div>
     <div class="fp fp-setup" hidden>
       <h3>Anong setup ang bagay sa'yo?</h3>
@@ -609,6 +654,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
         <button data-v="save">Tipid sa bill</button><button data-v="backup">Backup kapag brownout</button><button data-v="both">Pareho</button>
       </div>
       <p class="fp-out" id="fpSetOut"></p>
+      <button class="btn alt bopen" onclick="window.SMBuilder&&SMBuilder.open()">Calculate My Loads &amp; Build My Setup →</button>
     </div>
     <div class="fp fp-book" hidden>
       <h3>Tara, i-book natin ang consultation mo.</h3>
@@ -616,6 +662,8 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
     </div>
   </div>
 </div></section>
+
+<section class="band builder" id="builder" aria-label="Calculate my loads and build my setup"><div class="wrap"><p class="fine">Naglo-load ang calculator…</p></div></section>
 
 <section class="band qs" id="sagot"><div class="wrap">
   <h2 class="sec-t">Tatlong tanong na sasagutin namin sa consultation</h2>
@@ -978,7 +1026,7 @@ function go(i,scroll){
   else if(s.book){const d=[];for(let k=1;d.length<10;k++){const t=new Date();t.setDate(t.getDate()+k);if(!CFG.closedDays.includes(t.getDay()))d.push(t)}
     h+=`<h2>${tr(`Book your solar consultation call`)}</h2><p class="hint">${tr(`Pick a day and time and how you would like us to call. Fields marked * are required.`)}</p>
     ${(()=>{const tl=lang==='tl',c=calc(),pk=PACKS.find(x=>x.id===A.pack)||c.pack,rows=[[tl?'Monthly bill':'Monthly bill',A.billRange||peso(A.bill)],[tl?'Lokasyon':'Location',A.loc||'—'],[tl?'Backup kapag brownout':'Brownout backup',(A.loads||[]).join(', ')||'—'],[tl?'Priority':'Priority',(A.goals||[]).join(', ')||'—'],['Package',pk?pk.name:'—']];
-      return `<div class="res" style="padding:14px 16px"><b>${tl?'I-review ang mga sagot mo':'Review your answers'}</b><ul style="margin:6px 0 0;padding-left:18px;font-size:15px">${rows.map(([k,v])=>`<li>${esc(k)}: <b>${esc(v)}</b></li>`).join('')}</ul><p class="note" style="margin:6px 0 0">${tl?'May mali? Pindutin ang Back para baguhin, o isulat sa notes sa ibaba.':'Something off? Tap Back to change it, or add it in the notes below.'}</p></div>`})()}
+      return `<div class="res" style="padding:14px 16px"><b>${tl?'I-review ang mga sagot mo':'Review your answers'}</b><ul style="margin:6px 0 0;padding-left:18px;font-size:15px">${rows.map(([k,v])=>`<li>${esc(k)}: <b>${esc(v)}</b></li>`).join('')}</ul><p class="note" style="margin:6px 0 0">${tl?'May mali? Pindutin ang Back para baguhin, o isulat sa notes sa ibaba.':'Something off? Tap Back to change it, or add it in the notes below.'}</p>${A.calcSummary?`<details style="margin-top:8px"><summary><b>${tl?'Kasama ring ipapadala: setup at loads mo':'Also sent: your setup and loads'}</b></summary><pre class="sum" style="white-space:pre-wrap;font-size:13px">${esc(A.calcSummary)}</pre></details>`:''}</div>`})()}
     <label class="f" for="nm">${tr(`Your name`)} <span class="req">*</span></label><input id="nm" type="text" autocomplete="name" value="${esc(A.nm||'')}">
     <label class="f" for="ph">${tr(`Mobile number`)} <span class="req">*</span></label><input id="ph" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" value="${esc(A.ph||'')}">
     <label class="f">${tr(`Call me on`)} <span class="req">*</span></label>`+radio('app',[["Viber","Viber"],["WhatsApp","WhatsApp"],["Messenger","Messenger"],["Phone call","Regular phone call"],["Telegram","Telegram"]])+
@@ -1071,10 +1119,10 @@ Monthly bill: ${A.billRange?A.billRange+' (≈'+peso(A.bill)+')':peso(A.bill)} (
 Usage: ${A.use||''} · Brownouts: ${A.brown||''}
 Goals: ${(A.goals||[]).join(', ')}
 Backup loads: ${(A.loads||[]).join(', ')}
-Recommended: ${c.kw} kW ${c.type}, est. savings ${peso(c.save)}/month
+Rough sizing from bill: ${c.kw} kW ${c.type} (to be confirmed after site inspection)
 Package chosen: ${p.name} (${p.price})
 Brands: ${Object.entries(A.brands).map(([g,b])=>g+' – '+b).join('; ')||'Consultant to recommend'}
-Timeline: ${A.when||''}${A.nt?'\nNotes: '+A.nt:''}`}
+Timeline: ${A.when||''}${A.nt?'\nNotes: '+A.nt:''}${A.calcSummary?'\n\nSETUP & LOADS (customer estimate — needs technical assessment)\n'+A.calcSummary:''}`}
 function copy(){return navigator.clipboard?navigator.clipboard.writeText(summary()).catch(()=>{}):Promise.resolve()}
 let bookRes=null,submitting=false;
 async function submitBooking(){if(submitting)return;const tl=lang==='tl',nx=document.getElementById('nx'),e=document.getElementById('err');
@@ -1092,7 +1140,7 @@ async function store(){bookRes={pending:true};
 function showBst(b){if(!bookRes)return;const tl=lang==='tl';b.textContent=bookRes.pending?(tl?'Sine-save ang request mo…':'Sending your request…'):bookRes.ok?(tl?'✓ Natanggap na namin ang consultation request mo (Ref #'+bookRes.id+').':'✓ We received your consultation request (Ref #'+bookRes.id+').'):(tl?'Hindi namin ma-save online ang request mo ngayon ('+bookRes.err+'). Paki-try ulit, o i-copy ang summary sa ibaba at i-message kami.':'We could not save your request online right now ('+bookRes.err+'). Please try again, or copy the summary below and message us.');
   b.style.background=bookRes.ok?'#d9f6e3':bookRes.pending?'var(--soft)':'#ffe7c2';b.style.color=bookRes.ok?'#14532d':'inherit'}
 window.restart=()=>{isDemo=false;for(const k in A)delete A[k];A.bill=6000;A.brands={};save();go(0,true)};
-window.go=go;
+window.go=go;window.SMApp={A,save:()=>save(),esc,peso};
 function setLang(l){lang=l;try{localStorage.setItem('solL',l)}catch(e){}
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.i=e.dataset.i||e.textContent;e.textContent=tr(e.dataset.i)});
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
@@ -1176,7 +1224,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
     scene.className='hx-scene st-'+p;void scene.offsetWidth;scene.classList.add('play');
     hero.querySelectorAll('.fp').forEach(f=>f.hidden=!f.classList.contains('fp-'+p));
     say.textContent=LINES[p];if(say2)say2.textContent=LINES[p];
-    if(p==='book'){const parts=[];if(A.billRange)parts.push('Monthly bill: '+A.billRange);if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.priority)parts.push('Priority: '+({save:'savings',backup:'backup',both:'savings + backup'})[A.priority]);
+    if(p==='book'){const parts=[];if(A.billRange)parts.push('Monthly bill: '+A.billRange);if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.priority)parts.push('Priority: '+({save:'savings',backup:'backup',both:'savings + backup'})[A.priority]);if(A.calcShort)parts.unshift(A.calcShort);
       const auto=parts.join('. ');if(auto&&(!A.nt||A.nt===A.ntAuto)){A.nt=auto;A.ntAuto=auto}save();setTimeout(()=>startFlow(),fromUser?450:0)}
     if(fromUser&&matchMedia('(max-width:900px)').matches&&p!=='book'){const y=scene.getBoundingClientRect().top+scrollY-(document.querySelector('header.top').offsetHeight+8);scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
   paths.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.p,true)));
@@ -1272,5 +1320,6 @@ async function ask(q){if(busy||!q.trim())return;add(q,'u');hist.push({role:'user
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci');const v=i.value;i.value='';ask(v)});
 }
 </script>
+<script src="js/catalog.js" defer></script><script src="js/solarcalc.js" defer></script><script src="js/builder.js" defer></script>
 </body>
 </html>
