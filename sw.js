@@ -2,11 +2,11 @@
    Caches ONLY public interface assets. Never caches api.php (bookings, chat, voice),
    admin/setup pages, data/, private/, or any non-GET request. Customer answers live
    only in the visitor's own browser storage, never in this cache. */
-const V = 'solarmall-consult-v3';
-const SHELL = ['./', './js/catalog.js', './js/solarcalc.js', './js/builder.js', './manifest.webmanifest', './sol-face.jpg', './scene-still.webp', './sol-holo.webp', './sol-call.jpg'];
+const V = 'solarmall-consult-v4';
+const SHELL = ['./', './js/catalog.js', './js/solarcalc.js', './js/builder.js', './js/home3d.js', './assets/home.glb?v=1', './scene-backup.webp', './scene-night.webp', './manifest.webmanifest', './sol-face.jpg', './scene-still.webp', './sol-holo.webp', './sol-call.jpg'];
 const PUBLIC_OUTSIDE = ['/shop/assets/logo_nav.png', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/icon-maskable-512.png', '/assets/apple-touch-icon.png'];
 const NEVER = /\/consult\/(api|admin|setup)\.php|\/consult\/(data|private)\//i;
-const STATIC = /\.(?:jpg|jpeg|png|webp|svg|webmanifest|js)$/i;
+const STATIC = /\.(?:jpg|jpeg|png|webp|svg|webmanifest|js|glb)$/i;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

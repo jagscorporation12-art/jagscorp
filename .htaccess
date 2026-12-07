@@ -9,7 +9,7 @@ Options -Indexes
 
 # Hide git metadata and docs
 RedirectMatch 404 /\.git
-<FilesMatch "^(README\.md|\.gitignore)$">
+<FilesMatch "^(README\.md|\.gitignore|make_glb\.py)$">
   Require all denied
 </FilesMatch>
 
@@ -20,4 +20,10 @@ AddType application/manifest+json .webmanifest
     Header set Cache-Control "no-cache"
     Header set Service-Worker-Allowed "/consult/"
   </Files>
+</IfModule>
+
+# 3D model
+AddType model/gltf-binary .glb
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE model/gltf-binary
 </IfModule>

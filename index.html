@@ -458,7 +458,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hx-head .solma,.hx-choices,.hero .campaign{display:none}
  .hero{padding-top:14px;padding-bottom:12px}.hero h1{font-size:24px;margin:0 0 10px}
  .hx{gap:10px}
- .hx-scene{width:min(100%,calc(30vh * 640 / 440));margin:0 auto;border-radius:18px;box-shadow:0 12px 30px rgba(11,36,71,.16)}
+ .hx-scene{width:min(100%,calc(34vh * 640 / 440));margin:0 auto}.hx-scene .stage{border-radius:18px;box-shadow:0 12px 30px rgba(11,36,71,.16)}
  .scene-note{font-size:11.5px;padding:6px 10px}
  .hx-follow{padding:14px}.fp-solma{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.fp-solma .face{width:36px;height:36px;flex:none}.fp-solma p{margin:0;font-size:14.5px;font-weight:600;color:var(--blue)}
  .fp-idle{display:none}
@@ -534,6 +534,76 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:600px){.bsteps{top:52px}.bstep{flex-direction:column;gap:0;font-size:14px}.bstep span{font-size:11.5px;line-height:1.2;text-align:center}
  .btot b{font-size:16px}.btot span{font-size:11px}.bi-grid{grid-template-columns:1.2fr 1fr 1fr}.bnav{flex-direction:column-reverse}.bnav .btn,.bnav span{width:100%}
  .bsum b{font-size:16px}}
+/* ===== 3D home, goal stories, package + 10-year estimate ===== */
+.hx{grid-template-areas:"head scene" "choices scene" "follow scene" "pk pk"}
+.hx-pk{grid-area:pk}
+@media(max-width:900px){.hx{grid-template-areas:"head" "choices" "scene" "follow" "pk"}}
+.hx-scene{position:relative;overflow:visible;background:none;box-shadow:none;border-radius:0;align-self:start}
+@media(min-width:901px){.hx-scene{position:sticky;top:84px}}
+.hx-scene .stage{position:relative;aspect-ratio:1280/880;border-radius:24px;overflow:hidden;background:#cfe0f2;box-shadow:0 24px 60px rgba(11,36,71,.18)}
+.dn[hidden],.sc-hear[hidden]{display:none!important}
+.sc-bar{padding:10px 2px 0}
+.sc-bar .sc-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sc-bar .sc-ctrl:empty{display:none}
+.sc-bar .sc-note{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.hx-scene .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.hx-scene .h3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease;cursor:grab}
+.hx-scene.ready .h3d{opacity:1}.hx-scene.ready .still{opacity:0}
+.sc-badge{position:absolute;top:10px;left:10px;z-index:3;background:rgba(7,18,40,.78);color:#fff;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:20px}
+
+.dn{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:3px}
+.dn button{min-height:42px;min-width:72px;border:0;border-radius:20px;background:transparent;font:700 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.dn button[aria-pressed=true]{background:var(--blue);color:#fff}
+.sc-hear{min-height:44px;border:1.5px solid var(--line);border-radius:24px;padding:0 16px;background:var(--card);color:var(--ink);font:700 14.5px Inter,sans-serif;cursor:pointer}
+.sc-hear[aria-pressed=true]{background:#ff8c1a;color:#1a1300}
+.dn button:focus-visible,.sc-hear:focus-visible,.hs:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sc-cap{margin:8px 0 0;min-height:2.9em;border-left:4px solid var(--sun);background:var(--soft);color:var(--ink)!important;font:600 15px/1.45 Inter,sans-serif;padding:8px 12px;border-radius:0 12px 12px 0;max-width:none!important}
+.sc-cap:empty{visibility:hidden}
+.hx-scene .hs{width:auto;height:auto;min-height:28px;padding:3px 10px;border-radius:16px;font:700 12.5px Inter,sans-serif;white-space:nowrap;background:rgba(11,36,71,.9);transform:translate(-50%,-50%);box-shadow:0 3px 10px rgba(0,0,0,.25);transition:opacity .3s}
+.hx-scene .hs[hidden]{display:none}
+.hx-scene .hs[data-hs=lt]{background:#ffb347;color:#2a1600}
+.hx-scene.moving .hs{opacity:.35}
+.pk-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(11,36,71,.08)}
+.pk-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.pk-top h3{margin:0;color:var(--blue);font-size:20px}.pk-for{font-size:14px;color:var(--mute)}
+.pk-pick{display:flex;flex-wrap:wrap;gap:6px}
+.pk-pick button{position:relative;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:24px;padding:6px 12px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer}
+.pk-pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pk-pick .bf{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}.pk-pick button[aria-pressed=true] .bf{color:#bff3d6}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.pk-grid{grid-template-columns:minmax(0,1fr)}}
+.pk-card,.pk-est{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft)}
+.pk-card h4,.pk-est h4{font:700 18px Sora,Inter,sans-serif;margin:0 0 2px}.pk-id{font:600 12px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.pk-type{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.pk-eq{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.pk-eq li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:14.5px;line-height:1.35}
+.pk-eq li i{width:28px;height:28px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--blue);font-weight:800}
+.pk-eq small{display:block;color:var(--mute);font-size:12.5px}
+.pk-src{font-size:12.5px;color:var(--mute);margin:0 0 12px}
+.pk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 12px}
+.pk-price b{font:800 28px Sora,sans-serif;color:var(--ink)}
+.smp{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#fff1d6;color:#7a4300;border:1px solid #f3c27a;border-radius:8px;padding:3px 7px}
+.pk-cta{display:grid;gap:8px}.pk-cta .btn{width:100%;justify-content:center}
+.pk-est label{display:block;font-weight:600;font-size:14.5px;margin:6px 0 4px}
+.pk-bill{display:flex;align-items:center;gap:6px;font:700 20px Sora,sans-serif}.pk-bill input{font:700 20px Sora,sans-serif;padding:8px 10px}
+.pk-in{margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px}
+.pk-in dt{color:var(--mute)}.pk-in dd{margin:0;text-align:right;font-weight:600}
+.pk-out{display:grid;gap:8px;margin:10px 0}
+.pk-out div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pk-out span{display:block;font-size:13px;color:var(--mute)}.pk-out b{font:800 22px Sora,sans-serif}.pk-out small{display:block;font-size:12px;color:var(--mute)}
+.pk-out .neg b{color:#a23b1d}
+.pk-ex{font-size:13.5px}.pk-ex summary{cursor:pointer;font-weight:600;min-height:32px}.pk-ex ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.pk-note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.bd-ov{position:fixed;inset:0;z-index:95;background:rgba(5,12,30,.58);display:grid;place-items:center;padding:12px}
+.bd-ov[hidden]{display:none}
+.bd-card{position:relative;background:var(--card);color:var(--ink);border-radius:20px;padding:22px 18px 18px;width:min(460px,100%);max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.bd-card h2{font-size:22px;margin:0 30px 10px 0}
+.bd-pk{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:6px}
+.bd-card .btn{width:100%;justify-content:center;margin-top:10px}
+.bd-fine{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.bd-ok{background:#d9f6e3;color:#14532d;border-radius:12px;padding:12px;font-weight:600}
+@media(max-width:600px){.hx-scene .hs{font-size:11px;padding:2px 8px;min-height:24px}.sc-cap{font-size:13.5px;padding:6px 10px;min-height:2.7em}.sc-bar{padding-top:8px}.sc-bar .sc-note{font-size:11px}.pk-wrap{padding:14px}.pk-price b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.hx-scene .h3d,.hx-scene .still{transition:none}}
 </style>
 </head>
 <body>
@@ -546,115 +616,51 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
     <div class="solma"><span class="face"><img src="sol-face.jpg" alt="SOLMA, ang solar guide mo"></span>
       <p><b>SOLMA</b><span id="solmaSay">Hi! Pumili ka sa ibaba — ipapakita ko kung paano gumagana ang solar para sa bahay mo.</span></p></div>
   </div>
-  <div class="hx-choices" role="group" aria-label="Pumili ng gusto mong malaman">
-    <button class="path" data-p="savings" aria-pressed="false" aria-controls="hxFollow"><span class="pi">₱</span><span><b>Savings</b><small>Magkano ang posibleng matipid?</small></span></button>
+  <div class="hx-choices" role="group" aria-label="Pumili ng goal mo">
+    <button class="path" data-p="bill" aria-pressed="false" aria-controls="hxFollow"><span class="pi">₱</span><span><b>Lower my bill</b><small>Paano bababa ang bill ko sa araw?</small></span></button>
     <button class="path" data-p="backup" aria-pressed="false" aria-controls="hxFollow"><span class="pi">⚡</span><span><b>Brownout backup</b><small>Ano ang gagana kapag brownout?</small></span></button>
-    <button class="path" data-p="setup" aria-pressed="false" aria-controls="hxFollow"><span class="pi">◆</span><span><b>Find my setup</b><small>Anong setup ang bagay sa akin?</small></span></button>
+    <button class="path" data-p="both" aria-pressed="false" aria-controls="hxFollow"><span class="pi">24h</span><span><b>Savings + backup</b><small>Tipid sa araw, kuryente sa gabi</small></span></button>
     <button class="path path-book" data-p="book" aria-pressed="false"><span class="pi">✓</span><span><b>Book My Solar Consultation</b><small>May recent electric bill? Ihanda ito para mas realistic ang estimate.</small></span></button>
   </div>
-  <div class="hx-scene" id="hxScene" aria-hidden="true">
-    <img class="still" src="scene-still.webp" alt="" width="640" height="440" decoding="async" fetchpriority="high">
-    <template id="sceneTpl"><svg viewBox="0 0 640 440" class="scn" role="img">
-      <defs>
-        <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset=".7" stop-color="#ffe2b8"/></linearGradient>
-        <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204a"/><stop offset=".75" stop-color="#7a4b6e"/><stop offset="1" stop-color="#e88a4f"/></linearGradient>
-        <linearGradient id="wallF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efe3"/><stop offset="1" stop-color="#e8dccb"/></linearGradient>
-        <linearGradient id="pvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27407e"/><stop offset=".55" stop-color="#14275a"/><stop offset="1" stop-color="#3d5fae"/></linearGradient>
-        <radialGradient id="sunG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#ffc35a" stop-opacity="0"/></radialGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-      </defs>
-      <rect class="sky-d" width="640" height="440" fill="url(#skyD)"/>
-      <rect class="sky-n" width="640" height="440" fill="url(#skyN)"/>
-      <g class="sun"><circle cx="520" cy="78" r="90" fill="url(#sunG)"/><circle cx="520" cy="78" r="30" fill="#ffd36b"/></g>
-      <g class="moon"><circle cx="520" cy="70" r="20" fill="#f3efd6"/><circle cx="528" cy="64" r="18" fill="#2a2f62"/></g>
-      <g class="stars" fill="#fff"><circle cx="80" cy="40" r="1.6"/><circle cx="170" cy="70" r="1.2"/><circle cx="300" cy="30" r="1.5"/><circle cx="410" cy="56" r="1.1"/><circle cx="600" cy="140" r="1.3"/><circle cx="40" cy="120" r="1"/></g>
-      <path d="M0 330 Q160 300 320 318 T640 310 V440 H0Z" fill="#7fb37a" class="hill"/>
-      <path d="M0 300 Q90 270 170 296 Q250 262 330 298" fill="#9cc690" opacity=".7" class="hill"/>
-      <!-- mango tree -->
-      <g class="tree"><rect x="62" y="262" width="10" height="70" rx="3" fill="#7a5638"/><circle cx="67" cy="246" r="38" fill="#3f8f4f"/><circle cx="44" cy="262" r="24" fill="#4a9d58"/><circle cx="92" cy="258" r="26" fill="#367f45"/></g>
-      <!-- house -->
-      <g class="house">
-        <rect x="150" y="236" width="300" height="118" fill="url(#wallF)"/>
-        <rect x="450" y="250" width="90" height="104" fill="#e4d6c2"/>
-        <rect x="150" y="160" width="200" height="80" fill="#f3e9db"/>
-        <path d="M134 168 L250 108 L366 168 Z" fill="#8f3b2c"/>
-        <path d="M134 168 L366 168 L366 176 L134 176Z" fill="#6f2d22"/>
-        <path d="M340 244 L460 196 L556 252 Z" fill="#9c4433"/>
-        <g class="pv">
-          <g transform="translate(170 140) skewX(-28) scale(1 .62)">
-            <rect width="168" height="70" rx="3" fill="url(#pvG)" stroke="#9fc0ff" stroke-width="1.6"/>
-            <path d="M42 0V70M84 0V70M126 0V70M0 35H168" stroke="#7fa3ef" stroke-width="1.2" opacity=".8"/>
-          </g>
-          <rect class="pv-glow" x="140" y="132" width="200" height="50" rx="8" fill="#fff3b0" opacity="0" filter="url(#soft)"/>
-        </g>
-        <rect x="172" y="186" width="44" height="40" rx="3" class="win w1"/><rect x="284" y="186" width="44" height="40" rx="3" class="win w2"/>
-        <rect x="172" y="262" width="56" height="48" rx="3" class="win w3"/><rect x="372" y="262" width="56" height="48" rx="3" class="win w4"/>
-        <rect x="262" y="272" width="48" height="82" rx="3" fill="#8a5a3c"/><circle cx="302" cy="314" r="2.6" fill="#f2c94c"/>
-        <rect x="466" y="282" width="60" height="72" rx="3" fill="#c9bba7"/><path d="M466 296H526M466 310H526M466 324H526M466 338H526" stroke="#b3a48f"/>
-        <!-- inverter + battery on side wall -->
-        <g class="gear"><rect x="410" y="318" width="26" height="30" rx="3" fill="#f4f6fa" stroke="#9aa6bd"/><rect x="415" y="323" width="16" height="6" rx="1" fill="#0b2447"/>
-          <rect x="440" y="316" width="20" height="38" rx="3" fill="#e9eef6" stroke="#9aa6bd"/><rect class="batlvl" x="444" y="321" width="12" height="28" rx="2" fill="#1e8e5a"/></g>
-        <rect x="140" y="350" width="410" height="8" fill="#b9ab96"/>
-        <!-- fence -->
-        <path d="M120 370H580" stroke="#d6cbb9" stroke-width="10"/><path d="M130 352V388M170 352V388M210 352V388M500 352V388M540 352V388M575 352V388" stroke="#c9bca8" stroke-width="5"/>
-      </g>
-      <!-- savings flow: panels -> inverter -> home -->
-      <path id="flowSave" class="eflow f-save" d="M262 150 C 300 160, 420 200, 423 318 M423 318 C 380 300, 320 290, 286 300"/>
-      <g class="dots d-save"><circle r="5"/><circle r="5"/><circle r="5"/></g>
-      <!-- backup loads -->
-      <g class="loads">
-        <g class="ld" data-ld="Lights" transform="translate(196 206)"><circle r="15"/><text y="5">💡</text></g>
-        <g class="ld" data-ld="Ref" transform="translate(200 286)"><circle r="15"/><text y="5">🧊</text></g>
-        <g class="ld" data-ld="TV/WiFi" transform="translate(306 206)"><circle r="15"/><text y="5">📶</text></g>
-        <g class="ld" data-ld="Aircon" transform="translate(400 286)"><circle r="15"/><text y="5">❄️</text></g>
-        <g class="ld" data-ld="Pump" transform="translate(496 300)"><circle r="15"/><text y="5">💧</text></g>
-      </g>
-      <g class="bflows"></g>
-      <!-- setup: exploded components -->
-      <g class="exploded">
-        <rect x="0" y="0" width="640" height="440" fill="#0b2447" opacity=".55"/>
-        <g class="cmp c1" transform="translate(70 120)"><g transform="skewY(-12)"><rect width="150" height="96" rx="6" fill="url(#pvG)" stroke="#9fc0ff" stroke-width="2"/><path d="M37 0V96M75 0V96M112 0V96M0 48H150" stroke="#7fa3ef"/></g><rect x="6" y="104" width="138" height="10" rx="5" fill="#000" opacity=".2"/><text x="75" y="146" class="cl">Solar panels</text><text x="75" y="166" class="cs">Kumukuha ng araw</text></g>
-        <g class="cmp c2" transform="translate(262 128)"><rect x="18" y="0" width="80" height="110" rx="10" fill="#f4f6fa" stroke="#c4cddc" stroke-width="2"/><rect x="18" y="0" width="80" height="110" rx="10" fill="#000" opacity=".04"/><rect x="30" y="14" width="56" height="22" rx="3" fill="#0b2447"/><circle cx="40" cy="25" r="3" fill="#36d27a"/><path d="M30 50H86M30 60H86M30 70H86" stroke="#c4cddc" stroke-width="3"/><path d="M98 8 l14 -8 v110 l-14 8z" fill="#d8deea"/><text x="58" y="138" class="cl">Hybrid inverter</text><text x="58" y="158" class="cs">Nagpapatakbo ng bahay</text></g>
-        <g class="cmp c3" transform="translate(452 118)"><rect x="10" y="0" width="84" height="122" rx="10" fill="#eef2f8" stroke="#c4cddc" stroke-width="2"/><path d="M94 8 l14 -8 v122 l-14 8z" fill="#d3dbe8"/><rect x="24" y="16" width="56" height="12" rx="3" fill="#1e8e5a"/><rect x="24" y="34" width="56" height="12" rx="3" fill="#1e8e5a"/><rect x="24" y="52" width="56" height="12" rx="3" fill="#1e8e5a" opacity=".55"/><rect x="24" y="70" width="56" height="12" rx="3" fill="#c4cddc"/><text x="56" y="150" class="cl">Battery</text><text x="56" y="170" class="cs">Imbak para sa gabi</text></g>
-        <path class="xf" d="M222 170 H278 M374 182 H460"/>
-      </g>
-    </svg></template>
-    <button class="hs" data-hs="pv" style="left:40%;top:33%" aria-label="Solar panels">1</button>
-    <button class="hs" data-hs="inv" style="left:66%;top:74%" aria-label="Hybrid inverter">2</button>
-    <button class="hs" data-hs="bat" style="left:73%;top:79%" aria-label="Battery">3</button>
+  <div class="hx-scene" id="hxScene">
+   <div class="stage" id="scStage">
+    <img class="still" id="scStill" src="scene-still.webp" srcset="scene-still-640.webp 640w, scene-still.webp 1280w" sizes="(max-width:900px) 100vw, 640px" alt="Illustration: two-storey concrete house with solar panels on the tile roof and carport, a hybrid inverter and a battery on the carport wall" width="1280" height="880" decoding="async" fetchpriority="high">
+    <span class="sc-badge">Illustration</span>
+    <button type="button" class="hs" data-hs="pv" style="left:42%;top:25%">Solar panels</button>
+    <button type="button" class="hs" data-hs="inv" style="left:60%;top:67%">Hybrid inverter</button>
+    <button type="button" class="hs" data-hs="bat" style="left:57%;top:76%">Battery</button>
+    <button type="button" class="hs" data-hs="lt" style="left:30%;top:42%" hidden>Backup lights</button>
     <div class="hs-tip" id="hsTip" role="status" hidden></div>
-    <p class="scene-note" id="sceneNote">Illustration lang — ang aktwal na setup ay idinidisenyo pagkatapos ng site inspection.</p>
+   </div>
+   <div class="sc-bar">
+    <div class="sc-ctrl">
+      <div class="dn" id="scDN" role="group" aria-label="Day or night" hidden><button type="button" data-dn="day" aria-pressed="true">Day</button><button type="button" data-dn="night" aria-pressed="false">Night</button></div>
+      <button type="button" class="sc-hear" id="scHear" hidden><span aria-hidden="true">▶</span> Hear how it works</button>
+    </div>
+    <p class="sc-cap" id="scCap" aria-live="polite"></p>
+    <p class="sc-note" id="sceneNote">Illustration lang — hindi site design. Ang aktwal na setup ay idinidisenyo pagkatapos ng site inspection. Ang mga numero ay galing sa estimate sa ibaba, hindi sa larawan.</p>
+   </div>
   </div>
   <div class="hx-follow" id="hxFollow" aria-live="polite">
-    <div class="fp-solma"><span class="face"><img src="sol-face.jpg" alt=""></span><p id="solmaSay2">Pumili ng Savings, Brownout Backup, o Find My Setup sa ibaba.</p></div>
-    <div class="fp fp-idle"><p class="fp-lead">Pumili ng isa sa itaas para makita kung paano ito gumagana. Puwede kang lumipat anumang oras — hindi mawawala ang mga sagot mo.</p></div>
-    <div class="fp fp-savings" hidden>
-      <h3>Magkano ang posibleng matipid?</h3>
-      <p>Sa araw, ang kuryente mula sa panels ay diretsong ginagamit ng bahay mo — kaya mas kaunti ang kinukuha mo sa Meralco o coop. Ang personalized savings estimate ay depende sa aktwal mong konsumo at sa setup na ipo-propose namin.</p>
-      <p class="fq">Magkano ang average na monthly bill mo?</p>
-      <div class="chips" data-k="billRange">
-        <button data-v="2000" data-l="₱1,000–3,000">₱1,000–3,000</button><button data-v="4500" data-l="₱3,000–6,000">₱3,000–6,000</button><button data-v="8000" data-l="₱6,000–10,000">₱6,000–10,000</button><button data-v="15000" data-l="₱10,000–20,000">₱10,000–20,000</button><button data-v="25000" data-l="₱20,000 pataas">₱20,000+</button>
-      </div>
-      <p class="fp-out" id="fpSaveOut"></p>
+    <div class="fp-solma"><span class="face"><img src="sol-face.jpg" alt=""></span><p id="solmaSay2">Pumili ng goal: Lower my bill, Brownout backup, o Savings + backup.</p></div>
+    <div class="fp fp-idle"><p class="fp-lead">Pumili ng goal sa itaas para makita kung paano gumagana ang solar sa bahay — at ang package at 10-year estimate na bagay dito. Puwede kang lumipat anumang oras.</p></div>
+    <div class="fp fp-bill" hidden>
+      <h3>Paano bababa ang bill mo?</h3>
+      <p>Sa araw, ang kuryente mula sa panels ay dumadaan sa hybrid inverter papunta sa bahay — kaya mas kaunti ang binibili mo sa Meralco o coop. Ilagay ang bill mo sa estimate sa ibaba.</p>
     </div>
     <div class="fp fp-backup" hidden>
       <h3>Ano ang gagana kapag brownout?</h3>
-      <p>Kapag may hybrid system na may battery, lilipat sa battery ang mga piniling appliance kapag nag-brownout. Ang kayang i-backup at kung gaano katagal ay depende sa laki ng battery at inverter, at sa mga appliance na sabay-sabay na gumagana — hindi lahat ay puwedeng sabay-sabay.</p>
+      <p>Sa hybrid system na may battery, lilipat sa battery ang mga appliance na naka-backup circuit. Ang kayang i-backup at gaano katagal ay depende sa laki ng battery at inverter.</p>
       <p class="fq">Alin ang gusto mong tuloy-tuloy kapag brownout? <small>(pumili ng ilan)</small></p>
       <div class="chips multi" data-k="loads">
-        <button data-v="Lights">💡 Ilaw at electric fan</button><button data-v="Ref">🧊 Ref</button><button data-v="TV/WiFi">📶 TV at WiFi</button><button data-v="Aircon">❄️ Aircon</button><button data-v="Pump">💧 Water pump</button>
+        <button data-v="Lights">Ilaw at electric fan</button><button data-v="Ref">Ref</button><button data-v="TV/WiFi">TV at WiFi</button><button data-v="Aircon">Aircon</button><button data-v="Pump">Water pump</button>
       </div>
       <p class="fp-out" id="fpBackOut"></p>
       <button class="btn alt bopen" onclick="window.SMBuilder&&SMBuilder.open()">Kalkulahin ang eksaktong loads ko →</button>
     </div>
-    <div class="fp fp-setup" hidden>
-      <h3>Anong setup ang bagay sa'yo?</h3>
-      <p>Tatlong pangunahing parte: <b>solar panels</b> na gumagawa ng kuryente, <b>hybrid inverter</b> na nagpapatakbo ng bahay, at <b>battery</b> para sa gabi at brownout. Ang laki ng bawat isa ay depende sa konsumo, bubong, at budget mo.</p>
-      <p class="fq">Ano ang priority mo?</p>
-      <div class="chips" data-k="priority">
-        <button data-v="save">Tipid sa bill</button><button data-v="backup">Backup kapag brownout</button><button data-v="both">Pareho</button>
-      </div>
-      <p class="fp-out" id="fpSetOut"></p>
+    <div class="fp fp-both" hidden>
+      <h3>Tipid sa araw, kuryente sa gabi</h3>
+      <p>Sa araw, pinapatakbo ng solar ang bahay at chine-charge ang battery. Sa gabi, ang battery ang gagamitin ng mga naka-backup circuit. Pindutin ang <b>Day</b> o <b>Night</b> sa larawan para makita ang dalawa.</p>
       <button class="btn alt bopen" onclick="window.SMBuilder&&SMBuilder.open()">Calculate My Loads &amp; Build My Setup →</button>
     </div>
     <div class="fp fp-book" hidden>
@@ -662,6 +668,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
       <p>Dadalhin ka namin sa booking form. Naka-save na ang mga pinili mo, at makikita mo ang buod bago mo i-submit.</p>
     </div>
   </div>
+  <div class="hx-pk" id="pkx" hidden></div>
 </div></section>
 
 <section class="band builder" id="builder" aria-label="Calculate my loads and build my setup"><div class="wrap"><p class="fine">Naglo-load ang calculator…</p></div></section>
@@ -739,7 +746,7 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="netbar" id="netBar" role="alert" hidden>Offline ka. Kailangan ng internet connection para maipadala ang consultation request — maaari mo pa ring i-browse ang page.</div>
 <div class="installbar" id="installBar" hidden><span class="face"><img src="/assets/icon-192.png" alt=""></span><p id="installTxt">I-install ang SolarMall app sa home screen mo.</p><button class="btn" id="installBtn" hidden>Install</button><button class="ix" id="installX" aria-label="Isara">×</button></div>
 <nav class="dock" id="dock" aria-label="Pagpipilian">
-  <div class="dock-tabs"><button data-p="savings" aria-pressed="false"><span>₱</span>Savings</button><button data-p="backup" aria-pressed="false"><span>⚡</span>Brownout Backup</button><button data-p="setup" aria-pressed="false"><span>◆</span>Find My Setup</button></div>
+  <div class="dock-tabs"><button data-p="bill" aria-pressed="false"><span>₱</span>Lower bill</button><button data-p="backup" aria-pressed="false"><span>⚡</span>Brownout</button><button data-p="both" aria-pressed="false"><span>24h</span>Savings + backup</button></div>
   <button class="btn cta dock-book" data-p="book">Book Consultation</button>
 </nav>
 <div class="stk" id="stk" hidden><a class="btn cta" href="#start" onclick="startFlow();return false">Book My Solar Consultation</a></div>
@@ -752,6 +759,21 @@ body.stkon #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
   <button class="lp-opt" data-l="tl"><span class="lp-flag">TL</span><span><b>Tagalog / Taglish</b><small>Gagabayan ka ni Engr. Sol sa Tagalog</small></span></button>
   <button class="lp-x" aria-label="Close" onclick="document.getElementById('langPick').hidden=true">×</button>
  </div>
+</div>
+<div id="buyDlg" class="bd-ov" role="dialog" aria-modal="true" aria-labelledby="bdT" hidden>
+ <form class="bd-card" id="bdForm" novalidate>
+  <button type="button" class="lp-x" aria-label="Close" data-close>×</button>
+  <h2 id="bdT">Ask to buy this package</h2>
+  <div class="bd-pk" id="bdPk"></div>
+  <label class="f" for="bdNm">Your name <span class="req">*</span></label><input id="bdNm" type="text" autocomplete="name" required>
+  <label class="f" for="bdPh">Mobile number <span class="req">*</span></label><input id="bdPh" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+  <label class="f" for="bdLoc">City / municipality</label><input id="bdLoc" type="text" placeholder="e.g. Baliwag, Bulacan">
+  <label class="f" for="bdApp">Contact me on</label><select id="bdApp"><option>Viber</option><option>Phone call</option><option>WhatsApp</option><option>Messenger</option></select>
+  <label class="f" for="bdNt">Questions or notes (optional)</label><textarea id="bdNt" rows="2"></textarea>
+  <p class="err" id="bdErr" role="alert"></p>
+  <button class="btn cta" type="submit" id="bdGo">Send my request</button>
+  <p class="bd-fine">Isang SolarMall consultant ang tatawag para kumpirmahin ang site inspection, final brands at written quotation. Walang bayad o commitment sa pag-send nito.</p>
+ </form>
 </div>
 <button id="fab" onclick="openChat()" aria-label="Chat with Sol"><span class="face"><img src="sol-face.jpg" alt=""><span class="wave"><i></i><i></i><i></i></span></span><span data-i="Ask Engr. Sol">Ask Engr. Sol</span></button>
 <div id="chat" role="dialog" aria-label="Chat with Sol">
@@ -783,6 +805,18 @@ const PACKS=[
  {id:"m12",kw:12,name:"Max 12 kW",type:"Hybrid",bat:"20 kWh battery",price:"Quote after site inspection",fit:"Bills ₱15,000–25,000",items:["24–25 panels","12 kW hybrid inverter","Large homes, small shops"]},
  {id:"c20",kw:20,name:"Business 20 kW+",type:"Grid-tie / Hybrid",bat:"Optional",price:"Quote after site inspection",fit:"Bills ₱25,000 and up",items:["Commercial roofs","3-phase options","Net-metering ready"]}
 ];
+/* Sample package prices for the staging preview ONLY — NOT confirmed by SolarMall PH.
+   Every price shown with these numbers carries a "Sample price" label. Replace with approved prices, then set PRICE_CONFIRMED=true. */
+const PRICE_CONFIRMED=false;
+const PACK_SAMPLE={s3:235000,h6:420000,p8:560000,m12:780000,c20:null};
+/* Representative equipment per package: models from the SolarMall PH shop listing (js/catalog.js ids). Final brands/qty are in the written quotation. */
+const PACK_EQ={
+ s3:[["pv","ae-550",6],["inv","deye-5",1],["bat","lanfang-100",1]],
+ h6:[["pv","ae-620",10],["inv","deye-6-sg05",1],["bat","sunnix-200",1]],
+ p8:[["pv","trina-620",13],["inv","deye-8-sg05",1],["bat","deye-314",1]],
+ m12:[["pv","jinko-635",19],["inv","deye-12",1],["bat","sunnix-200",2]],
+ c20:[["pv","jinko-635",32],["inv","deye-gti-10",2]]
+};
 const BRANDS={
  "Solar panels":["Jinko","LONGi","Trina","JA Solar","Canadian Solar","Aiko"],
  "Inverter":["Deye","Growatt","Solis","Huawei","LuxPower","SRNE"],
@@ -954,7 +988,7 @@ function holoStage(){const P=Array.from({length:14},(_,i)=>`<i style="left:${18+
 let cur=-1,voiceOn=true,started=false,isDemo=false;
 window.demo=()=>{isDemo=true;Object.assign(A,{prop:"House",bill:8500,prov:"Meralco",use:"Both",goals:["Save","Backup"],brown:"Monthly",loads:["Lights","Ref","TV/WiFi","Aircon"],roof:"GI",ac:"2",loc:"Baliwag, Bulacan",when:"1-3 months",brands:{"Solar panels":"Jinko","Inverter":"Deye","Battery":"Dyness"},nm:"Maria Santos",ph:"0917 123 4567",app:"Viber",time:"10:00 AM",nt:"2-storey house, roof faces south."});
   const t=new Date();do{t.setDate(t.getDate()+1)}while(CFG.closedDays.includes(t.getDay()));A.day=t.toDateString();A.pack=null;go(0,true)};
-try{voiceOn=localStorage.getItem('solV')!=='0'}catch(e){}
+voiceOn=false;try{voiceOn=localStorage.getItem('solV')==='1'}catch(e){} // narration plays only after the visitor taps a sound control
 const FEM=/(female|woman|samantha|karen|moira|tessa|serena|victoria|allison|ava|susan|zira|aria|jenny|sonia|libby|natasha|clara|emma|michelle|rosa|blessica|angelo-no|google us english|google uk english female|sfg|tpf|iol|x-fil|en-ph)/i,MALE=/(male(?!.*female)|daniel|alex|fred|tom|aaron|arthur|guy|ryan|david|mark|james|angelo|google uk english male)/i;
 function pickVoice(){const v=speechSynthesis.getVoices();if(!v.length)return null;
   const score=x=>{let s=0;const tl=lang==='tl';
@@ -980,6 +1014,7 @@ function spokenText(t){return t.replace(/₱\s?([\d,]+)/g,(m,n)=>n+' pesos').rep
 const audioCache=new Map();
 function stopVoice(){speakId++;try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{speechSynthesis.cancel()}catch(e){}}
 window.SMSpeak=(t,g,cb)=>speak(t,g,cb);
+window.SMSpeakNow=(t,g,cb)=>{const v=voiceOn;voiceOn=true;const r=speak(t,g,cb);voiceOn=v;return r};window.SMStopVoice=()=>stopVoice();
 function speak(t,g,cb){g=g||document.getElementById('gd');stopVoice();if(!t||!voiceOn)return;
   if(!elOK||!ensureCtx())return speakBrowser(t,g,cb);
   const id=speakId,txt=spokenText(t);if(g){g.classList.add('talk');clearTimeout(g._t)}
@@ -992,13 +1027,17 @@ function speak(t,g,cb){g=g||document.getElementById('gd');stopVoice();if(!t||!vo
       src.onended=()=>{if(curSrc===src)curSrc=null;if(id===speakId){g&&g.classList.remove('talk');cb&&cb()}};src.start()}
     catch(e){if(id===speakId){g&&g.classList.remove('talk');speakBrowser(t,g,cb)}}})();
   return true}
+/* Monthly savings formula used by the consultation estimate (and by the 10-year estimate beside each package). */
+function useFactor(type){const day=A.use==='Day'?.75:A.use==='Night'?.4:.6;return type==='Grid-tie'?day:.9}
+function saveFor(kw,type){return Math.min(A.bill*.95,kw*CFG.kwhPerKwp*CFG.rate*useFactor(type))}
+window.SMCalc={useFactor,saveFor,CFG,PACKS,PACK_SAMPLE,PACK_EQ,PRICE_CONFIRMED};
 function calc(){
-  const kwh=A.bill/CFG.rate, day=A.use==='Day'?.75:A.use==='Night'?.4:.6;
+  const kwh=A.bill/CFG.rate;
   let kw=kwh/CFG.kwhPerKwp; if(A.use==='Night')kw*=1.15;
   kw=Math.max(3,Math.round(kw*2)/2);
   const hyb=(A.goals||[]).some(g=>g==='Backup'||g==='Offgrid')||A.brown!=='Rare'||A.use!=='Day';
   const type=(A.goals||[]).includes('Offgrid')?'Off-grid':hyb?'Hybrid (solar + battery)':'Grid-tie';
-  const save=Math.min(A.bill*.95,kw*CFG.kwhPerKwp*CFG.rate*(type==='Grid-tie'?day:.9));
+  const save=saveFor(kw,type);
   const pack=PACKS.reduce((b,p)=>Math.abs(p.kw-kw)<Math.abs(b.kw-kw)?p:b,PACKS[0]);
   return{kw,type,save,after:A.bill-save,year:save*12,panels:Math.ceil(kw*1000/610),pack};
 }
@@ -1027,7 +1066,7 @@ function go(i,scroll){
     Object.entries(BRANDS).map(([g,l])=>`<div class="brandgrp"><h3>${esc(tr(g))}</h3><div class="brands">${[...l,"Let the consultant recommend"].map(b=>`<label class="chip"><input type="radio" name="b_${esc(g)}" value="${esc(b)}" ${A.brands[g]===b?'checked':''} data-g="${esc(g)}">${esc(tr(b))}</label>`).join('')}</div></div>`).join('');}
   else if(s.book){const d=[];for(let k=1;d.length<10;k++){const t=new Date();t.setDate(t.getDate()+k);if(!CFG.closedDays.includes(t.getDay()))d.push(t)}
     h+=`<h2>${tr(`Book your solar consultation call`)}</h2><p class="hint">${tr(`Pick a day and time and how you would like us to call. Fields marked * are required.`)}</p>
-    ${(()=>{const tl=lang==='tl',c=calc(),pk=PACKS.find(x=>x.id===A.pack)||c.pack,rows=[[tl?'Monthly bill':'Monthly bill',A.billRange||peso(A.bill)],[tl?'Lokasyon':'Location',A.loc||'—'],[tl?'Backup kapag brownout':'Brownout backup',(A.loads||[]).join(', ')||'—'],[tl?'Priority':'Priority',(A.goals||[]).join(', ')||'—'],['Package',pk?pk.name:'—']];
+    ${(()=>{const tl=lang==='tl',c=calc(),pk=PACKS.find(x=>x.id===A.pack)||c.pack,rows=[[tl?'Monthly bill':'Monthly bill',A.billRange||peso(A.bill)],[tl?'Lokasyon':'Location',A.loc||'—'],[tl?'Backup kapag brownout':'Brownout backup',(A.loads||[]).join(', ')||'—'],[tl?'Priority':'Priority',(A.goals||[]).join(', ')||'—'],...(A.goal?[[tl?'Goal mo':'Your goal',goalLabel(A.goal)]]:[]),['Package',pk?pk.name+' (ID '+pk.id+')':'—']];
       return `<div class="res" style="padding:14px 16px"><b>${tl?'I-review ang mga sagot mo':'Review your answers'}</b><ul style="margin:6px 0 0;padding-left:18px;font-size:15px">${rows.map(([k,v])=>`<li>${esc(k)}: <b>${esc(v)}</b></li>`).join('')}</ul><p class="note" style="margin:6px 0 0">${tl?'May mali? Pindutin ang Back para baguhin, o isulat sa notes sa ibaba.':'Something off? Tap Back to change it, or add it in the notes below.'}</p>${A.calcSummary?`<details style="margin-top:8px"><summary><b>${tl?'Kasama ring ipapadala: setup at loads mo':'Also sent: your setup and loads'}</b></summary><pre class="sum" style="white-space:pre-wrap;font-size:13px">${esc(A.calcSummary)}</pre></details>`:''}</div>`})()}
     <label class="f" for="nm">${tr(`Your name`)} <span class="req">*</span></label><input id="nm" type="text" autocomplete="name" value="${esc(A.nm||'')}">
     <label class="f" for="ph">${tr(`Mobile number`)} <span class="req">*</span></label><input id="ph" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" value="${esc(A.ph||'')}">
@@ -1109,6 +1148,8 @@ function next(force){started=true;if(reacting)return;
   const rt=force!==true&&!s.res&&!s.brand&&!s.book?tr(reaction(s)):'';if(rt){react(rt,()=>{go(cur+1);if(!mob())document.getElementById('start').scrollIntoView({behavior:'smooth'})});return}
   go(cur+1);if(!mob())document.getElementById('start').scrollIntoView({behavior:'smooth'});
 }
+function goalLabel(g){return({bill:'Lower my bill',backup:'Brownout backup',both:'Savings + backup'})[g]||g||''}
+window.goalLabel=goalLabel;
 function summary(){const c=calc(),p=PACKS.find(x=>x.id===A.pack)||c.pack;
   return `NEW SOLAR CONSULTATION BOOKING
 Name: ${A.nm||''}
@@ -1119,10 +1160,10 @@ Location: ${A.loc||''}
 Property: ${A.prop||''} · Roof: ${A.roof||''} · Aircons: ${A.ac||'0'}
 Monthly bill: ${A.billRange?A.billRange+' (≈'+peso(A.bill)+')':peso(A.bill)} (${A.prov||''})
 Usage: ${A.use||''} · Brownouts: ${A.brown||''}
-Goals: ${(A.goals||[]).join(', ')}
+Goals: ${(A.goals||[]).join(', ')}${A.goal?'\nCustomer goal (from 3D page): '+goalLabel(A.goal):''}
 Backup loads: ${(A.loads||[]).join(', ')}
 Rough sizing from bill: ${c.kw} kW ${c.type} (to be confirmed after site inspection)
-Package chosen: ${p.name} (${p.price})
+Package chosen: ${p.name} [ID ${p.id}] (${p.price}${PACK_SAMPLE[p.id]&&!PRICE_CONFIRMED?'; sample price shown on page '+peso(PACK_SAMPLE[p.id])+', not confirmed':''})
 Brands: ${Object.entries(A.brands).map(([g,b])=>g+' – '+b).join('; ')||'Consultant to recommend'}
 Timeline: ${A.when||''}${A.nt?'\nNotes: '+A.nt:''}${A.calcSummary?'\n\nSETUP & LOADS (customer estimate — needs technical assessment)\n'+A.calcSummary:''}`}
 function copy(){return navigator.clipboard?navigator.clipboard.writeText(summary()).catch(()=>{}):Promise.resolve()}
@@ -1202,56 +1243,170 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
 
 
 
-/* ===== interactive hero paths ===== */
+/* ===== interactive hero: 3D home (illustration) + package + 10-year estimate ===== */
 {const hero=document.getElementById('hero');
- if(hero){const scene=document.getElementById('hxScene'),say=document.getElementById('solmaSay'),say2=document.getElementById('solmaSay2'),paths=[...document.querySelectorAll('.path,.dock [data-p]')];
-  const LINES={savings:'Sa araw, diretso sa bahay mo ang kuryente mula sa panels. Ilagay ang range ng bill mo — ang personalized estimate ay ibibigay namin sa consultation.',
-   backup:'Gabi na at nag-brownout. Pumili ng mga appliance na gusto mong tuloy-tuloy — ang battery ang bahala sa kanila.',
-   setup:'Ito ang tatlong pangunahing parte ng solar setup. Sabihin mo kung ano ang priority mo.',
+ if(hero){const scene=document.getElementById('hxScene'),say=document.getElementById('solmaSay'),say2=document.getElementById('solmaSay2'),cap=document.getElementById('scCap'),
+   still=document.getElementById('scStill'),dnBox=document.getElementById('scDN'),hear=document.getElementById('scHear'),pkx=document.getElementById('pkx'),
+   paths=[...document.querySelectorAll('.path,.dock [data-p]')];
+  const GOALS={bill:['Save'],backup:['Backup'],both:['Save','Backup']};
+  const LINES={bill:'Sa araw, ang kuryente mula sa panels ay dumadaan sa hybrid inverter papunta sa bahay — kaya mas kaunti ang binibili mo sa Meralco o coop.',
+   backup:'Kapag nag-brownout, ang battery ang pumapalit. Dumadaan ang kuryente sa hybrid inverter papunta sa mga kwartong naka-backup circuit.',
+   both:'Sa araw, pinapatakbo ng solar ang bahay at chine-charge ang battery. Sa gabi, ang battery ang gagamitin. Pindutin ang Day o Night para makita ang dalawa.',
    book:'Tara! Naka-save na ang mga pinili mo — makikita mo ang buod bago mo i-submit.'};
-  const LDPOS={Lights:[196,206],Ref:[200,286],'TV/WiFi':[306,206],Aircon:[400,286],Pump:[496,300]};
-  const WIN={Lights:['w1','w3'],Ref:['w3'],'TV/WiFi':['w2'],Aircon:['w4'],Pump:[]};
-  function drawLoads(){const sel=A.loads||[];const g=scene.querySelector('.bflows');if(!g)return;
-    scene.querySelectorAll('.ld').forEach(l=>l.classList.toggle('on',sel.includes(l.dataset.ld)||sel.includes('All')));
-    scene.querySelectorAll('.win').forEach(w=>w.classList.remove('lit'));
-    sel.forEach(k=>(WIN[k]||[]).forEach(c=>scene.querySelector('.'+c)?.classList.add('lit')));
-    g.innerHTML=sel.filter(k=>LDPOS[k]).map(k=>{const[x,y]=LDPOS[k];return `<path d="M450 330 Q ${(450+x)/2} ${Math.min(y,330)-40} ${x} ${y+14}"/>`}).join('')}
-  function syncChips(){hero.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>{let on=false;
-    if(k==='billRange')on=A.billRange===b.dataset.l;else if(k==='loads')on=(A.loads||[]).includes(b.dataset.v);else if(k==='priority')on=A.priority===b.dataset.v;b.setAttribute('aria-pressed',on)})});
-    document.getElementById('fpSaveOut').textContent=A.billRange?`Naka-save: ${A.billRange} kada buwan. Ito ang gagamitin namin bilang panimulang numero — puwede mo itong itama sa form.`:'';
+  const CAPS={cap_evening:'Gabi sa kalye — bukas ang ilaw ng bahay at ng mga kapitbahay.',cap_brownout:'Brownout! Namatay ang kuryente sa buong kalye.',
+   cap_battery:'Ang battery ang pumapalit — dumadaan ang kuryente sa hybrid inverter.',cap_backup:'Bumalik ang ilaw sa mga kwartong naka-backup circuit.',
+   cap_settled:'Brownout pa rin sa kalye, pero may ilaw at kuryente ang mga naka-backup circuit mo.',
+   cap_sun:'Tanghali: gumagawa ng kuryente ang mga panel.',cap_bill:'Solar → hybrid inverter → bahay. Mas kaunti ang kuryenteng binibili mo sa grid.',
+   cap_bill_done:'Habang may araw, solar muna ang ginagamit ng bahay.',cap_day:'Araw: solar ang nagpapatakbo ng bahay at nagcha-charge ng battery.',
+   cap_day_done:'Day: bahay + battery charging mula sa solar. Pindutin ang Night.',cap_night:'Gabi: wala nang araw, kaya battery ang gagamitin.',
+   cap_night_done:'Night: battery → hybrid inverter → mga naka-backup circuit. Pindutin ang Day.'};
+  const FINAL={bill:CAPS.cap_bill_done,backup:CAPS.cap_settled,both:CAPS.cap_day_done,both_night:CAPS.cap_night_done};
+  const STILL={day:'scene-still.webp',backup:'scene-backup.webp',night:'scene-night.webp'};
+  const EQ_ICON={pv:'PV',inv:'INV',bat:'BAT'},EQ_NAME={pv:'Solar panels',inv:'Hybrid inverter',bat:'Battery'};
+  let goal=null,dn='day',h3=null;
+  const setCap=t=>{cap.textContent=t||''};
+
+  /* ---------- package + 10-year estimate (numbers never come from the 3D scene) ---------- */
+  const PK=()=>SMCalc.PACKS, catalog=()=>window.SM_CATALOG||{panels:[],inverters:[],batteries:[]};
+  function recFor(){const c=calc();return c.pack}
+  function eqList(id){const cat=catalog();return(SMCalc.PACK_EQ[id]||[]).map(([k,mid,q])=>{const list=k==='pv'?cat.panels:k==='inv'?cat.inverters:cat.batteries,m=list.find(x=>x.id===mid)||{};
+    const spec=k==='pv'?(m.w?m.w+' W each · '+(Math.round(m.w*q/10)/100)+' kWp total':''):k==='inv'?(m.kw?m.kw+' kW · '+(m.type==='grid-tie'?'on-grid (no battery)':m.type||''):''):(m.v&&m.ah?(Math.round(m.v*m.ah/10)/100)+' kWh nominal each':'');
+    return{k,q,brand:m.brand||'',model:m.model||mid,spec,kw:m.w?m.w*q/1000:0}})}
+  function packKwp(id){const pv=eqList(id).find(x=>x.k==='pv');return pv?Math.round(pv.kw*100)/100:(PK().find(p=>p.id===id)||{}).kw}
+  function estimate(pk){const type=/grid-tie/i.test(pk.type)&&!/hybrid/i.test(pk.type)?'Grid-tie':'Hybrid (solar + battery)',kwp=packKwp(pk.id);
+    const useKwh=A.bill/CFG.rate,solarKwh=kwp*CFG.kwhPerKwp,f=SMCalc.useFactor(type),monthly=SMCalc.saveFor(kwp,type),capped=monthly>=A.bill*.95-1;
+    const price=SMCalc.PACK_SAMPLE[pk.id],ten=monthly*120;return{type,kwp,useKwh,solarKwh,f,monthly,capped,ten,price,left:price!=null?ten-price:null}}
+  function renderPk(){if(!goal||goal==='book'){pkx.hidden=true;return}
+    const rec=recFor();if(!A.pack||!PK().some(p=>p.id===A.pack))A.pack=rec.id;
+    const pk=PK().find(p=>p.id===A.pack)||rec,e=estimate(pk),eq=eqList(pk.id),sample=!SMCalc.PRICE_CONFIRMED;
+    pkx.hidden=false;
+    pkx.innerHTML=`<div class="pk-wrap"><div class="pk-top"><div><h3>Package at 10-year estimate</h3><span class="pk-for">Para sa goal mo: <b>${esc(goalLabel(goal))}</b></span></div>
+     <div class="pk-pick" role="group" aria-label="Pumili ng package">${PK().map(p=>`<button type="button" data-pk="${p.id}" aria-pressed="${p.id===pk.id}">${p.id===rec.id?'<span class="bf">Best fit</span>':''}${esc(p.name)}</button>`).join('')}</div></div>
+     <div class="pk-grid">
+      <section class="pk-card" aria-label="Selected package">
+       <h4>${esc(pk.name)}<span class="pk-id">ID ${esc(pk.id)}</span></h4>
+       <p class="pk-type">${esc(pk.type)} · ${e.kwp} kWp solar · ${esc(pk.fit)}</p>
+       <ul class="pk-eq">${eq.map(x=>`<li><i aria-hidden="true">${EQ_ICON[x.k]}</i><span><b>${x.q} × ${esc(x.brand)} ${esc(x.model)}</b><small>${esc(EQ_NAME[x.k])}${x.spec?' · '+esc(x.spec):''}</small></span></li>`).join('')}</ul>
+       <p class="pk-src">Representative models mula sa SolarMall PH shop listing. Ang final na brands, dami at wiring ay nasa written quotation pagkatapos ng site inspection.</p>
+       <div class="pk-price">${e.price!=null?`<b>${peso(e.price)}</b>${sample?'<span class="smp">Sample price · not confirmed</span>':''}`:`<b style="font-size:20px">Quote after site inspection</b>`}</div>
+       <div class="pk-cta"><button type="button" class="btn cta" id="pkBook">Book a solar consultation</button><button type="button" class="btn alt" id="pkBuy">Ask to buy this package</button></div>
+      </section>
+      <section class="pk-est" aria-label="10-year savings estimate">
+       <h4>10-year estimate</h4>
+       <label for="pkBill">Average monthly electric bill</label>
+       <div class="pk-bill">₱<input id="pkBill" type="number" inputmode="numeric" min="500" max="200000" step="100" value="${Math.round(A.bill)}"></div>
+       <dl class="pk-in">
+        <dt>Electricity rate (assumed)</dt><dd>${peso(CFG.rate)}/kWh</dd>
+        <dt>Your use (bill ÷ rate)</dt><dd>≈ ${Math.round(e.useKwh).toLocaleString('en-PH')} kWh/mo</dd>
+        <dt>Solar from ${e.kwp} kWp (× ${CFG.kwhPerKwp} kWh per kWp)</dt><dd>≈ ${Math.round(e.solarKwh).toLocaleString('en-PH')} kWh/mo</dd>
+        <dt>Share that cuts your bill (${e.type==='Grid-tie'?'grid-tie, depends on daytime use':'hybrid with battery'})</dt><dd>${Math.round(e.f*100)}%</dd>
+        ${e.capped?`<dt>Capped at 95% of your bill</dt><dd>yes</dd>`:''}
+       </dl>
+       <div class="pk-out">
+        <div><span>Estimated monthly savings</span><b id="pkMonthly">${peso(e.monthly)}</b><small>Same formula as the consultation estimate on this page</small></div>
+        <div><span>Projected electricity savings over 10 years</span><b id="pkTen">${peso(e.ten)}</b><small>${peso(e.monthly)} × 120 months, no rate increases assumed</small></div>
+        ${e.price!=null?`<div class="${e.left<0?'neg':''}"><span>Left after the ${sample?'sample ':''}package price</span><b id="pkLeft">${e.left<0?'−'+peso(-e.left):peso(e.left)}</b><small>${peso(e.ten)} − ${peso(e.price)}${sample?' (sample price)':''}${e.left<0?' · not yet recovered within 10 years':''}</small></div>`:`<div><span>Left after the package price</span><b>—</b><small>Price is quoted after site inspection</small></div>`}
+       </div>
+       <details class="pk-ex"><summary>Hindi kasama sa estimate</summary><ul>
+        <li>Pagtaas o pagbaba ng singil sa kuryente (flat ${peso(CFG.rate)}/kWh ang gamit)</li><li>Unti-unting pagbaba ng output ng panels</li>
+        <li>Battery o inverter replacement, maintenance at paglilinis</li><li>Financing, interest at installment fees</li>
+        <li>Permits, net-metering fees, extra wiring o roof work</li><li>Net-metering export credits at buwis</li><li>Lilim, direksyon ng bubong at aktwal na panahon</li></ul></details>
+       <p class="pk-note">Estimate lang ito mula sa bill mo at sa assumptions sa itaas — hindi ito quotation. Ang 3D na larawan ay illustration lang at hindi ginagamit sa kalkulasyon.</p>
+      </section></div></div>`;
+    pkx.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{A.pack=b.dataset.pk;save();renderPk();pkx.querySelector(`[data-pk="${b.dataset.pk}"]`).focus()});
+    const bi=document.getElementById('pkBill');let tmr;
+    bi.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=+bi.value;if(v>=500&&v<=200000){A.bill=v;delete A.billRange;save();const pos=bi.selectionStart;renderPk();const nb=document.getElementById('pkBill');nb.focus();try{nb.setSelectionRange(pos,pos)}catch(_){}
+      const eb=document.getElementById('estBill');if(eb){eb.value=v;eb.dispatchEvent(new Event('input'))}}},500)});
+    document.getElementById('pkBook').onclick=()=>handoff('consult');
+    document.getElementById('pkBuy').onclick=()=>openBuy();}
+  function handoff(intent){A.goal=goal;A.goals=GOALS[goal]||A.goals;A.intent=intent;A.pkFrom='3d-hero';
+    if(goal==='backup'||goal==='both'){if(!A.loads||!A.loads.length)A.loads=['Lights','Ref','TV/WiFi']}
+    const pk=PK().find(p=>p.id===A.pack);const auto=`Goal: ${goalLabel(goal)}. Package: ${pk?pk.name+' (ID '+pk.id+')':''}.`;
+    if(!A.nt||A.nt===A.ntAuto){A.nt=auto;A.ntAuto=auto}save();startFlow()}
+
+  /* ---------- "Ask to buy this package" (saved through the same api.php booking endpoint, intent=buy) ---------- */
+  const dlg=document.getElementById('buyDlg'),bf=document.getElementById('bdForm');
+  function openBuy(){const pk=PK().find(p=>p.id===A.pack),pr=SMCalc.PACK_SAMPLE[pk.id];
+    document.getElementById('bdPk').innerHTML=`<b>${esc(pk.name)}</b> · ID ${esc(pk.id)}<br>Goal: <b>${esc(goalLabel(goal))}</b><br>${pr!=null?peso(pr)+(SMCalc.PRICE_CONFIRMED?'':' <span class="smp">Sample price · not confirmed</span>'):'Quote after site inspection'}`;
+    ['Nm','Ph','Loc'].forEach(k=>{const f=document.getElementById('bd'+k),v=A[{Nm:'nm',Ph:'ph',Loc:'loc'}[k]];if(v&&!f.value)f.value=v});
+    document.getElementById('bdErr').textContent='';bf.querySelectorAll('input,select,textarea,#bdGo').forEach(x=>x.disabled=false);bf.querySelector('.bd-ok')?.remove();
+    dlg.hidden=false;setTimeout(()=>document.getElementById('bdNm').focus(),30)}
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)dlg.hidden=true});
+  bf.addEventListener('submit',async e=>{e.preventDefault();const nm=document.getElementById('bdNm').value.trim(),ph=document.getElementById('bdPh').value.trim(),er=document.getElementById('bdErr');
+    if(!nm){er.textContent='Ilagay ang pangalan mo.';return}if(ph.replace(/\D/g,'').length<10){er.textContent='Ilagay ang tamang mobile number.';return}
+    if(!navigator.onLine){er.textContent='Offline ka — subukan ulit kapag may internet.';return}
+    Object.assign(A,{nm,ph,loc:document.getElementById('bdLoc').value.trim()||A.loc,app:document.getElementById('bdApp').value,goal,goals:GOALS[goal],intent:'buy',pkFrom:'3d-hero'});save();
+    const pk=PK().find(p=>p.id===A.pack),pr=SMCalc.PACK_SAMPLE[pk.id],nt=document.getElementById('bdNt').value.trim(),e10=estimate(pk);
+    const sum=`PACKAGE PURCHASE INQUIRY (Ask to buy this package)
+Name: ${nm}
+Mobile: ${ph}
+Contact via: ${A.app}
+Location: ${A.loc||''}
+Customer goal: ${goalLabel(goal)}
+Package: ${pk.name} [ID ${pk.id}] — ${pk.type}
+Equipment (representative): ${eqList(pk.id).map(x=>x.q+'× '+x.brand+' '+x.model).join('; ')}
+Price shown: ${pr!=null?peso(pr)+(SMCalc.PRICE_CONFIRMED?'':' (SAMPLE, not confirmed)'):'Quote after site inspection'}
+Monthly bill entered: ${peso(A.bill)} · est. savings ${peso(e10.monthly)}/mo · 10-yr ${peso(e10.ten)}${nt?'\nNotes: '+nt:''}`;
+    const go=document.getElementById('bdGo');go.disabled=true;go.textContent='Sending…';er.textContent='';
+    try{const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'book',booking:{...A,nt:nt,lang,pkPrice:pr!=null?String(pr):'',pkSample:SMCalc.PRICE_CONFIRMED?'':'1'},summary:sum})});
+      let j={};try{j=await r.json()}catch(_){}
+      if(r.ok&&j.ok){bf.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);go.hidden=true;const ok=document.createElement('p');ok.className='bd-ok';ok.setAttribute('role','status');
+        ok.textContent=`✓ Natanggap namin ang request mo para sa ${pk.name} (Ref #${j.id}). Tatawagan ka ng consultant namin.`;go.after(ok);go.textContent='Send my request';go.disabled=false;}
+      else{er.textContent='Hindi naipadala'+(j.error?' ('+j.error+')':'')+'. Subukan ulit.';go.disabled=false;go.textContent='Send my request'}}
+    catch(_){er.textContent='Hindi naipadala (network). Subukan ulit.';go.disabled=false;go.textContent='Send my request'}});
+
+  /* ---------- chips (backup loads) ---------- */
+  function syncChips(){hero.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>{let on=false;if(k==='loads')on=(A.loads||[]).includes(b.dataset.v);b.setAttribute('aria-pressed',on)})});
     const L=(A.loads||[]).length;document.getElementById('fpBackOut').textContent=L?`${L} appliance ang napili. Sa consultation, sasabihin namin kung anong laki ng battery ang kailangan para sa mga ito at gaano katagal.`:'';
-    document.getElementById('fpSetOut').textContent=A.priority?({save:'Priority: tipid. Kadalasang grid-tie o maliit na hybrid ang tinitingnan para dito.',backup:'Priority: backup. Kailangan ng hybrid system na may battery.',both:'Priority: tipid at backup. Kadalasang hybrid system ang pinaka-swak.'})[A.priority]+' Ang final na rekomendasyon ay pagkatapos ng site inspection.':'';
-    drawLoads()}
+    h3&&h3.setLoads(A.loads)}
+  hero.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(c.dataset.k==='loads'){const v=b.dataset.v;A.loads=(A.loads||[]).filter(x=>x!=='All');A.loads=A.loads.includes(v)?A.loads.filter(x=>x!==v):[...A.loads,v]}save();syncChips()}));
+
+  /* ---------- scene ---------- */
+  function stillFor(){return goal==='backup'?STILL.backup:goal==='both'&&dn==='night'?STILL.night:STILL.day}
+  function play(){if(!goal||goal==='book')return;
+    dnBox.hidden=goal!=='both';hear.hidden=false;
+    scene.querySelector('[data-hs=lt]').hidden=!(goal==='backup'||(goal==='both'&&dn==='night'));
+    if(h3){h3.goal(goal,dn)}else{const src=stillFor();if(still.getAttribute('src')!==src){still.srcset=src.replace('.webp','-640.webp')+' 640w, '+src+' 1280w';still.src=src}setCap(goal==='both'&&dn==='night'?FINAL.both_night:FINAL[goal])}}
   function choose(p,fromUser){paths.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-    scene.className='hx-scene st-'+p;void scene.offsetWidth;scene.classList.add('play');
     hero.querySelectorAll('.fp').forEach(f=>f.hidden=!f.classList.contains('fp-'+p));
-    say.textContent=LINES[p];if(say2)say2.textContent=LINES[p];
-    if(fromUser&&p!=='book'&&window.SMSpeak){const vis=[...document.querySelectorAll('#hero .solma,#hxFollow .fp-solma')].find(e=>e.offsetParent);window.SMSpeak(LINES[p],vis||document.querySelector('#hero .solma'))}
-    if(p==='book'){const parts=[];if(A.billRange)parts.push('Monthly bill: '+A.billRange);if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.priority)parts.push('Priority: '+({save:'savings',backup:'backup',both:'savings + backup'})[A.priority]);if(A.calcShort)parts.unshift(A.calcShort);
-      const auto=parts.join('. ');if(auto&&(!A.nt||A.nt===A.ntAuto)){A.nt=auto;A.ntAuto=auto}save();setTimeout(()=>startFlow(),fromUser?450:0)}
-    if(fromUser&&matchMedia('(max-width:900px)').matches&&p!=='book'){const y=scene.getBoundingClientRect().top+scrollY-(document.querySelector('header.top').offsetHeight+8);scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
+    say.textContent=LINES[p];if(say2)say2.textContent=LINES[p];window.SMStopVoice&&SMStopVoice();hear.setAttribute('aria-pressed','false');
+    if(p==='book'){const parts=[];if(goal)parts.push('Goal: '+goalLabel(goal));if((A.loads||[]).length)parts.push('Backup: '+A.loads.join(', '));if(A.calcShort)parts.unshift(A.calcShort);
+      const auto=parts.join('. ');if(auto&&(!A.nt||A.nt===A.ntAuto)){A.nt=auto;A.ntAuto=auto}if(goal){A.goal=goal;A.goals=GOALS[goal]}save();setTimeout(()=>startFlow(),fromUser?450:0);return}
+    if(goal!==p){goal=p;A.goal=p;A.goals=GOALS[p];if(fromUser)A.pack=null;save()}
+    if(p==='both'){dn='day';dnBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dn==='day'))}
+    play();renderPk();
+    if(fromUser&&matchMedia('(max-width:900px)').matches){const y=scene.getBoundingClientRect().top+scrollY-(document.querySelector('header.top').offsetHeight+8);scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
   paths.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.p,true)));
-  hero.querySelectorAll('.solma,.fp-solma').forEach(el=>{el.style.cursor='pointer';el.title='Tap para marinig si SOLMA';el.addEventListener('click',()=>window.SMSpeak&&window.SMSpeak(say.textContent,el))});
-  hero.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=c.dataset.k;
-    if(k==='billRange'){A.billRange=b.dataset.l;A.bill=+b.dataset.v;const bi=document.getElementById('estBill');if(bi){bi.value=A.bill;bi.dispatchEvent(new Event('input'))}}
-    else if(k==='loads'){const v=b.dataset.v;A.loads=(A.loads||[]).filter(x=>x!=='All');A.loads=A.loads.includes(v)?A.loads.filter(x=>x!==v):[...A.loads,v];
-      const bf=scene.querySelector('.bflows');scene.classList.remove('play');void scene.offsetWidth;scene.classList.add('play')}
-    else if(k==='priority'){A.priority=b.dataset.v;A.goals=({save:['Save'],backup:['Backup'],both:['Save','Backup']})[b.dataset.v]}
-    save();syncChips()}));
-  syncChips();window.heroChoose=choose;window.heroSync=syncChips;
-  // load the interactive scene after the page is usable; keep the still image on slow/data-saver connections or on failure
-  const c=navigator.connection||{},slow=c.saveData||/(^|-)2g/.test(c.effectiveType||'');
-  const mount=()=>{try{const t=document.getElementById('sceneTpl');if(!t||scene.querySelector('svg'))return;scene.insertBefore(t.content.cloneNode(true),scene.firstChild);
-      scene.classList.add('live3d');syncChips()}catch(e){scene.classList.remove('live3d')}};
-  if(!slow){const go=()=>('requestIdleCallback' in window)?requestIdleCallback(mount,{timeout:2500}):setTimeout(mount,800);
-    document.readyState==='complete'?go():addEventListener('load',go)}
-  // equipment labels open on tap
-  const tip=document.getElementById('hsTip');window.HSLABEL={pv:'Solar panels — kumukuha ng kuryente mula sa araw',inv:'Hybrid inverter — nagpapatakbo ng bahay at nagcha-charge ng battery',bat:'Battery — imbak ng kuryente para sa gabi at brownout'};
+  dnBox.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{dn=b.dataset.dn;dnBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));play()}));
+  hear.addEventListener('click',()=>{if(!goal)return;const on=hear.getAttribute('aria-pressed')==='true';
+    if(on){SMStopVoice();hear.setAttribute('aria-pressed','false');return}
+    const t=LINES[goal];hear.setAttribute('aria-pressed','true');setCap(t);
+    const vis=[...document.querySelectorAll('#hero .solma,#hxFollow .fp-solma')].find(e=>e.offsetParent);
+    const r=window.SMSpeakNow&&SMSpeakNow(t,vis||document.querySelector('#hero .solma'),()=>hear.setAttribute('aria-pressed','false'));
+    if(!r)setTimeout(()=>hear.setAttribute('aria-pressed','false'),4000)});
+  hero.querySelectorAll('.solma,.fp-solma').forEach(el=>{el.style.cursor='pointer';el.title='Tap para marinig si SOLMA';el.addEventListener('click',()=>{setCap(say.textContent);window.SMSpeakNow&&SMSpeakNow(say.textContent,el)})});
+  syncChips();window.heroChoose=choose;window.heroSync=syncChips;window.heroState=()=>({goal,dn,pack:A.pack,ready:!!h3});
+
+  // equipment labels: tap for a short explanation
+  const tip=document.getElementById('hsTip');window.HSLABEL={pv:'Solar panels — kumukuha ng kuryente mula sa araw',inv:'Hybrid inverter — nagpapatakbo ng bahay, nagcha-charge ng battery, at lumilipat sa battery kapag brownout',bat:'Battery — imbak ng kuryente para sa gabi at brownout',lt:'Mga kwarto sa backup circuit — sila lang ang may kuryente kapag brownout'};
   scene.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();const k=h.dataset.hs,open=tip.dataset.k===k&&!tip.hidden;
-    scene.querySelectorAll('.hs').forEach(x=>x.setAttribute('aria-expanded','false'));
-    if(open){tip.hidden=true;tip.dataset.k='';return}
+    scene.querySelectorAll('.hs').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){tip.hidden=true;tip.dataset.k='';return}
     tip.textContent=window.HSLABEL[k];tip.dataset.k=k;tip.style.left=h.style.left;tip.style.top=h.style.top;tip.hidden=false;h.setAttribute('aria-expanded','true')}));
   document.addEventListener('click',()=>{tip.hidden=true;tip.dataset.k=''});
+
+  // 3D loads after the page is usable; the still stays for reduced motion, data saver, no WebGL2, or any failure
+  const c=navigator.connection||{},slow=c.saveData||/(^|-)2g/.test(c.effectiveType||'');
+  const HS={pv:'pv',inv:'inv',bat:'bat',lt:'bed1'};
+  const mount=()=>{if(h3||!window.Home3D||!Home3D.supported())return;
+    Home3D.mount(document.getElementById('scStage'),{glb:'assets/home.glb?v=1',text:CAPS,onCaption:setCap,
+      onReady(){scene.classList.add('ready')},
+      onFrame(api){scene.querySelectorAll('.hs').forEach(h=>{const p=api.project(api.anchors[HS[h.dataset.hs]]);if(p){h.style.left=p.x+'%';h.style.top=p.y+'%'}})}})
+     .then(api=>{h3=api;api.setLoads(A.loads);if(goal)play()}).catch(()=>{scene.classList.remove('ready')})};
+  if(!slow&&!RM){const go=()=>('requestIdleCallback' in window)?requestIdleCallback(mount,{timeout:2000}):setTimeout(mount,600);document.readyState==='complete'?go():addEventListener('load',go)}
+  // deep link for testing and sharing: ?goal=backup|bill|both
+  {const q=new URLSearchParams(location.search).get('goal');if(GOALS[q])setTimeout(()=>choose(q,false),0)}
 }}
 
 /* ===== landing: estimator, brownout scene, sticky CTA ===== */
@@ -1286,7 +1441,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
  addEventListener('appinstalled',hide);
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
  if(ios&&!standalone){txt.innerHTML='I-install sa iPhone: i-tap ang <b>Share</b> <span aria-hidden="true">⎙</span> sa ibaba, tapos <b>Add to Home Screen</b>.';setTimeout(show,15000)}
- if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}));
+ if('serviceWorker' in navigator&&!/staging/.test(location.pathname)&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}));
 }
 
 /* ===== Chat with Sol ===== */
@@ -1324,6 +1479,6 @@ async function ask(q){if(busy||!q.trim())return;add(q,'u');hist.push({role:'user
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci');const v=i.value;i.value='';ask(v)});
 }
 </script>
-<script src="js/catalog.js" defer></script><script src="js/solarcalc.js" defer></script><script src="js/builder.js" defer></script>
+<script src="js/catalog.js" defer></script><script src="js/solarcalc.js" defer></script><script src="js/home3d.js" defer></script><script src="js/builder.js" defer></script>
 </body>
 </html>
